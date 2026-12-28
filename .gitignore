@@ -1,0 +1,12 @@
+# Local build/qualification output; publish reviewed evidence explicitly.
+__pycache__/
+*.py[cod]
+*.exe
+*.dll
+*.pdb
+pe/
+windows-evidence/
+wine-evidence/
+comparison/
+.native-build/
+*.local.json
