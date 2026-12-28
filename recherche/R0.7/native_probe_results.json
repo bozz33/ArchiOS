@@ -1,0 +1,81 @@
+{
+  "scope": "current Linux sandbox only; no boot, driver, Wine or physical hardware qualification",
+  "kernel": "6.18.64",
+  "architecture": "x86_64",
+  "kernel_config_source": "proc_config",
+  "config": {
+    "NTSYNC": "n",
+    "IA32_EMULATION": "n",
+    "SECCOMP": "y",
+    "SECCOMP_FILTER": "y",
+    "SECURITY": "y",
+    "SECURITY_LANDLOCK": "n",
+    "USER_NS": "y",
+    "PID_NS": "y",
+    "NET_NS": "y",
+    "CGROUPS": "y",
+    "MODULES": "n",
+    "MODULE_SIG": "unknown",
+    "MODULE_SIG_FORCE": "unknown",
+    "BLK_DEV_DM": "unknown",
+    "DM_VERITY": "unknown",
+    "FS_VERITY": "n",
+    "SECURITY_LOCKDOWN_LSM": "n",
+    "EFI": "n",
+    "EFI_STUB": "unknown",
+    "TCG_TPM": "n",
+    "DRM": "n",
+    "BTRFS_FS": "n",
+    "EXT4_FS": "y",
+    "OVERLAY_FS": "y",
+    "SECURITY_SELINUX": "y",
+    "SECURITY_APPARMOR": "n"
+  },
+  "runtime_visibility": {
+    "efi_visible": false,
+    "secure_boot": "unknown",
+    "ntsync_device_visible": false,
+    "tpm_devices_visible": false,
+    "drm_render_nodes_visible": false,
+    "cgroup_v2_controllers_visible": false,
+    "lsm_list_visible": false
+  },
+  "commands_visible": {
+    "bwrap": true,
+    "bootc": false,
+    "ostree": false,
+    "rpm-ostree": false,
+    "mokutil": false,
+    "sbctl": false,
+    "systemd-measure": false,
+    "wine": false
+  },
+  "probe_binary_sha256": "8499828ac6f4ed0c3de94777087de275419adb259dc960b0e31c90d6758570e7",
+  "probe_exit": 0,
+  "probes": [
+    {
+      "test": "landlock_abi",
+      "status": "blocked",
+      "result": -1,
+      "errno": 38
+    },
+    {
+      "test": "landlock_path_isolation",
+      "status": "blocked",
+      "result": -1,
+      "errno": 0
+    },
+    {
+      "test": "seccomp_child_filter",
+      "status": "pass",
+      "result": -1,
+      "errno": 1
+    },
+    {
+      "test": "user_namespace",
+      "status": "pass",
+      "result": 0,
+      "errno": 0
+    }
+  ]
+}

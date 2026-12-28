@@ -20,8 +20,9 @@
 | [R0.4](R0.4/WCE_Recherche_R0.4_Architecture_NT_2026-12-28.md) | ABI NT, PE, mémoire, objets, sécurité, pilotes ; [sonde C](R0.4/WCE_R0.4_abi_probe.c) | 26 lectures, 10/10 observations ABI en ELF natif, pas d'exécution PE |
 | [R0.5](R0.5/WCE_Recherche_R0.5_Ecosysteme_Applicatif_2026-12-28.md) | COM/OLE, MSI/MSIX, .NET, WinRT, WebView2, ADO ; [précontrôle Python](R0.5/WCE_R0.5_preflight.py) | 56 lectures réussies sur 61 tentatives, 20 tests synthétiques |
 | [R0.6](R0.6/WCE_Recherche_R0.6_Graphismes_GPU_Multimedia_2026-12-28.md) | DirectX, graphismes, GPU, multimédia, bureau, compute ; [sonde](R0.6/WCE_R0.6_native_probe.py), [mesures](R0.6/native_probe_results.json), [inventaire reconstitué](R0.6/source_inventory_reconstitue.json), [delta DXVK](R0.6/dxvk_required_features_delta.json) | 88/101 lectures comptabilisées initialement ; 61/63 relectures documentées à l'archivage ; 3 essais natifs réussis et 2 bloqués ; qualification Windows et GPU physique ouverte |
+| [R0.7](R0.7/WCE_Recherche_R0.7_Socle_Linux_Securite_Mises_a_jour_2026-12-28.md) | Distribution, noyau, matériel, intégrité, boot, sandbox, mises à jour ; [sonde native](R0.7/WCE_R0.7_native_probe.c), [mesures](R0.7/native_probe_results.json), [inventaire de sources](R0.7/source_inventory.json), [modèle d'update](R0.7/WCE_R0.7_update_model.py), [journal](R0.7/update_model_validation.txt) | 41/45 lectures, 21 groupes de recherche statique, 2 essais natifs réussis et 2 observations bloquées, 27/27 tests de politique synthétiques |
 
-Les archives R0 et R0.3–R0.5 ont été importées sans modification des originaux. R0.1–R0.2 sont des synthèses historiques, non des originaux. R0.6 est le nouveau rapport de recherche ; son journal détaillé initial de lectures n'a pas été conservé et le registre reconstitué est explicitement distinct. Les références de tiers sont des sources d'étude ; aucun choix de version de production n'est implicitement ratifié.
+Les archives R0 et R0.3–R0.5 ont été importées sans modification des originaux. R0.1–R0.2 sont des synthèses historiques, non des originaux. R0.6 est le rapport de recherche graphismes ; son journal détaillé initial de lectures n'a pas été conservé et le registre reconstitué est explicitement distinct. R0.7 documente le comparatif et la qualification à venir de la base Linux ; ses preuves n'établissent pas un déploiement physique. Les références de tiers sont des sources d'étude ; aucun choix de version de production n'est implicitement ratifié.
 
 ## Niveaux de preuve
 
@@ -35,7 +36,7 @@ Les niveaux 4 et 5 restent à réaliser. Les mesures de niveaux 1–3 ne constit
 
 ## Feuille de route
 
-- R0.7 : auditer distribution candidate, noyau, matériel, UEFI/Secure Boot, mises à jour, image atomique, sécurité, signature et rollback.
+- R0.7 : recherche documentaire et prototypes terminés ; openKylin 3.0 SP1 et Fedora Kinoite 45 à qualifier physiquement (aucun choix définitif).
 - R0.8 : analyser projets complémentaires et stratégie amont/maintenance/licences.
 - R0.9 : consolider architecture, modules indépendants, critères d'acceptation et décisions à ratifier.
 - R1 : prototypage et qualification différentielle des interfaces Win32/NT, packages, graphismes et multimédia ; campagne matérielle.

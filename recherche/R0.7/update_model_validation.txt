@@ -1,0 +1,32 @@
+test_bad_transition_preserves_prior_state (__main__.Tests.test_bad_transition_preserves_prior_state) ... ok
+test_bless_retains_rollback (__main__.Tests.test_bless_retains_rollback) ... ok
+test_boot_consumes_try (__main__.Tests.test_boot_consumes_try) ... ok
+test_candidate_schema (__main__.Tests.test_candidate_schema) ... ok
+test_concurrent_update (__main__.Tests.test_concurrent_update) ... ok
+test_disk_full (__main__.Tests.test_disk_full) ... ok
+test_every_health_gate_required (__main__.Tests.test_every_health_gate_required) ... ok
+test_failed_digest_quarantined (__main__.Tests.test_failed_digest_quarantined) ... ok
+test_interrupted_boots_exhaust_budget (__main__.Tests.test_interrupted_boots_exhaust_budget) ... ok
+test_invalid_digest (__main__.Tests.test_invalid_digest) ... ok
+test_invalid_signature (__main__.Tests.test_invalid_signature) ... ok
+test_local_rollback_keeps_highwater (__main__.Tests.test_local_rollback_keeps_highwater) ... ok
+test_metadata_expired (__main__.Tests.test_metadata_expired) ... ok
+test_metadata_rollback (__main__.Tests.test_metadata_rollback) ... ok
+test_mismatched_digest_rejected (__main__.Tests.test_mismatched_digest_rejected) ... ok
+test_no_bless_before_trial (__main__.Tests.test_no_bless_before_trial) ... ok
+test_no_rollback_keeps_valid_current (__main__.Tests.test_no_rollback_keeps_valid_current) ... ok
+test_remote_rollback (__main__.Tests.test_remote_rollback) ... ok
+test_retry_budget (__main__.Tests.test_retry_budget) ... ok
+test_reused_retained_digest_refused (__main__.Tests.test_reused_retained_digest_refused) ... ok
+test_revoked_both_requires_recovery (__main__.Tests.test_revoked_both_requires_recovery) ... ok
+test_rollback_schema_preserved (__main__.Tests.test_rollback_schema_preserved) ... ok
+test_security_floor_forbids_revoked_rollback (__main__.Tests.test_security_floor_forbids_revoked_rollback) ... ok
+test_stage_does_not_change_active (__main__.Tests.test_stage_does_not_change_active) ... ok
+test_stale_bless_rejected (__main__.Tests.test_stale_bless_rejected) ... ok
+test_wrong_channel (__main__.Tests.test_wrong_channel) ... ok
+test_wrong_hash (__main__.Tests.test_wrong_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.003s
+
+OK

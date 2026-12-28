@@ -1,0 +1,360 @@
+{
+  "date": "2026-12-28",
+  "scope": "Lectures ciblées de code et documentation de dépôts; ref null désigne branche par défaut, SHA blob identifie le contenu; non-récupération n'est pas une preuve d'absence.",
+  "attempts": 45,
+  "retrieved": 41,
+  "files": [
+    {
+      "repo": "torvalds/linux",
+      "ref": "v6.18",
+      "path": "drivers/misc/Kconfig",
+      "sha": "b9c11f67315f0bc0b5a4a4100ebd315fac25927e",
+      "lines": 665,
+      "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/misc/Kconfig"
+    },
+    {
+      "repo": "torvalds/linux",
+      "ref": "v6.18",
+      "path": "drivers/misc/ntsync.c",
+      "sha": "999026a1ae0485763da7dbe8f263f83ca2fd01e5",
+      "lines": 1219,
+      "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/misc/ntsync.c"
+    },
+    {
+      "repo": "torvalds/linux",
+      "ref": "v6.18",
+      "path": "include/uapi/linux/ntsync.h",
+      "sha": "6d06793512b150a80018618b698537a0e3793e54",
+      "lines": 60,
+      "url": "https://github.com/torvalds/linux/blob/v6.18/include/uapi/linux/ntsync.h"
+    },
+    {
+      "repo": "torvalds/linux",
+      "ref": "v6.18",
+      "path": "tools/testing/selftests/drivers/ntsync/ntsync.c",
+      "sha": "3aad311574c44eaab5ee832df267fc3fe485bbc6",
+      "lines": 1344,
+      "url": "https://github.com/torvalds/linux/blob/v6.18/tools/testing/selftests/drivers/ntsync/ntsync.c"
+    },
+    {
+      "repo": "torvalds/linux",
+      "ref": "v6.18",
+      "path": "security/landlock/Kconfig",
+      "sha": "3f1493402052ecde9c263a77651bcdc7b67281ed",
+      "lines": 38,
+      "url": "https://github.com/torvalds/linux/blob/v6.18/security/landlock/Kconfig"
+    },
+    {
+      "repo": "torvalds/linux",
+      "ref": "v6.18",
+      "path": "security/landlock/syscalls.c",
+      "sha": "0116e9f93ffe30b432a16a48ee341ccb29405963",
+      "lines": 571,
+      "url": "https://github.com/torvalds/linux/blob/v6.18/security/landlock/syscalls.c"
+    },
+    {
+      "repo": "torvalds/linux",
+      "ref": "v6.18",
+      "path": "include/uapi/linux/landlock.h",
+      "sha": "f030adc462ee74c37aa21ef8c9411f744b0fc19e",
+      "lines": 374,
+      "url": "https://github.com/torvalds/linux/blob/v6.18/include/uapi/linux/landlock.h"
+    },
+    {
+      "repo": "torvalds/linux",
+      "ref": "v6.18",
+      "path": "security/landlock/fs.c",
+      "sha": "d9c12b993fa7dd7e27d4a6df509e69b29367fa62",
+      "lines": 1888,
+      "url": "https://github.com/torvalds/linux/blob/v6.18/security/landlock/fs.c"
+    },
+    {
+      "repo": "torvalds/linux",
+      "ref": "v6.18",
+      "path": "kernel/seccomp.c",
+      "sha": "25f62867a16d9355b058ecdfa0f6b17a616abf38",
+      "lines": 2570,
+      "url": "https://github.com/torvalds/linux/blob/v6.18/kernel/seccomp.c"
+    },
+    {
+      "repo": "torvalds/linux",
+      "ref": "v6.18",
+      "path": "include/uapi/linux/seccomp.h",
+      "sha": "dbfc9b37fcaee47e0d9c0431abd32797a4a52d1d",
+      "lines": 158,
+      "url": "https://github.com/torvalds/linux/blob/v6.18/include/uapi/linux/seccomp.h"
+    },
+    {
+      "repo": "torvalds/linux",
+      "ref": "v6.18",
+      "path": "security/Kconfig",
+      "sha": "285f284dfcac44b60bac80c5e6bd7d4fc39ed8c4",
+      "lines": 291,
+      "url": "https://github.com/torvalds/linux/blob/v6.18/security/Kconfig"
+    },
+    {
+      "repo": "torvalds/linux",
+      "ref": "v6.18",
+      "path": "security/lockdown/lockdown.c",
+      "sha": "cf83afa1d879ad8b557265e915962d82d1c0305e",
+      "lines": 174,
+      "url": "https://github.com/torvalds/linux/blob/v6.18/security/lockdown/lockdown.c"
+    },
+    {
+      "repo": "torvalds/linux",
+      "ref": "v6.18",
+      "path": "kernel/module/signing.c",
+      "sha": "a2ff4242e623d5d4e87d2f3d139d8620fb937579",
+      "lines": 126,
+      "url": "https://github.com/torvalds/linux/blob/v6.18/kernel/module/signing.c"
+    },
+    {
+      "repo": "torvalds/linux",
+      "ref": "v6.18",
+      "path": "kernel/module/Kconfig",
+      "sha": "2a1beebf1d37a1b1d56495cda90a124316f5d15d",
+      "lines": 466,
+      "url": "https://github.com/torvalds/linux/blob/v6.18/kernel/module/Kconfig"
+    },
+    {
+      "repo": "torvalds/linux",
+      "ref": "v6.18",
+      "path": "drivers/md/dm-verity-target.c",
+      "sha": "66a00a8ccb398b6bcd9cfe09ab9bbf7f94f29b1c",
+      "lines": 1722,
+      "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/md/dm-verity-target.c"
+    },
+    {
+      "repo": "torvalds/linux",
+      "ref": "v6.18",
+      "path": "drivers/md/Kconfig",
+      "sha": "104aa53550905d75d514a1e123dea5c4d573950f",
+      "lines": 694,
+      "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/md/Kconfig"
+    },
+    {
+      "repo": "torvalds/linux",
+      "ref": "v6.18",
+      "path": "fs/verity/Kconfig",
+      "sha": "76d1c5971b82611b39a68132437944a4f42a44d6",
+      "lines": 47,
+      "url": "https://github.com/torvalds/linux/blob/v6.18/fs/verity/Kconfig"
+    },
+    {
+      "repo": "torvalds/linux",
+      "ref": "v6.18",
+      "path": "fs/verity/enable.c",
+      "sha": "95ec42b847972c1b9bb14c5053a3dbbb85ed651d",
+      "lines": 401,
+      "url": "https://github.com/torvalds/linux/blob/v6.18/fs/verity/enable.c"
+    },
+    {
+      "repo": "torvalds/linux",
+      "ref": "v6.18",
+      "path": "init/Kconfig",
+      "sha": "cab3ad28ca49e7ac930207c9cde8d431d55dc7af",
+      "lines": 2201,
+      "url": "https://github.com/torvalds/linux/blob/v6.18/init/Kconfig"
+    },
+    {
+      "repo": "torvalds/linux",
+      "ref": "v6.18",
+      "path": "arch/x86/Kconfig",
+      "sha": "fa3b616af03a2d50eaf5f922bc8cd4e08a284045",
+      "lines": 3179,
+      "url": "https://github.com/torvalds/linux/blob/v6.18/arch/x86/Kconfig"
+    },
+    {
+      "repo": "torvalds/linux",
+      "ref": "v6.18",
+      "path": "drivers/gpu/drm/Kconfig",
+      "sha": "7e6bc0b3a589ce8a5ffc9894f02e076a4bfbd5c2",
+      "lines": 432,
+      "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/gpu/drm/Kconfig"
+    },
+    {
+      "repo": "torvalds/linux",
+      "ref": "v6.18",
+      "path": "drivers/char/tpm/Kconfig",
+      "sha": "8a8f692b60880c1914d3d52c0256befbfd109b79",
+      "lines": 259,
+      "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/char/tpm/Kconfig"
+    },
+    {
+      "repo": "systemd/systemd",
+      "ref": "v259",
+      "path": "docs/AUTOMATIC_BOOT_ASSESSMENT.md",
+      "sha": "b8150b56c34862b2fa5a51950765209182c95793",
+      "lines": 220,
+      "url": "https://github.com/systemd/systemd/blob/v259/docs/AUTOMATIC_BOOT_ASSESSMENT.md"
+    },
+    {
+      "repo": "systemd/systemd",
+      "ref": "v259",
+      "path": "docs/ROOTFS_DISCOVERY.md",
+      "sha": "1587b2cbf0d95f434ba6866ec0b6463771306d3c",
+      "lines": 406,
+      "url": "https://github.com/systemd/systemd/blob/v259/docs/ROOTFS_DISCOVERY.md"
+    },
+    {
+      "repo": "systemd/systemd",
+      "ref": "v259",
+      "path": "src/boot/boot.c",
+      "sha": "3ff757c53d6a8642e3144f0623f6aa7270f1dbe8",
+      "lines": 3137,
+      "url": "https://github.com/systemd/systemd/blob/v259/src/boot/boot.c"
+    },
+    {
+      "repo": "systemd/systemd",
+      "ref": "v259",
+      "path": "src/boot/stub.c",
+      "sha": "06ecbc7d18fb426957b92cfd0758bfe2d6a96b5c",
+      "lines": 1329,
+      "url": "https://github.com/systemd/systemd/blob/v259/src/boot/stub.c"
+    },
+    {
+      "repo": "systemd/systemd",
+      "ref": "v259",
+      "path": "src/boot/bless-boot.c",
+      "status": "not_retrieved"
+    },
+    {
+      "repo": "systemd/systemd",
+      "ref": "v259",
+      "path": "units/systemd-bless-boot.service.in",
+      "sha": "e7a45481447d81f8a056d74ec829a77c36a0f1b5",
+      "lines": 23,
+      "url": "https://github.com/systemd/systemd/blob/v259/units/systemd-bless-boot.service.in"
+    },
+    {
+      "repo": "systemd/systemd",
+      "ref": "v259",
+      "path": "units/boot-complete.target",
+      "sha": "f302384dc489729bafbedc8b0bd28aac28b85fb5",
+      "lines": 15,
+      "url": "https://github.com/systemd/systemd/blob/v259/units/boot-complete.target"
+    },
+    {
+      "repo": "ostreedev/ostree",
+      "ref": "v2025.1",
+      "path": "README.md",
+      "sha": "f39b64138d58ae014b18228a074716af1d3824e8",
+      "lines": 196,
+      "url": "https://github.com/ostreedev/ostree/blob/v2025.1/README.md"
+    },
+    {
+      "repo": "ostreedev/ostree",
+      "ref": "v2025.1",
+      "path": "docs/atomic-upgrades.md",
+      "sha": "75d925e4af45f4c3a700e013d81fc3d52cc03753",
+      "lines": 161,
+      "url": "https://github.com/ostreedev/ostree/blob/v2025.1/docs/atomic-upgrades.md"
+    },
+    {
+      "repo": "ostreedev/ostree",
+      "ref": "v2025.1",
+      "path": "src/libostree/ostree-sysroot-deploy.c",
+      "sha": "2d8705d5c86c6a75383d041a02bcc4c85c3fc754",
+      "lines": 4324,
+      "url": "https://github.com/ostreedev/ostree/blob/v2025.1/src/libostree/ostree-sysroot-deploy.c"
+    },
+    {
+      "repo": "ostreedev/ostree",
+      "ref": "v2025.1",
+      "path": "src/libostree/ostree-sysroot.c",
+      "sha": "3968c38fedea2f182577bc7fcfbe8108d99ffbfe",
+      "lines": 2311,
+      "url": "https://github.com/ostreedev/ostree/blob/v2025.1/src/libostree/ostree-sysroot.c"
+    },
+    {
+      "repo": "ostreedev/ostree",
+      "ref": "v2025.1",
+      "path": "src/libostree/ostree-repo-commit.c",
+      "sha": "18b2562c8ae752b829725e418c171aa535aac95a",
+      "lines": 4680,
+      "url": "https://github.com/ostreedev/ostree/blob/v2025.1/src/libostree/ostree-repo-commit.c"
+    },
+    {
+      "repo": "ostreedev/ostree",
+      "ref": "v2025.1",
+      "path": "docs/manual/deployment.md",
+      "status": "not_retrieved"
+    },
+    {
+      "repo": "containers/bubblewrap",
+      "ref": "v0.11.0",
+      "path": "README.md",
+      "sha": "c16cd7d89ad2ff842ba2adff5433f0881aeccafd",
+      "lines": 256,
+      "url": "https://github.com/containers/bubblewrap/blob/v0.11.0/README.md"
+    },
+    {
+      "repo": "containers/bubblewrap",
+      "ref": "v0.11.0",
+      "path": "bubblewrap.c",
+      "sha": "f8728c7e127838201061318c32ee42fe4533eeae",
+      "lines": 3635,
+      "url": "https://github.com/containers/bubblewrap/blob/v0.11.0/bubblewrap.c"
+    },
+    {
+      "repo": "flatpak/xdg-desktop-portal",
+      "ref": "1.20.0",
+      "path": "data/org.freedesktop.portal.FileChooser.xml",
+      "sha": "775b30f3bf5450cdda545025a9339aa3d5f86ea6",
+      "lines": 332,
+      "url": "https://github.com/flatpak/xdg-desktop-portal/blob/1.20.0/data/org.freedesktop.portal.FileChooser.xml"
+    },
+    {
+      "repo": "flatpak/xdg-desktop-portal",
+      "ref": "1.20.0",
+      "path": "data/org.freedesktop.portal.ScreenCast.xml",
+      "sha": "8233242d38af0a7042d903d648b5dfef74e51d0a",
+      "lines": 299,
+      "url": "https://github.com/flatpak/xdg-desktop-portal/blob/1.20.0/data/org.freedesktop.portal.ScreenCast.xml"
+    },
+    {
+      "repo": "flatpak/xdg-desktop-portal",
+      "ref": "1.20.0",
+      "path": "data/org.freedesktop.portal.OpenURI.xml",
+      "sha": "49958cb2bba85cbc8cd3df3eee56e1fcebdcebaf",
+      "lines": 191,
+      "url": "https://github.com/flatpak/xdg-desktop-portal/blob/1.20.0/data/org.freedesktop.portal.OpenURI.xml"
+    },
+    {
+      "repo": "bootc-dev/bootc",
+      "ref": null,
+      "path": "README.md",
+      "sha": "35bf37ab81386d16e146322bad485d609dbf72de",
+      "lines": 82,
+      "url": "https://github.com/bootc-dev/bootc/blob/main/README.md"
+    },
+    {
+      "repo": "bootc-dev/bootc",
+      "ref": null,
+      "path": "docs/src/filesystem.md",
+      "status": "not_retrieved"
+    },
+    {
+      "repo": "bootc-dev/bootc",
+      "ref": null,
+      "path": "docs/src/security.md",
+      "status": "not_retrieved"
+    },
+    {
+      "repo": "bootc-dev/bootc",
+      "ref": null,
+      "path": "docs/src/man/bootc-rollback.8.md",
+      "sha": "e5f22e173fa15af766b0fe960f76401895a8df7b",
+      "lines": 72,
+      "url": "https://github.com/bootc-dev/bootc/blob/main/docs/src/man/bootc-rollback.8.md"
+    },
+    {
+      "repo": "theupdateframework/specification",
+      "ref": null,
+      "path": "tuf-spec.md",
+      "sha": "8b0a5710229bc0085b3df6047457aafb1458ec2a",
+      "lines": 1740,
+      "url": "https://github.com/theupdateframework/specification/blob/master/tuf-spec.md"
+    }
+  ]
+}
