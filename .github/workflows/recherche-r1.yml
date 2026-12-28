@@ -1,0 +1,145 @@
+name: Recherche R1 — tests et comparaison PE en VM
+on:
+  push:
+    branches: [recherche]
+    paths:
+      - "recherche/**"
+      - ".github/workflows/recherche-r1.yml"
+      - ".gitattributes"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: recherche-r1-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Verify historical and current research prototypes
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          (cd recherche/R0 && python3 -m unittest discover -s tests -v)
+          python3 recherche/R0.5/WCE_R0.5_preflight.py --self-test
+          python3 recherche/R0.5/suite-v2/preflight_v2.py --self-test
+          python3 recherche/R0.7/WCE_R0.7_update_model.py
+          python3 -m unittest discover -s recherche/R1-S/tests -v
+          temp=$(mktemp -d)
+          trap 'rm -rf "$temp"' EXIT
+          for optimization in 0 2; do
+            gcc -Wall -Wextra -Werror -O"$optimization" recherche/R0.4/WCE_R0.4_abi_probe.c -o "$temp/abi"
+            "$temp/abi"
+          done
+          gcc -std=c11 -Wall -Wextra -Werror -O2 recherche/R0.7/WCE_R0.7_native_probe.c -o "$temp/r07"
+          python3 recherche/R0.7/WCE_R0.7_host_inventory.py --probe "$temp/r07"
+      - name: Compile the same x64 PE files for both laboratory VMs
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64
+          mkdir pe
+          x86_64-w64-mingw32-gcc -std=c11 -Wall -Wextra -Werror -O2 -static recherche/R1-S/win32_sync_probe.c -o pe/win32_sync_probe.exe
+          x86_64-w64-mingw32-gcc -Wall -Wextra -O2 -static recherche/R0/probes/win32_probe.c -o pe/win32_probe_r0.exe
+          x86_64-w64-mingw32-gcc --version > pe/toolchain.txt
+          x86_64-w64-mingw32-objdump -f pe/win32_sync_probe.exe >> pe/toolchain.txt
+          (cd pe && sha256sum win32_sync_probe.exe win32_probe_r0.exe > SHA256SUMS)
+          cat pe/SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: archios-r1-pe
+          path: pe/
+          retention-days: 7
+          if-no-files-found: error
+  windows:
+    needs: build
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: archios-r1-pe
+          path: pe
+      - name: Run PE on hosted Windows VM, three repetitions
+        shell: pwsh
+        run: |
+          $sha = ((Get-Content pe/SHA256SUMS | Select-String 'win32_sync_probe.exe$').Line -split '\s+')[0]
+          python recherche/R1-S/qualification.py run --mode windows --scope hosted_ci --exe pe/win32_sync_probe.exe --sha256 $sha --repeat 3 --out windows-evidence
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: archios-r1-windows
+          path: windows-evidence/
+          retention-days: 7
+          if-no-files-found: error
+  wine:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: archios-r1-pe
+          path: pe
+      - name: Install distribution Wine and prepare fresh ephemeral prefix
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends wine wine64 xvfb xauth
+          wine --version
+          prefix=$(mktemp -d)
+          echo "WINEPREFIX=$prefix" >> "$GITHUB_ENV"
+          WINEPREFIX="$prefix" WINEDLLOVERRIDES=mscoree,mshtml= WINEDEBUG=-all timeout 120s xvfb-run -a wineboot -u
+      - name: Run identical PE in Wine, three repetitions
+        env:
+          WINEDEBUG: "-all"
+          WINEDLLOVERRIDES: "mscoree,mshtml="
+        run: |
+          set -euo pipefail
+          sha=$(awk '$2 == "win32_sync_probe.exe" { print $1 }' pe/SHA256SUMS)
+          xvfb-run -a python3 recherche/R1-S/qualification.py run --mode wine --scope hosted_ci --exe pe/win32_sync_probe.exe --sha256 "$sha" --repeat 3 --out wine-evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: archios-r1-wine
+          path: wine-evidence/
+          retention-days: 7
+          if-no-files-found: error
+  compare:
+    needs: [build, windows, wine]
+    if: ${{ always() && needs.build.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: archios-r1-windows
+          path: windows-evidence
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: archios-r1-wine
+          path: wine-evidence
+      - name: Compare only functional semantics; never claim physical or NTSYNC proof
+        run: python3 recherche/R1-S/qualification.py compare --windows windows-evidence/report.json --wine wine-evidence/report.json --out comparison/compare.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: archios-r1-comparison
+          path: comparison/
+          retention-days: 7
+          if-no-files-found: error

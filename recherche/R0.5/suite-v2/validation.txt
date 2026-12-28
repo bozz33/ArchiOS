@@ -1,0 +1,32 @@
+test_appcontainer (__main__.Tests.test_appcontainer) ... ok
+test_conflicting_trust (__main__.Tests.test_conflicting_trust) ... ok
+test_core_not_native_proof (__main__.Tests.test_core_not_native_proof) ... ok
+test_desktop (__main__.Tests.test_desktop) ... ok
+test_dtd (__main__.Tests.test_dtd) ... ok
+test_duplicate_case (__main__.Tests.test_duplicate_case) ... ok
+test_duplicate_json (__main__.Tests.test_duplicate_json) ... ok
+test_eocd_count_inconsistent (__main__.Tests.test_eocd_count_inconsistent) ... ok
+test_eocd_count_too_many (__main__.Tests.test_eocd_count_too_many) ... ok
+test_eocd_excessive_directory (__main__.Tests.test_eocd_excessive_directory) ... ok
+test_eocd_trailing_data (__main__.Tests.test_eocd_trailing_data) ... ok
+test_eocd_zip64_refused (__main__.Tests.test_eocd_zip64_refused) ... ok
+test_included (__main__.Tests.test_included) ... ok
+test_invalid_framework (__main__.Tests.test_invalid_framework) ... ok
+test_invalid_xml (__main__.Tests.test_invalid_xml) ... ok
+test_manifest_executable_traversal (__main__.Tests.test_manifest_executable_traversal) ... ok
+test_manifest_valid_backslash (__main__.Tests.test_manifest_valid_backslash) ... ok
+test_missing_identity (__main__.Tests.test_missing_identity) ... ok
+test_missing_manifest (__main__.Tests.test_missing_manifest) ... ok
+test_no_launch_or_install (__main__.Tests.test_no_launch_or_install) ... ok
+test_oversize (__main__.Tests.test_oversize) ... ok
+test_runtime_tfm_windows (__main__.Tests.test_runtime_tfm_windows) ... ok
+test_signature_not_verified (__main__.Tests.test_signature_not_verified) ... ok
+test_traversal (__main__.Tests.test_traversal) ... ok
+test_unknown (__main__.Tests.test_unknown) ... ok
+test_windows_absolute (__main__.Tests.test_windows_absolute) ... ok
+test_windows_runtime (__main__.Tests.test_windows_runtime) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.023s
+
+OK

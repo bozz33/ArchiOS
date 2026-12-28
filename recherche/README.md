@@ -4,7 +4,7 @@
 
 ## Objectif et contraintes
 
-- Exécuter les applications Windows sans Windows invité ni machine virtuelle requise chez l'utilisateur.
+- Exécuter les applications Windows sans Windows invité ni machine virtuelle requise chez l'utilisateur. Les VM sont autorisées pour le laboratoire par décision du 28 décembre 2026 (pas en tant que moteur Windows invité de production).
 - Conserver Linux comme noyau et ses pilotes matériels natifs.
 - Cibler d'abord x86-64, avec WoW64 pour les logiciels Windows 32 bits.
 - Réutiliser les briques mûres (Wine, DXVK, VKD3D-Proton et composants Linux) et étudier les manques avant d'implémenter de nouveaux composants. Rust est proposé pour le plan de contrôle, non pour réécrire systématiquement toutes les couches existantes.
@@ -24,23 +24,30 @@
 
 Les archives R0 et R0.3–R0.5 ont été importées sans modification des originaux. R0.1–R0.2 sont des synthèses historiques, non des originaux. R0.6 est le rapport de recherche graphismes ; son journal détaillé initial de lectures n'a pas été conservé et le registre reconstitué est explicitement distinct. R0.7 documente le comparatif et la qualification à venir de la base Linux ; ses preuves n'établissent pas un déploiement physique. Les références de tiers sont des sources d'étude ; aucun choix de version de production n'est implicitement ratifié.
 
+## Qualification R1 ouverte en parallèle des recherches
+
+[R1-S : banc de synchronisation Win32](R1-S/README.md) — 84 assertions dans S01–S11, sonde PE à compiler, comparateur strict (19 tests synthétiques), S12 NTSYNC séparé. [Réponse à l’audit](R1-S/Reponse_audit_2026-12-28.md). [Précontrôle MSIX R0.5 v2](R0.5/suite-v2/README.md) — 27 tests synthétiques. Les originaux ne sont pas modifiés. Les campagnes VM sont autorisées, mais la recette matérielle réelle (GPU, firmware, boot, etc.) reste distincte.
+
+Apache-2.0 s’applique aux contributions originales du projet, pas aux composants tiers cités. Voir [LICENSE](../LICENSE) et [NOTICE](../NOTICE).
+
 ## Niveaux de preuve
 
 1. Documentation et obligations d'API (contrats annoncés).
 2. Audit code source avec tag/commit, chemin, lignes et empreinte disponibles (preuve statique).
 3. Tests de prototypes locaux et données synthétiques (preuve circonscrite).
-4. Comparaison différentielle sur Windows physique de référence et Linux/Wine réel, même binaire PE, environnement/version gelés.
+4. Comparaison différentielle réelle sur Windows de référence et Linux/Wine, même binaire PE, environnement/version gelés. Distinguer résultats en VM (laboratoire autorisé) et résultats sur matériel physique.
 5. Recettes d'applications réelles, versions, opérations métier, matériel, régressions et sécurité.
 
-Les niveaux 4 et 5 restent à réaliser. Les mesures de niveaux 1–3 ne constituent pas une preuve de compatibilité de toutes les applications ni un taux de couverture de Windows.
+Les niveaux 4 et 5 restent à réaliser et documenter. La création d’un workflow ne constitue pas un résultat. Les mesures de niveaux 1–3 ne constituent pas une preuve de compatibilité de toutes les applications ni un taux de couverture de Windows.
 
 ## Feuille de route
 
 - R0.7 : recherche documentaire et prototypes terminés ; openKylin 3.0 SP1 et Fedora Kinoite 45 à qualifier physiquement (aucun choix définitif).
 - R0.8 : analyser projets complémentaires et stratégie amont/maintenance/licences.
 - R0.9 : consolider architecture, modules indépendants, critères d'acceptation et décisions à ratifier.
-- R1 : prototypage et qualification différentielle des interfaces Win32/NT, packages, graphismes et multimédia ; campagne matérielle.
-- R2 : installer et éprouver des versions précises d'applications réelles sur des scénarios de bout en bout, mesurer fiabilité et performances.
+- R1 : prototypage et qualification différentielle des interfaces Win32/NT, packages, graphismes et multimédia ; R1-S ouvert en parallèle de R0.8/R0.9, comparaison VM puis campagne matérielle distincte.
+- R2 : installer et éprouver des versions précises d’applications réelles sur des scénarios de bout en bout, mesurer fiabilité et performances.
+- R3 : correctifs amont prouvés par divergences, intégration système et corrections de régression. Cette numérotation actualise le plan historique du 3 décembre, conservé sans réécriture.
 
 ## Reproduction et archivage
 

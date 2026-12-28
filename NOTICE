@@ -1,0 +1,9 @@
+ArchiOS
+Copyright 2026 ArchiOS contributors
+
+Original project contributions are distributed under the Apache License, Version 2.0.
+Third-party components (including Wine, DXVK, VKD3D-Proton and Linux) and
+materials cited in research retain their respective licenses and notices.
+This notice does not grant rights to third-party software or redistribute
+their source or binaries. A component-by-component review remains necessary
+before integrating or distributing an operating system image.

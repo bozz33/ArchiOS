@@ -1,0 +1,24 @@
+test_boolean_not_int (test_qualification.Qualification.test_boolean_not_int) ... ok
+test_complete (test_qualification.Qualification.test_complete) ... ok
+test_corrupt_report (test_qualification.Qualification.test_corrupt_report) ... ok
+test_different_binaries (test_qualification.Qualification.test_different_binaries) ... ok
+test_different_error (test_qualification.Qualification.test_different_error) ... ok
+test_duplicate_case (test_qualification.Qualification.test_duplicate_case) ... ok
+test_duplicate_json (test_qualification.Qualification.test_duplicate_json) ... ok
+test_inconsistent_status (test_qualification.Qualification.test_inconsistent_status) ... ok
+test_metric_separate (test_qualification.Qualification.test_metric_separate) ... ok
+test_mismatched_repeats (test_qualification.Qualification.test_mismatched_repeats) ... ok
+test_missing_both (test_qualification.Qualification.test_missing_both) ... ok
+test_nonfinite (test_qualification.Qualification.test_nonfinite) ... ok
+test_same_failure_not_pass (test_qualification.Qualification.test_same_failure_not_pass) ... ok
+test_summary_mismatch (test_qualification.Qualification.test_summary_mismatch) ... ok
+test_summary_missing (test_qualification.Qualification.test_summary_missing) ... ok
+test_timeout_exit (test_qualification.Qualification.test_timeout_exit) ... ok
+test_wrong_expected (test_qualification.Qualification.test_wrong_expected) ... ok
+test_wrong_runtime (test_qualification.Qualification.test_wrong_runtime) ... ok
+test_wrong_scope (test_qualification.Qualification.test_wrong_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.034s
+
+OK

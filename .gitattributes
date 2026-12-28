@@ -1,0 +1,8 @@
+# Preserve reproducible research source and evidence hashes across operating systems.
+* text=auto eol=lf
+*.exe -text
+*.dll -text
+*.zip -text
+*.png -text
+*.jpg -text
+*.pdf -text
