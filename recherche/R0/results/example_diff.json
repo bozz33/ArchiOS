@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "reference": "/mnt/data/Windows_Compat_R0_2026-12-03/results/example_windows.jsonl",
+  "candidate": "/mnt/data/Windows_Compat_R0_2026-12-03/results/example_wine.jsonl",
+  "counts": {
+    "MATCH": 1,
+    "DIFF": 1,
+    "MISSING_IN_WINE": 0,
+    "EXTRA_IN_WINE": 0
+  },
+  "tests_compared": 2,
+  "cases": [
+    {
+      "case": "sync.initial_timeout",
+      "state": "MATCH",
+      "windows": {
+        "case": "sync.initial_timeout",
+        "ok": true,
+        "observed": 258,
+        "expected": 258
+      },
+      "wine": {
+        "case": "sync.initial_timeout",
+        "ok": true,
+        "observed": 258,
+        "expected": 258
+      }
+    },
+    {
+      "case": "sync.signaled_wait",
+      "state": "DIFF",
+      "windows": {
+        "case": "sync.signaled_wait",
+        "ok": true,
+        "observed": 0,
+        "expected": 0
+      },
+      "wine": {
+        "case": "sync.signaled_wait",
+        "ok": false,
+        "observed": 258,
+        "expected": 0
+      }
+    }
+  ],
+  "caution": "This reports agreement only for the cases executed, not 100% compatibility."
+}

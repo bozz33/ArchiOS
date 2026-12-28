@@ -1,0 +1,60 @@
+{
+  "scope": "native Linux only; no Wine, Windows, DirectX or GPU performance certification",
+  "kernel": "6.18.64",
+  "architecture": "x86_64",
+  "python": "3.12.16",
+  "drm_render_nodes": [],
+  "vulkan_icd_manifests_common_paths": [],
+  "opencl_icd_common_paths": [],
+  "vulkan": {
+    "loader": "libvulkan.so.1",
+    "loader_instance_version": "1.4.309",
+    "loader_version_query_result": 0,
+    "requested_instance_version": "1.0.0",
+    "create_instance_result": -9,
+    "physical_device_count": null,
+    "windows_qualification": false,
+    "status": "blocked",
+    "reason": "Vulkan instance creation failed"
+  },
+  "opencl": {
+    "loader": "libOpenCL.so.1",
+    "result": -1001,
+    "platform_count": 0,
+    "status": "blocked",
+    "windows_qualification": false
+  },
+  "egl_gles_software": {
+    "status": "pass",
+    "egl_version": "1.5",
+    "gl_version": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "vendor": "Mesa",
+    "pixel_bytes": 64,
+    "pixel_exact_match": true,
+    "gl_error": 0,
+    "pixel_sha256": "06341afce585c3b4c410c811cc08e829dca1f6886713745e97fc3214cb06f225",
+    "software_requested": true,
+    "windows_qualification": false
+  },
+  "media": {
+    "video": {
+      "status": "pass",
+      "input_bytes": 3072,
+      "decoded_bytes": 3072,
+      "exact_match": true,
+      "input_sha256": "15f7fc800dbc53e278451d9107447af937e65bc6dbe64c92aaf8f1be06053774",
+      "decoded_sha256": "15f7fc800dbc53e278451d9107447af937e65bc6dbe64c92aaf8f1be06053774",
+      "windows_qualification": false
+    },
+    "audio_fixture": {
+      "status": "pass",
+      "input_bytes": 8192,
+      "decoded_bytes": 8192,
+      "exact_match": true,
+      "input_sha256": "73f54235e50f4473f9fd8208b4e7f69d711c89a39026d85ac9b0e56ba7050231",
+      "decoded_sha256": "73f54235e50f4473f9fd8208b4e7f69d711c89a39026d85ac9b0e56ba7050231",
+      "windows_qualification": false
+    }
+  }
+}

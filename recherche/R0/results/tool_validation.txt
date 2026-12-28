@@ -1,0 +1,13 @@
+test_disagreement (test_compare_results.ComparatorTests.test_disagreement) ... ok
+test_duplicate_rejected (test_compare_results.ComparatorTests.test_duplicate_rejected) ... ok
+test_identical_results (test_compare_results.ComparatorTests.test_identical_results) ... ok
+test_invalid_json_rejected (test_compare_results.ComparatorTests.test_invalid_json_rejected) ... ok
+test_missing (test_compare_results.ComparatorTests.test_missing) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK
+MATCH           sync.initial_timeout
+DIFF            sync.signaled_wait
+TOTAL: {'MATCH': 1, 'DIFF': 1, 'MISSING_IN_WINE': 0, 'EXTRA_IN_WINE': 0}

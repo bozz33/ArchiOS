@@ -1,0 +1,2 @@
+{"case":"sync.initial_timeout","ok":true,"observed":258,"expected":258}
+{"case":"sync.signaled_wait","ok":false,"observed":258,"expected":0}

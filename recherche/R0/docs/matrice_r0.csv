@@ -1,0 +1,12 @@
+priorite,domaine,source_wine,source_reactos,tests_existants,inspection_R0,risque,action_R1
+P0,Chargement PE,dlls/ntdll/loader.c,,dlls/ntdll/tests/virtual.c,source_vue,ÉLEVÉ,Identifier scénarios d'import/manifestes/TLS
+P0,Handles,server/handle.c,ntoskrnl/ob/obhandle.c,dlls/ntdll/tests/om.c,sources_vues,ÉLEVÉ,Tester duplication héritage droits
+P0,Processus,server/process.c,,dlls/ntdll/tests/thread.c,source_vue,ÉLEVÉ,Tester création terminaison héritage
+P0,Synchronisation,dlls/ntdll/unix/sync.c,,dlls/ntdll/tests/sync.c,source_et_tests_vus,ÉLEVÉ,Exécuter suites avec sans NTSYNC
+P0,Fichiers, dlls/kernelbase/file.c,ntoskrnl/io/iomgr/file.c,dlls/ntdll/tests/file.c,sources_et_tests_vus,ÉLEVÉ,Comparer partage chemins codes erreurs
+P1,Services Windows,server/process.c,,dlls/advapi32/tests/service.c,a_verifier,ÉLEVÉ,Inventaire démarrage service
+P1,Registre,server/registry.c,,dlls/ntdll/tests/reg.c,a_verifier,MOYEN,Comparer droits WOW64 notifications
+P1,COM/RPC,dlls/ole32/,dll/win32/ole32/,dlls/ole32/tests/,a_verifier,ÉLEVÉ,Inventaire COM threading activation
+P1,Graphics D3D,dlls/d3d11/,dll/directx/wine/d3d11/,dlls/d3d11/tests/,WINESYNC_verifie,ÉLEVÉ,Étude versions et backends Vulkan
+P2,Framework .NET,dlls/mscoree/,,dlls/mscoree/tests/,a_verifier,ÉLEVÉ,Établir corpus WPF WinForms
+P2,Pilotes noyau,non_support_general,ntoskrnl/;drivers/,aucun_test_general,limite_architecturale,CRITIQUE,Étude de faisabilité par famille de pilotes

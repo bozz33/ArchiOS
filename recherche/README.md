@@ -1,0 +1,48 @@
+# ArchiOS — dossier de recherche WCE
+
+**État au 28 décembre 2026.** ArchiOS est un projet de système d'exploitation Linux compatible avec les applications Windows. WCE (Windows Compatibility Engine) est son moteur de compatibilité envisagé. Ce dépôt de recherche n'est pas encore une distribution installable.
+
+## Objectif et contraintes
+
+- Exécuter les applications Windows sans Windows invité ni machine virtuelle requise chez l'utilisateur.
+- Conserver Linux comme noyau et ses pilotes matériels natifs.
+- Cibler d'abord x86-64, avec WoW64 pour les logiciels Windows 32 bits.
+- Réutiliser les briques mûres (Wine, DXVK, VKD3D-Proton et composants Linux) et étudier les manques avant d'implémenter de nouveaux composants. Rust est proposé pour le plan de contrôle, non pour réécrire systématiquement toutes les couches existantes.
+- Qualifier un comportement, pas simplement le lancement ; ne pas promettre une compatibilité universelle sans preuve. Respecter licences, droits, intégrité des protections et isolation.
+
+## Registre des phases
+
+| Phase | Contenu | Niveau de preuve / état |
+|---|---|---|
+| [R0](R0/README.md) | [Étude Windows/Wine/ReactOS](R0/docs/Etude_Windows_Wine_ReactOS_2026-12-03.md), [rapport initial](R0/docs/R0_rapport.md), [matrice](R0/docs/matrice_r0.csv), protocole PE, outils de comparaison | Archives originales du 3 décembre ; exemples synthétiques, exécution PE à faire |
+| [R0.1–R0.2](R0.1-R0.2/Synthese_historique.md) | Contraintes, choix techniques et comparaisons de candidats | Synthèse reconstituée, originaux indisponibles |
+| [R0.3](R0.3/WCE_Audit_Source_R0.3_2026-12-28.md) | WineServer, NTSYNC, WoW64, ReactOS, tests du noyau | 21 lectures, 8 assertions de présence statique |
+| [R0.4](R0.4/WCE_Recherche_R0.4_Architecture_NT_2026-12-28.md) | ABI NT, PE, mémoire, objets, sécurité, pilotes ; [sonde C](R0.4/WCE_R0.4_abi_probe.c) | 26 lectures, 10/10 observations ABI en ELF natif, pas d'exécution PE |
+| [R0.5](R0.5/WCE_Recherche_R0.5_Ecosysteme_Applicatif_2026-12-28.md) | COM/OLE, MSI/MSIX, .NET, WinRT, WebView2, ADO ; [précontrôle Python](R0.5/WCE_R0.5_preflight.py) | 56 lectures réussies sur 61 tentatives, 20 tests synthétiques |
+| [R0.6](R0.6/WCE_Recherche_R0.6_Graphismes_GPU_Multimedia_2026-12-28.md) | DirectX, graphismes, GPU, multimédia, bureau, compute ; [sonde](R0.6/WCE_R0.6_native_probe.py), [mesures](R0.6/native_probe_results.json), [inventaire reconstitué](R0.6/source_inventory_reconstitue.json), [delta DXVK](R0.6/dxvk_required_features_delta.json) | 88/101 lectures comptabilisées initialement ; 61/63 relectures documentées à l'archivage ; 3 essais natifs réussis et 2 bloqués ; qualification Windows et GPU physique ouverte |
+
+Les archives R0 et R0.3–R0.5 ont été importées sans modification des originaux. R0.1–R0.2 sont des synthèses historiques, non des originaux. R0.6 est le nouveau rapport de recherche ; son journal détaillé initial de lectures n'a pas été conservé et le registre reconstitué est explicitement distinct. Les références de tiers sont des sources d'étude ; aucun choix de version de production n'est implicitement ratifié.
+
+## Niveaux de preuve
+
+1. Documentation et obligations d'API (contrats annoncés).
+2. Audit code source avec tag/commit, chemin, lignes et empreinte disponibles (preuve statique).
+3. Tests de prototypes locaux et données synthétiques (preuve circonscrite).
+4. Comparaison différentielle sur Windows physique de référence et Linux/Wine réel, même binaire PE, environnement/version gelés.
+5. Recettes d'applications réelles, versions, opérations métier, matériel, régressions et sécurité.
+
+Les niveaux 4 et 5 restent à réaliser. Les mesures de niveaux 1–3 ne constituent pas une preuve de compatibilité de toutes les applications ni un taux de couverture de Windows.
+
+## Feuille de route
+
+- R0.7 : auditer distribution candidate, noyau, matériel, UEFI/Secure Boot, mises à jour, image atomique, sécurité, signature et rollback.
+- R0.8 : analyser projets complémentaires et stratégie amont/maintenance/licences.
+- R0.9 : consolider architecture, modules indépendants, critères d'acceptation et décisions à ratifier.
+- R1 : prototypage et qualification différentielle des interfaces Win32/NT, packages, graphismes et multimédia ; campagne matérielle.
+- R2 : installer et éprouver des versions précises d'applications réelles sur des scénarios de bout en bout, mesurer fiabilité et performances.
+
+## Reproduction et archivage
+
+Chaque phase contient son rapport, ses scripts disponibles et ses limites. Pour les vérifications d'import : [journal](verification_import_2026-12-28.txt). Consulter les instructions R0 avant tout test Windows. Aucun exécutable Windows, artefact binaire de tiers, clé, licence propriétaire ou donnée métier n'est ajouté à ce dossier.
+
+La branche `recherche` accueille les recherches, décisions motivées, sources, sondes et résultats. Toute future étude doit distinguer hypothèse, observation statique, mesure réelle, blocage et décision proposée. Conserver les rapports antérieurs et ajouter les nouvelles versions sans réécrire l'historique.

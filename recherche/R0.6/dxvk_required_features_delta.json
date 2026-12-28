@@ -1,0 +1,635 @@
+{
+  "scope": "Appels ENABLE_FEATURE ou ENABLE_EXT_FEATURE dont le troisième argument est littéralement true ; comparaison de lignes du fichier ciblé, pas d'ensemble exhaustif des prérequis Vulkan.",
+  "file": "src/dxvk/dxvk_device_info.cpp",
+  "source_repo": "doitsujin/dxvk",
+  "extraction_pattern": "^\\s*(ENABLE_(?:EXT_)?FEATURE)\\(([^,]+),\\s*([^,]+),\\s*true\\s*\\)",
+  "versions": [
+    {
+      "tag": "v2.7",
+      "sha": "9a45f10ae2588ddbca9037e69cb32ed3e8cfe569",
+      "items": [
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "depthBiasClamp",
+          "line": 709
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "depthClamp",
+          "line": 711
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "dualSrcBlend",
+          "line": 713
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "fillModeNonSolid",
+          "line": 714
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "fullDrawIndexUint32",
+          "line": 716
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "geometryShader",
+          "line": 717
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "imageCubeArray",
+          "line": 718
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "independentBlend",
+          "line": 719
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "multiDrawIndirect",
+          "line": 721
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "multiViewport",
+          "line": 722
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "occlusionQueryPrecise",
+          "line": 723
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "robustBufferAccess",
+          "line": 725
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "sampleRateShading",
+          "line": 726
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "shaderClipDistance",
+          "line": 728
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "shaderCullDistance",
+          "line": 729
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "shaderImageGatherExtended",
+          "line": 731
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "shaderInt64",
+          "line": 733
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "shaderSampledImageArrayDynamicIndexing",
+          "line": 734
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "textureCompressionBC",
+          "line": 747
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk11",
+          "feature": "shaderDrawParameters",
+          "line": 752
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "bufferDeviceAddress",
+          "line": 755
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "descriptorIndexing",
+          "line": 756
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "descriptorBindingSampledImageUpdateAfterBind",
+          "line": 757
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "descriptorBindingUpdateUnusedWhilePending",
+          "line": 758
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "descriptorBindingPartiallyBound",
+          "line": 759
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "hostQueryReset",
+          "line": 761
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "runtimeDescriptorArray",
+          "line": 762
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "samplerMirrorClampToEdge",
+          "line": 764
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "timelineSemaphore",
+          "line": 768
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "uniformBufferStandardLayout",
+          "line": 769
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "vulkanMemoryModel",
+          "line": 770
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk13",
+          "feature": "dynamicRendering",
+          "line": 772
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk13",
+          "feature": "maintenance4",
+          "line": 773
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk13",
+          "feature": "shaderDemoteToHelperInvocation",
+          "line": 776
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk13",
+          "feature": "shaderZeroInitializeWorkgroupMemory",
+          "line": 777
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk13",
+          "feature": "synchronization2",
+          "line": 778
+        },
+        {
+          "macro": "ENABLE_EXT_FEATURE",
+          "struct": "extRobustness2",
+          "feature": "robustBufferAccess2",
+          "line": 840
+        },
+        {
+          "macro": "ENABLE_EXT_FEATURE",
+          "struct": "extRobustness2",
+          "feature": "nullDescriptor",
+          "line": 842
+        },
+        {
+          "macro": "ENABLE_EXT_FEATURE",
+          "struct": "khrMaintenance5",
+          "feature": "maintenance5",
+          "line": 873
+        }
+      ]
+    },
+    {
+      "tag": "v3.1",
+      "sha": "63d89d9d8f0390a2789d156522a68c474d98ceec",
+      "items": [
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "depthBiasClamp",
+          "line": 826
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "depthClamp",
+          "line": 828
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "dualSrcBlend",
+          "line": 830
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "fillModeNonSolid",
+          "line": 831
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "fragmentStoresAndAtomics",
+          "line": 832
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "fullDrawIndexUint32",
+          "line": 833
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "geometryShader",
+          "line": 834
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "imageCubeArray",
+          "line": 835
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "independentBlend",
+          "line": 836
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "multiDrawIndirect",
+          "line": 839
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "multiViewport",
+          "line": 840
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "occlusionQueryPrecise",
+          "line": 841
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "robustBufferAccess",
+          "line": 843
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "sampleRateShading",
+          "line": 844
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "samplerAnisotropy",
+          "line": 845
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "shaderClipDistance",
+          "line": 846
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "shaderCullDistance",
+          "line": 847
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "shaderImageGatherExtended",
+          "line": 849
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "shaderInt16",
+          "line": 850
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "shaderInt64",
+          "line": 851
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "shaderSampledImageArrayDynamicIndexing",
+          "line": 853
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "core.features",
+          "feature": "textureCompressionBC",
+          "line": 868
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk11",
+          "feature": "shaderDrawParameters",
+          "line": 873
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk11",
+          "feature": "storageBuffer16BitAccess",
+          "line": 874
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "bufferDeviceAddress",
+          "line": 877
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "descriptorIndexing",
+          "line": 878
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "storageBuffer8BitAccess",
+          "line": 879
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "descriptorBindingSampledImageUpdateAfterBind",
+          "line": 889
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "descriptorBindingUpdateUnusedWhilePending",
+          "line": 890
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "descriptorBindingPartiallyBound",
+          "line": 891
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "hostQueryReset",
+          "line": 893
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "runtimeDescriptorArray",
+          "line": 894
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "samplerMirrorClampToEdge",
+          "line": 896
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "scalarBlockLayout",
+          "line": 897
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "shaderInt8",
+          "line": 899
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "timelineSemaphore",
+          "line": 902
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "uniformBufferStandardLayout",
+          "line": 903
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk12",
+          "feature": "vulkanMemoryModel",
+          "line": 904
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk13",
+          "feature": "inlineUniformBlock",
+          "line": 906
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk13",
+          "feature": "computeFullSubgroups",
+          "line": 907
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk13",
+          "feature": "dynamicRendering",
+          "line": 908
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk13",
+          "feature": "maintenance4",
+          "line": 909
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk13",
+          "feature": "shaderDemoteToHelperInvocation",
+          "line": 912
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk13",
+          "feature": "shaderZeroInitializeWorkgroupMemory",
+          "line": 913
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk13",
+          "feature": "subgroupSizeControl",
+          "line": 914
+        },
+        {
+          "macro": "ENABLE_FEATURE",
+          "struct": "vk13",
+          "feature": "synchronization2",
+          "line": 915
+        },
+        {
+          "macro": "ENABLE_EXT_FEATURE",
+          "struct": "extDepthClipEnable",
+          "feature": "depthClipEnable",
+          "line": 932
+        },
+        {
+          "macro": "ENABLE_EXT_FEATURE",
+          "struct": "extRobustness2",
+          "feature": "robustBufferAccess2",
+          "line": 988
+        },
+        {
+          "macro": "ENABLE_EXT_FEATURE",
+          "struct": "extRobustness2",
+          "feature": "nullDescriptor",
+          "line": 990
+        },
+        {
+          "macro": "ENABLE_EXT_FEATURE",
+          "struct": "khrMaintenance5",
+          "feature": "maintenance5",
+          "line": 1035
+        },
+        {
+          "macro": "ENABLE_EXT_FEATURE",
+          "struct": "khrMaintenance6",
+          "feature": "maintenance6",
+          "line": 1036
+        }
+      ]
+    }
+  ],
+  "added": [
+    {
+      "macro": "ENABLE_FEATURE",
+      "struct": "core.features",
+      "feature": "fragmentStoresAndAtomics",
+      "line": 832
+    },
+    {
+      "macro": "ENABLE_FEATURE",
+      "struct": "core.features",
+      "feature": "samplerAnisotropy",
+      "line": 845
+    },
+    {
+      "macro": "ENABLE_FEATURE",
+      "struct": "core.features",
+      "feature": "shaderInt16",
+      "line": 850
+    },
+    {
+      "macro": "ENABLE_FEATURE",
+      "struct": "vk11",
+      "feature": "storageBuffer16BitAccess",
+      "line": 874
+    },
+    {
+      "macro": "ENABLE_FEATURE",
+      "struct": "vk12",
+      "feature": "storageBuffer8BitAccess",
+      "line": 879
+    },
+    {
+      "macro": "ENABLE_FEATURE",
+      "struct": "vk12",
+      "feature": "scalarBlockLayout",
+      "line": 897
+    },
+    {
+      "macro": "ENABLE_FEATURE",
+      "struct": "vk12",
+      "feature": "shaderInt8",
+      "line": 899
+    },
+    {
+      "macro": "ENABLE_FEATURE",
+      "struct": "vk13",
+      "feature": "inlineUniformBlock",
+      "line": 906
+    },
+    {
+      "macro": "ENABLE_FEATURE",
+      "struct": "vk13",
+      "feature": "computeFullSubgroups",
+      "line": 907
+    },
+    {
+      "macro": "ENABLE_FEATURE",
+      "struct": "vk13",
+      "feature": "subgroupSizeControl",
+      "line": 914
+    },
+    {
+      "macro": "ENABLE_EXT_FEATURE",
+      "struct": "extDepthClipEnable",
+      "feature": "depthClipEnable",
+      "line": 932
+    },
+    {
+      "macro": "ENABLE_EXT_FEATURE",
+      "struct": "khrMaintenance6",
+      "feature": "maintenance6",
+      "line": 1036
+    }
+  ],
+  "removed": []
+}

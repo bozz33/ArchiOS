@@ -1,0 +1,508 @@
+{
+  "scope": "Relecture des chemins explicitement cités dans le rapport R0.6; cet inventaire reconstitué est distinct du journal initial de 101 tentatives, qui n'a pas été conservé.",
+  "date": "2026-12-28",
+  "attempts": 63,
+  "successes": 61,
+  "files": [
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/wined3d/directx.c",
+      "sha": "2b673123bb28812fcd28c796a8bf34c13957cf10",
+      "lines": 3516,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/wined3d/directx.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/wined3d/wined3d_main.c",
+      "sha": "91d8dd567ff79a1b94abcdd1471b8a8ebdd9d6e4",
+      "lines": 969,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/wined3d/wined3d_main.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/wined3d/adapter_gl.c",
+      "sha": "e33e27b4cc37052c35d067082034348641577cd8",
+      "lines": 5182,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/wined3d/adapter_gl.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/wined3d/adapter_vk.c",
+      "sha": "86f7971fda7fcd381152572f30d887ac7e04d31a",
+      "lines": 2654,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/wined3d/adapter_vk.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/wined3d/swapchain.c",
+      "sha": "0e3cc466d92b309d642347dc3ccdd6dcaf618c55",
+      "lines": 2559,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/wined3d/swapchain.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/d3d12/d3d12_main.c",
+      "sha": "3ba7db882fccd4fc836b3213fd9a184baa826887",
+      "lines": 409,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/d3d12/d3d12_main.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/winevulkan/vulkan.c",
+      "sha": "0f49148ee15b55dfcdd947f3a49cef4e212074e5",
+      "lines": 1028,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/winevulkan/vulkan.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/winevulkan/loader.c",
+      "sha": "33a3c80e3f46446573047fd552d30ed6f37ae3f7",
+      "lines": 860,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/winevulkan/loader.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/win32u/vulkan.c",
+      "sha": "3c9bc02a997193773d32c32465c88805e0f3649d",
+      "lines": 3132,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/win32u/vulkan.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/dxva2/main.c",
+      "sha": "c74c0116d227d806c7c732580a5394040f4aa8db",
+      "lines": 1374,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/dxva2/main.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/d3d11/device.c",
+      "sha": "60ce120c2541c708d1749d5744bc7981bc3a140d",
+      "lines": 8181,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/d3d11/device.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/mfreadwrite/writer.c",
+      "sha": "e57bf4764ec3a329a0ca99595f358d6e1595f992",
+      "lines": 1263,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/mfreadwrite/writer.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/dxgi/swapchain.c",
+      "sha": "5c49c7f248207e53490170e2897e6a70e92d89d3",
+      "lines": 3436,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/dxgi/swapchain.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/opencl/pe_thunks.c",
+      "sha": "f34826e5377000f3543dcd5c4e6c2e1d18399eb5",
+      "lines": 677,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/opencl/pe_thunks.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/opencl/unix_thunks.c",
+      "sha": "5de92f470940437a6156de230d7b8016c43a8df5",
+      "lines": 665,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/opencl/unix_thunks.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/winewayland.drv/vulkan.c",
+      "sha": "f8fd372757d5945a8366692ed022938b6e51538c",
+      "lines": 122,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/winewayland.drv/vulkan.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/winex11.drv/vulkan.c",
+      "sha": "421971178a750196e022c6f3c06e1edadd48f123",
+      "lines": 116,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/winex11.drv/vulkan.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/dwrite/font.c",
+      "sha": "c1aae46738ad94402bf5b5c286cff10cb883ca24",
+      "lines": 8179,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/dwrite/font.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/d2d1/device.c",
+      "sha": "3969046d5b3ef1e51d1b7c9475d4051a951a80ca",
+      "lines": 4735,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/d2d1/device.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/windowscodecs/main.c",
+      "sha": "27012f7431d09f88216aec20ed8a58a85b52d5b5",
+      "lines": 134,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/windowscodecs/main.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/mscms/profile.c",
+      "sha": "395fe50dabfc753a9cf9816eec288670058d11a0",
+      "lines": 1529,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/mscms/profile.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/quartz/filtergraph.c",
+      "sha": "17e5bb1c5b3ebda88d5aa6b53d54490ceb066fe9",
+      "lines": 5758,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/quartz/filtergraph.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/mfplat/main.c",
+      "sha": "01d9d2ddd898ca33782e3a60dd1a6d28ab01750e",
+      "lines": 9504,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/mfplat/main.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/mfreadwrite/reader.c",
+      "sha": "d7653c2dd14bbcd70d0f7f8b713463619c692982",
+      "lines": 3241,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/mfreadwrite/reader.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/mfmediaengine/main.c",
+      "sha": "2ababd674d78518c69698a5146837def7be2efe3",
+      "lines": 3710,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/mfmediaengine/main.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/winegstreamer/wg_transform.c",
+      "sha": "f8bf44747568dd09120252e181783f92fe2f8e08",
+      "lines": 1506,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/winegstreamer/wg_transform.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/winegstreamer/wg_parser.c",
+      "sha": "1a29015356efdd90e39a0ffa998b0b99f7d06cb2",
+      "lines": 2354,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/winegstreamer/wg_parser.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/winegstreamer/unixlib.c",
+      "sha": "354a7ba70471e8ca906a11d8d9d0a291085bb362",
+      "lines": 343,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/winegstreamer/unixlib.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/mmdevapi/client.c",
+      "sha": "4538eca9e1c4c8f80a37d2311bc99a33f3b5276a",
+      "lines": 1782,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/mmdevapi/client.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/winepulse.drv/pulse.c",
+      "sha": "7c8d872c604b9a83e66138f2fd76406d226c6e85",
+      "lines": 3062,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/winepulse.drv/pulse.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/winealsa.drv/alsa.c",
+      "sha": "aea4ddfa326ff10429fb25166067695f752b0139",
+      "lines": 2919,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/winealsa.drv/alsa.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/xaudio2_7/xaudio_dll.c",
+      "sha": "fe9351e8b4aefb0715a63c000deb4b45d7133eb8",
+      "lines": 2078,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/xaudio2_7/xaudio_dll.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/dsound/dsound.c",
+      "sha": "fe8011d9b941658b775339879a0278a017869226",
+      "lines": 1158,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/dsound/dsound.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.0",
+      "path": "dlls/nvcuda/nvcuda.c",
+      "status": "non récupéré"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.18",
+      "path": "dlls/dxva2/main.c",
+      "sha": "c74c0116d227d806c7c732580a5394040f4aa8db",
+      "lines": 1374,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.18/dlls/dxva2/main.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.18",
+      "path": "dlls/d3d11/device.c",
+      "sha": "10ef8c34a196e0f5605632fd080540a89650154d",
+      "lines": 8197,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.18/dlls/d3d11/device.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.18",
+      "path": "dlls/mfreadwrite/writer.c",
+      "sha": "88d523a46a61d541f82f16b264c9cabff092cb4a",
+      "lines": 1396,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.18/dlls/mfreadwrite/writer.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.18",
+      "path": "dlls/dxgi/swapchain.c",
+      "sha": "1186527d89922e61304e0b7890f0b526b88b33c7",
+      "lines": 3502,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.18/dlls/dxgi/swapchain.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.18",
+      "path": "dlls/opencl/pe_thunks.c",
+      "sha": "f34826e5377000f3543dcd5c4e6c2e1d18399eb5",
+      "lines": 677,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.18/dlls/opencl/pe_thunks.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.18",
+      "path": "dlls/opencl/unix_thunks.c",
+      "sha": "5de92f470940437a6156de230d7b8016c43a8df5",
+      "lines": 665,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.18/dlls/opencl/unix_thunks.c"
+    },
+    {
+      "repo": "wine-mirror/wine",
+      "ref": "wine-11.18",
+      "path": "dlls/winewayland.drv/vulkan.c",
+      "sha": "b2c435cb7a4275a5bf23bebdc12c944693f055e7",
+      "lines": 111,
+      "url": "https://github.com/wine-mirror/wine/blob/wine-11.18/dlls/winewayland.drv/vulkan.c"
+    },
+    {
+      "repo": "doitsujin/dxvk",
+      "ref": "v2.7",
+      "path": "README.md",
+      "sha": "2f8edf414355706f9d418d72d150114ced18c1c8",
+      "lines": 182,
+      "url": "https://github.com/doitsujin/dxvk/blob/v2.7/README.md"
+    },
+    {
+      "repo": "doitsujin/dxvk",
+      "ref": "v2.7",
+      "path": "src/dxvk/dxvk_device_info.cpp",
+      "sha": "9a45f10ae2588ddbca9037e69cb32ed3e8cfe569",
+      "lines": 934,
+      "url": "https://github.com/doitsujin/dxvk/blob/v2.7/src/dxvk/dxvk_device_info.cpp"
+    },
+    {
+      "repo": "doitsujin/dxvk",
+      "ref": "v2.7",
+      "path": "src/dxvk/dxvk_instance.h",
+      "sha": "7e426d02f72b893e198a895a798eb46d66b7ef33",
+      "lines": 224,
+      "url": "https://github.com/doitsujin/dxvk/blob/v2.7/src/dxvk/dxvk_instance.h"
+    },
+    {
+      "repo": "doitsujin/dxvk",
+      "ref": "v3.1",
+      "path": "README.md",
+      "sha": "d85a97f7260f1e62d35c73801c75b6a7cae0824e",
+      "lines": 185,
+      "url": "https://github.com/doitsujin/dxvk/blob/v3.1/README.md"
+    },
+    {
+      "repo": "doitsujin/dxvk",
+      "ref": "v3.1",
+      "path": "src/dxvk/dxvk_device_info.cpp",
+      "sha": "63d89d9d8f0390a2789d156522a68c474d98ceec",
+      "lines": 1121,
+      "url": "https://github.com/doitsujin/dxvk/blob/v3.1/src/dxvk/dxvk_device_info.cpp"
+    },
+    {
+      "repo": "doitsujin/dxvk",
+      "ref": "v3.1",
+      "path": "src/dxvk/dxvk_instance.h",
+      "sha": "1b0263ed6df1dc14dc173028dabbab0ba50cd972",
+      "lines": 233,
+      "url": "https://github.com/doitsujin/dxvk/blob/v3.1/src/dxvk/dxvk_instance.h"
+    },
+    {
+      "repo": "doitsujin/dxvk",
+      "ref": "v3.1",
+      "path": "meson.build",
+      "sha": "a87fa492f8ffb37e8a3eb239330351d4fe8e4ebd",
+      "lines": 230,
+      "url": "https://github.com/doitsujin/dxvk/blob/v3.1/meson.build"
+    },
+    {
+      "repo": "doitsujin/dxvk",
+      "ref": "v3.1",
+      "path": ".gitmodules",
+      "sha": "beb371886ab6cd0e1e216f5cf91303ec7d11991c",
+      "lines": 17,
+      "url": "https://github.com/doitsujin/dxvk/blob/v3.1/.gitmodules"
+    },
+    {
+      "repo": "doitsujin/dxvk",
+      "ref": "v3.1",
+      "path": "src/d3d9/d3d9_main.cpp",
+      "sha": "3fe778a3f834e3532331ce46e484fd8ce5b624b6",
+      "lines": 121,
+      "url": "https://github.com/doitsujin/dxvk/blob/v3.1/src/d3d9/d3d9_main.cpp"
+    },
+    {
+      "repo": "doitsujin/dxvk",
+      "ref": "v3.1",
+      "path": "src/dxgi/dxgi_swapchain.cpp",
+      "sha": "767a78374a60c3115bf8311a5d02a8a6d1497c21",
+      "lines": 1092,
+      "url": "https://github.com/doitsujin/dxvk/blob/v3.1/src/dxgi/dxgi_swapchain.cpp"
+    },
+    {
+      "repo": "HansKristian-Work/vkd3d-proton",
+      "ref": "v3.2",
+      "path": "README.md",
+      "sha": "17dff71c2496bb6a282ae4c13d44e001945532b0",
+      "lines": 512,
+      "url": "https://github.com/HansKristian-Work/vkd3d-proton/blob/v3.2/README.md"
+    },
+    {
+      "repo": "HansKristian-Work/vkd3d-proton",
+      "ref": "v3.2",
+      "path": "libs/vkd3d/device.c",
+      "sha": "53da50dff81568f8506f15015597bd0617ef65cc",
+      "lines": 11485,
+      "url": "https://github.com/HansKristian-Work/vkd3d-proton/blob/v3.2/libs/vkd3d/device.c"
+    },
+    {
+      "repo": "HansKristian-Work/vkd3d-proton",
+      "ref": "v3.2",
+      "path": "libs/vkd3d/command.c",
+      "sha": "c97af6a0b421de5f75a40f8cf03e352cd5cb9fa5",
+      "lines": 27832,
+      "url": "https://github.com/HansKristian-Work/vkd3d-proton/blob/v3.2/libs/vkd3d/command.c"
+    },
+    {
+      "repo": "HansKristian-Work/vkd3d-proton",
+      "ref": "v3.2",
+      "path": "libs/vkd3d/resource.c",
+      "sha": "b95ca8152a00e6588babe6676b33b9aa7c09047e",
+      "lines": 11383,
+      "url": "https://github.com/HansKristian-Work/vkd3d-proton/blob/v3.2/libs/vkd3d/resource.c"
+    },
+    {
+      "repo": "HansKristian-Work/vkd3d-proton",
+      "ref": "v3.2",
+      "path": "libs/vkd3d/state.c",
+      "sha": "8a552e22b01bc984762723708c66c2d11c000b50",
+      "lines": 8418,
+      "url": "https://github.com/HansKristian-Work/vkd3d-proton/blob/v3.2/libs/vkd3d/state.c"
+    },
+    {
+      "repo": "HansKristian-Work/vkd3d-proton",
+      "ref": "v3.2",
+      "path": "libs/vkd3d/swapchain.c",
+      "sha": "14e8f01c6193b882e36b889b5d5262c33592cb6a",
+      "lines": 4131,
+      "url": "https://github.com/HansKristian-Work/vkd3d-proton/blob/v3.2/libs/vkd3d/swapchain.c"
+    },
+    {
+      "repo": "FNA-XNA/FAudio",
+      "ref": null,
+      "path": "README.md",
+      "status": "non récupéré"
+    },
+    {
+      "repo": "SveSop/nvcuda",
+      "ref": null,
+      "path": "README.md",
+      "sha": "0438f973fc024064ec0eae1faaa95950f35559b0",
+      "lines": 59,
+      "url": "https://github.com/SveSop/nvcuda/blob/master/README.md"
+    },
+    {
+      "repo": "jp7677/dxvk-nvapi",
+      "ref": null,
+      "path": "README.md",
+      "sha": "b27de76c3194b97bacb587b7ff3962d1b94277a8",
+      "lines": 202,
+      "url": "https://github.com/jp7677/dxvk-nvapi/blob/master/README.md"
+    },
+    {
+      "repo": "microsoft/D3D11On12",
+      "ref": null,
+      "path": "README.md",
+      "sha": "046542e815f177c620fdb53addc807136b2fbdcd",
+      "lines": 62,
+      "url": "https://github.com/microsoft/D3D11On12/blob/master/README.md"
+    },
+    {
+      "repo": "microsoft/D3D12TranslationLayer",
+      "ref": null,
+      "path": "README.md",
+      "sha": "106ab54c9c57de9e3e535237768204db61a7612b",
+      "lines": 76,
+      "url": "https://github.com/microsoft/D3D12TranslationLayer/blob/master/README.md"
+    },
+    {
+      "repo": "ValveSoftware/Proton",
+      "ref": "proton_11.0",
+      "path": "README.md",
+      "sha": "49e90aa9b4ff213e37e9349c8cc835ea54afbffe",
+      "lines": 365,
+      "url": "https://github.com/ValveSoftware/Proton/blob/proton_11.0/README.md"
+    }
+  ]
+}
