@@ -1,0 +1,117 @@
+{
+  "source_commit": "d820c8c28ab539d57b768f5c79adae9e082b4f8c",
+  "workflow_run_id": 52287835583,
+  "workflow_url": "https://github.com/bozz33/ArchiOS/actions/runs/52287835583",
+  "scope": "hosted_ci lab VMs \u2014 real Win32 differential smoke, not physical hardware qualification",
+  "jobs": {
+    "build": {
+      "id": 161703686420,
+      "conclusion": "success"
+    },
+    "windows": {
+      "id": 161703972872,
+      "conclusion": "success"
+    },
+    "wine": {
+      "id": 161703973010,
+      "conclusion": "success"
+    },
+    "compare": {
+      "id": 161704394927,
+      "conclusion": "success"
+    }
+  },
+  "artifact_zip_sha256": {
+    "archios-r1-pe": "0cc6ee6abe33c52da57552308e00a6bad6d8d07693c9df7e553ff9f89ebbe47c",
+    "archios-r1-windows": "588363a39f568267cc2ab3ca5802d0fa5a334bd9e63230034ce8fe59fbe40c5a",
+    "archios-r1-wine": "a6160a50144578bdaa06820861d4461b781f6b850f75ae7e32876a2085c1080a",
+    "archios-r1-comparison": "d03e1ac245b54a09808cf0dff47f55df9941659e30fae30bc37b7e7faa756807"
+  },
+  "artifact_ids": {
+    "archios-r1-pe": 18047251035,
+    "archios-r1-windows": 18044974993,
+    "archios-r1-wine": 18047311234,
+    "archios-r1-comparison": 18045909752
+  },
+  "binaries": {
+    "win32_sync_probe.exe": {
+      "sha256": "c474380408daf24ee116143e49d96dec7aa92b12a793622e708d0709d4a6b4e7",
+      "size": 262085
+    },
+    "win32_probe_r0.exe": {
+      "sha256": "7dc34f13584964719a919b921c6ed14b3e2ab8b9468798ef5dfad3d0d97d4e4f",
+      "size": 254689
+    }
+  },
+  "binaries_stored_in_git": false,
+  "archived_files": {
+    "SHA256SUMS": {
+      "sha256": "20f3e326093fb62a6ae8696e0803f70cf0a2315c8ea21c3a7c98b30160ef8c2e",
+      "size": 172
+    },
+    "comparison/compare.json": {
+      "sha256": "c41892242244a1519abb6aacc73151affff3963cd16c12b2d5bc12c8b3963831",
+      "size": 128471
+    },
+    "toolchain.txt": {
+      "sha256": "19181befe64778e4dbfa0c8cb0d0a1bbf429e1c22def4a9d86015445acd74a3d",
+      "size": 432
+    },
+    "windows/report.json": {
+      "sha256": "e61d84be9367373eb7f3858166812d3323c6926e23ecd2be441b94e02db8ae45",
+      "size": 53326
+    },
+    "windows/run1.jsonl": {
+      "sha256": "a474545dc72c1ae9a4eee31b2e9dea8bc90b149a7b61c41116ecde8091f561bc",
+      "size": 8121
+    },
+    "windows/run1.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "windows/run2.jsonl": {
+      "sha256": "27980c7ec6b8f1f23fbdccf864491d7fa6573fd0e832ed14879012bd7a65410b",
+      "size": 8122
+    },
+    "windows/run2.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "windows/run3.jsonl": {
+      "sha256": "6b9a250da66ceaefcfe21d76de462514e82e1ed9b059f35c57f6e771e4efb077",
+      "size": 8120
+    },
+    "windows/run3.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "wine/report.json": {
+      "sha256": "2ae8fe4119614dddf9eb87bd5b44d18f0d451432bb2daf494cd1ff7773c337c8",
+      "size": 51291
+    },
+    "wine/run1.jsonl": {
+      "sha256": "e40ca9a5b0f8e5ad3ad9b6c7672c153f2666ea058029ab1163d03c424bc6638e",
+      "size": 8121
+    },
+    "wine/run1.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "wine/run2.jsonl": {
+      "sha256": "0999d9eb18f011404374dd08f28a3f1195539bbe2941bd30b0eeb50e2d973151",
+      "size": 8121
+    },
+    "wine/run2.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "wine/run3.jsonl": {
+      "sha256": "7c1dbbd1b0530abc30805dd452fa3eb21d9edc0c5c781c5fbd6b8d24e0a7d3cf",
+      "size": 8121
+    },
+    "wine/run3.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    }
+  }
+}

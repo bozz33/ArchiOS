@@ -4,11 +4,11 @@ Audit reçu le 28 décembre 2026. Il porte sur R0–R0.6 (commit e030fb5), alors
 
 | Constat / action | Traitement |
 |---|---|
-| Aucun vrai résultat différentiel | Priorité R1-S : 84 assertions Win32, comparateur strict et 3 répétitions sur VM; workflow et protocoles. État des exécutions vérifié séparément dans CI. |
+| Aucun vrai résultat différentiel | Priorité R1-S : 84 assertions Win32, comparateur strict et 3 répétitions sur VM; workflow et protocoles. Campagne 001 terminée : [252/252 comparaisons réelles en VM](evidence/2026-12-28-run-52287835583/README.md). |
 | CRLF/LF et empreintes | .gitattributes EOL LF, exclusions binaires, pas de réécriture/renormalisation historique. |
 | Licence | Décision utilisateur : choisir une licence recommandée; Apache-2.0 pour contributions originales, NOTICE tiers; ne change pas les licences amont. Inventaire détaillé et compatibilité de redistribution à établir avant build OS. |
-| CI manquante | Workflow tests historiques, prototypes nouveaux, compilation PE et comparaison VM. Les actions sont épinglées à des SHA vérifiés. Exécution réelle à vérifier. |
-| Main vide | Lien vers la recherche et licence au niveau du dépôt proposés; aucun code de recherche/OS sur main. |
+| CI manquante | Workflow tests historiques, prototypes nouveaux, compilation PE et comparaison VM. Les actions sont épinglées à des SHA vérifiés. Exécution réelle confirmée par le run 52287835583. |
+| Main vide | Lien vers la recherche, LICENSE, NOTICE et règles Git ajoutés à main (commit dc41e2e). Aucun code de recherche/OS sur main. |
 | Dérive numérotation | La convention du registre actuel remplace uniquement le plan historique; R0.x études, R1.x qualification des interfaces, R2 applications réelles, R3 correctifs upstream et image intégrée. Plan du 3 décembre conservé comme archive. R1-S lancé en parallèle de R0.8/R0.9. |
 | Manifeste MSIX Executable et annuaire ZIP trop tardif | Version v2 séparée : 27/27 tests locaux sur fixtures. DTD/ENTITY conservateur, pas de signature ou PE/CLR; MVP Rust ultérieur. |
 | Sonde Win32 erreurs et métadonnées | R1-S C versionnée journalise erreurs/valeurs et runtime, runner journalise empreinte/mode/version/répétition. Original R0 gardé comme preuve historique; tests fichier partage et MAX_PATH à réviser dans une suite R1-F distincte. |

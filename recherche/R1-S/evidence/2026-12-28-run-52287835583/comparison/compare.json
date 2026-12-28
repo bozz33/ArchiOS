@@ -1,0 +1,5106 @@
+{
+  "schema": 1,
+  "suite": "R1-S-v1",
+  "binary_sha256": "c474380408daf24ee116143e49d96dec7aa92b12a793622e708d0709d4a6b4e7",
+  "windows_scope": "hosted_ci",
+  "wine_scope": "hosted_ci",
+  "windows_version": "10.0.26100",
+  "wine_version": "wine-9.0 (Ubuntu 9.0~repack-4build3)",
+  "repetitions": 3,
+  "case_count_per_run": 84,
+  "functional_match": true,
+  "S12": "not_qualified: actual backend selection not established",
+  "physical_certification": false,
+  "performance_certification": false,
+  "timing_policy": "diagnostics only, no tolerance or timing gate calibrated",
+  "runs": [
+    {
+      "run": 1,
+      "cases": [
+        {
+          "case": "S01.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S01.initial",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.initial",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.initial",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S01.set",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S01.first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.first",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.first",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S01.second",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.second",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.second",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S01.reset",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.reset",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.reset",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S01.reset_wait",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.reset_wait",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.reset_wait",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S01.close",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S02.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S02.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S02.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S02.set",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S02.set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S02.set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S02.first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S02.first",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S02.first",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S02.consumed",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S02.consumed",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S02.consumed",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S02.close",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S02.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S02.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.first",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.first",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.empty",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.empty",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.empty",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.release_two",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.release_two",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.release_two",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.previous",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.previous",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.previous",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.overflow",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.overflow",
+            "status": "pass",
+            "observed": 298,
+            "expected": 298,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.overflow",
+            "status": "pass",
+            "observed": 298,
+            "expected": 298,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.consume_one",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.consume_one",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.consume_one",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.consume_two",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.consume_two",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.consume_two",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.empty_again",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.empty_again",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.empty_again",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.close",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S04.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S04.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S04.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S04.acquire",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S04.acquire",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S04.acquire",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S04.recursive",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S04.recursive",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S04.recursive",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S04.release_inner",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S04.release_inner",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S04.release_inner",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S04.release_outer",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S04.release_outer",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S04.release_outer",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S04.not_owner",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S04.not_owner",
+            "status": "pass",
+            "observed": 288,
+            "expected": 288,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S04.not_owner",
+            "status": "pass",
+            "observed": 288,
+            "expected": 288,
+            "error": 0
+          }
+        },
+        {
+          "case": "S04.close",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S04.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S04.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.thread",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.thread",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.thread",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.join",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.join",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.join",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.exit_code_read",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.exit_code_read",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.exit_code_read",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.worker_acquired",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.worker_acquired",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.worker_acquired",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.abandoned",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.abandoned",
+            "status": "pass",
+            "observed": 128,
+            "expected": 128,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.abandoned",
+            "status": "pass",
+            "observed": 128,
+            "expected": 128,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.release",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.release",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.release",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.close_thread",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.close_thread",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.close_thread",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.close_mutex",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.close_mutex",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.close_mutex",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S06.create_first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S06.create_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S06.create_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S06.create_second",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S06.create_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S06.create_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S06.lowest_index",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S06.lowest_index",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S06.lowest_index",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S06.remaining_index",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S06.remaining_index",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S06.remaining_index",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S06.empty",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S06.empty",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S06.empty",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S06.close_first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S06.close_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S06.close_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S06.close_second",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S06.close_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S06.close_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.create_first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.create_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.create_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.create_second",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.create_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.create_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.incomplete",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.incomplete",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.incomplete",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.first_preserved",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.first_preserved",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.first_preserved",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.rearm_first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.rearm_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.rearm_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.set_second",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.set_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.set_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.all",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.all",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.all",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.first_consumed",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.first_consumed",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.first_consumed",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.second_consumed",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.second_consumed",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.second_consumed",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.close_first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.close_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.close_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.close_second",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.close_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.close_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S08.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S08.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S08.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S08.relative_set",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S08.relative_set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S08.relative_set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S08.relative_wait",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S08.relative_wait",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S08.relative_wait",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S08.absolute_set",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S08.absolute_set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S08.absolute_set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S08.absolute_wait",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S08.absolute_wait",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S08.absolute_wait",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S08.close",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S08.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S08.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S09.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S09.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S09.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S09.queue",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S09.queue",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S09.queue",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S09.alertable",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S09.alertable",
+            "status": "pass",
+            "observed": 192,
+            "expected": 192,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S09.alertable",
+            "status": "pass",
+            "observed": 192,
+            "expected": 192,
+            "error": 0
+          }
+        },
+        {
+          "case": "S09.delivered_once",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S09.delivered_once",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S09.delivered_once",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S09.event_unchanged",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S09.event_unchanged",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S09.event_unchanged",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S09.close",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S09.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S09.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S10.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S10.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S10.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S10.thread_count",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S10.thread_count",
+            "status": "pass",
+            "observed": 4,
+            "expected": 4,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S10.thread_count",
+            "status": "pass",
+            "observed": 4,
+            "expected": 4,
+            "error": 0
+          }
+        },
+        {
+          "case": "S10.join",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S10.join",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S10.join",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S10.workers_ok",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S10.workers_ok",
+            "status": "pass",
+            "observed": 4,
+            "expected": 4,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S10.workers_ok",
+            "status": "pass",
+            "observed": 4,
+            "expected": 4,
+            "error": 0
+          }
+        },
+        {
+          "case": "S10.threads_closed",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S10.threads_closed",
+            "status": "pass",
+            "observed": 4,
+            "expected": 4,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S10.threads_closed",
+            "status": "pass",
+            "observed": 4,
+            "expected": 4,
+            "error": 0
+          }
+        },
+        {
+          "case": "S10.counter",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S10.counter",
+            "status": "pass",
+            "observed": 1024,
+            "expected": 1024,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S10.counter",
+            "status": "pass",
+            "observed": 1024,
+            "expected": 1024,
+            "error": 0
+          }
+        },
+        {
+          "case": "S10.close_mutex",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S10.close_mutex",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S10.close_mutex",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.duplicate",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.duplicate",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.duplicate",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.modify_denied",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.modify_denied",
+            "status": "pass",
+            "observed": 5,
+            "expected": 5,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.modify_denied",
+            "status": "pass",
+            "observed": 5,
+            "expected": 5,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.not_signaled",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.not_signaled",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.not_signaled",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.original_set",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.original_set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.original_set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.wait_allowed",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.wait_allowed",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.wait_allowed",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.close_restricted",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.close_restricted",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.close_restricted",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.close_original",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.close_original",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.close_original",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        }
+      ],
+      "windows_metrics_ms": {
+        "S08.relative_wait": 93,
+        "S08.absolute_wait": 516,
+        "S10.join": 16
+      },
+      "wine_metrics_ms": {
+        "S08.relative_wait": 101,
+        "S08.absolute_wait": 500,
+        "S10.join": 18
+      },
+      "complete_pass": true
+    },
+    {
+      "run": 2,
+      "cases": [
+        {
+          "case": "S01.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S01.initial",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.initial",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.initial",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S01.set",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S01.first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.first",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.first",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S01.second",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.second",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.second",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S01.reset",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.reset",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.reset",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S01.reset_wait",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.reset_wait",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.reset_wait",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S01.close",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S02.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S02.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S02.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S02.set",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S02.set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S02.set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S02.first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S02.first",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S02.first",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S02.consumed",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S02.consumed",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S02.consumed",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S02.close",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S02.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S02.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.first",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.first",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.empty",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.empty",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.empty",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.release_two",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.release_two",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.release_two",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.previous",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.previous",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.previous",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.overflow",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.overflow",
+            "status": "pass",
+            "observed": 298,
+            "expected": 298,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.overflow",
+            "status": "pass",
+            "observed": 298,
+            "expected": 298,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.consume_one",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.consume_one",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.consume_one",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.consume_two",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.consume_two",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.consume_two",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.empty_again",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.empty_again",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.empty_again",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.close",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S04.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S04.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S04.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S04.acquire",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S04.acquire",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S04.acquire",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S04.recursive",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S04.recursive",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S04.recursive",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S04.release_inner",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S04.release_inner",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S04.release_inner",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S04.release_outer",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S04.release_outer",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S04.release_outer",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S04.not_owner",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S04.not_owner",
+            "status": "pass",
+            "observed": 288,
+            "expected": 288,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S04.not_owner",
+            "status": "pass",
+            "observed": 288,
+            "expected": 288,
+            "error": 0
+          }
+        },
+        {
+          "case": "S04.close",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S04.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S04.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.thread",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.thread",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.thread",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.join",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.join",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.join",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.exit_code_read",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.exit_code_read",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.exit_code_read",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.worker_acquired",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.worker_acquired",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.worker_acquired",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.abandoned",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.abandoned",
+            "status": "pass",
+            "observed": 128,
+            "expected": 128,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.abandoned",
+            "status": "pass",
+            "observed": 128,
+            "expected": 128,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.release",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.release",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.release",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.close_thread",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.close_thread",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.close_thread",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.close_mutex",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.close_mutex",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.close_mutex",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S06.create_first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S06.create_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S06.create_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S06.create_second",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S06.create_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S06.create_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S06.lowest_index",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S06.lowest_index",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S06.lowest_index",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S06.remaining_index",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S06.remaining_index",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S06.remaining_index",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S06.empty",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S06.empty",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S06.empty",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S06.close_first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S06.close_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S06.close_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S06.close_second",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S06.close_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S06.close_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.create_first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.create_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.create_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.create_second",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.create_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.create_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.incomplete",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.incomplete",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.incomplete",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.first_preserved",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.first_preserved",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.first_preserved",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.rearm_first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.rearm_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.rearm_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.set_second",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.set_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.set_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.all",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.all",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.all",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.first_consumed",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.first_consumed",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.first_consumed",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.second_consumed",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.second_consumed",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.second_consumed",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.close_first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.close_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.close_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.close_second",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.close_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.close_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S08.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S08.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S08.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S08.relative_set",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S08.relative_set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S08.relative_set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S08.relative_wait",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S08.relative_wait",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S08.relative_wait",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S08.absolute_set",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S08.absolute_set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S08.absolute_set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S08.absolute_wait",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S08.absolute_wait",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S08.absolute_wait",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S08.close",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S08.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S08.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S09.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S09.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S09.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S09.queue",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S09.queue",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S09.queue",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S09.alertable",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S09.alertable",
+            "status": "pass",
+            "observed": 192,
+            "expected": 192,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S09.alertable",
+            "status": "pass",
+            "observed": 192,
+            "expected": 192,
+            "error": 0
+          }
+        },
+        {
+          "case": "S09.delivered_once",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S09.delivered_once",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S09.delivered_once",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S09.event_unchanged",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S09.event_unchanged",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S09.event_unchanged",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S09.close",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S09.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S09.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S10.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S10.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S10.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S10.thread_count",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S10.thread_count",
+            "status": "pass",
+            "observed": 4,
+            "expected": 4,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S10.thread_count",
+            "status": "pass",
+            "observed": 4,
+            "expected": 4,
+            "error": 0
+          }
+        },
+        {
+          "case": "S10.join",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S10.join",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S10.join",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S10.workers_ok",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S10.workers_ok",
+            "status": "pass",
+            "observed": 4,
+            "expected": 4,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S10.workers_ok",
+            "status": "pass",
+            "observed": 4,
+            "expected": 4,
+            "error": 0
+          }
+        },
+        {
+          "case": "S10.threads_closed",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S10.threads_closed",
+            "status": "pass",
+            "observed": 4,
+            "expected": 4,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S10.threads_closed",
+            "status": "pass",
+            "observed": 4,
+            "expected": 4,
+            "error": 0
+          }
+        },
+        {
+          "case": "S10.counter",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S10.counter",
+            "status": "pass",
+            "observed": 1024,
+            "expected": 1024,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S10.counter",
+            "status": "pass",
+            "observed": 1024,
+            "expected": 1024,
+            "error": 0
+          }
+        },
+        {
+          "case": "S10.close_mutex",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S10.close_mutex",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S10.close_mutex",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.duplicate",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.duplicate",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.duplicate",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.modify_denied",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.modify_denied",
+            "status": "pass",
+            "observed": 5,
+            "expected": 5,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.modify_denied",
+            "status": "pass",
+            "observed": 5,
+            "expected": 5,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.not_signaled",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.not_signaled",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.not_signaled",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.original_set",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.original_set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.original_set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.wait_allowed",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.wait_allowed",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.wait_allowed",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.close_restricted",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.close_restricted",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.close_restricted",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.close_original",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.close_original",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.close_original",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        }
+      ],
+      "windows_metrics_ms": {
+        "S08.relative_wait": 109,
+        "S08.absolute_wait": 500,
+        "S10.join": 16
+      },
+      "wine_metrics_ms": {
+        "S08.relative_wait": 100,
+        "S08.absolute_wait": 500,
+        "S10.join": 18
+      },
+      "complete_pass": true
+    },
+    {
+      "run": 3,
+      "cases": [
+        {
+          "case": "S01.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S01.initial",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.initial",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.initial",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S01.set",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S01.first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.first",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.first",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S01.second",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.second",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.second",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S01.reset",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.reset",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.reset",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S01.reset_wait",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.reset_wait",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.reset_wait",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S01.close",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S01.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S01.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S02.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S02.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S02.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S02.set",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S02.set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S02.set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S02.first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S02.first",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S02.first",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S02.consumed",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S02.consumed",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S02.consumed",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S02.close",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S02.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S02.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.first",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.first",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.empty",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.empty",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.empty",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.release_two",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.release_two",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.release_two",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.previous",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.previous",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.previous",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.overflow",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.overflow",
+            "status": "pass",
+            "observed": 298,
+            "expected": 298,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.overflow",
+            "status": "pass",
+            "observed": 298,
+            "expected": 298,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.consume_one",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.consume_one",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.consume_one",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.consume_two",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.consume_two",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.consume_two",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.empty_again",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.empty_again",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.empty_again",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S03.close",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S03.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S03.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S04.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S04.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S04.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S04.acquire",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S04.acquire",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S04.acquire",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S04.recursive",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S04.recursive",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S04.recursive",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S04.release_inner",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S04.release_inner",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S04.release_inner",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S04.release_outer",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S04.release_outer",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S04.release_outer",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S04.not_owner",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S04.not_owner",
+            "status": "pass",
+            "observed": 288,
+            "expected": 288,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S04.not_owner",
+            "status": "pass",
+            "observed": 288,
+            "expected": 288,
+            "error": 0
+          }
+        },
+        {
+          "case": "S04.close",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S04.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S04.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.thread",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.thread",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.thread",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.join",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.join",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.join",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.exit_code_read",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.exit_code_read",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.exit_code_read",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.worker_acquired",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.worker_acquired",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.worker_acquired",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.abandoned",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.abandoned",
+            "status": "pass",
+            "observed": 128,
+            "expected": 128,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.abandoned",
+            "status": "pass",
+            "observed": 128,
+            "expected": 128,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.release",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.release",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.release",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.close_thread",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.close_thread",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.close_thread",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S05.close_mutex",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S05.close_mutex",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S05.close_mutex",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S06.create_first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S06.create_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S06.create_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S06.create_second",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S06.create_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S06.create_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S06.lowest_index",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S06.lowest_index",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S06.lowest_index",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S06.remaining_index",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S06.remaining_index",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S06.remaining_index",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S06.empty",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S06.empty",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S06.empty",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S06.close_first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S06.close_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S06.close_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S06.close_second",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S06.close_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S06.close_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.create_first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.create_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.create_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.create_second",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.create_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.create_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.incomplete",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.incomplete",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.incomplete",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.first_preserved",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.first_preserved",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.first_preserved",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.rearm_first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.rearm_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.rearm_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.set_second",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.set_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.set_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.all",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.all",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.all",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.first_consumed",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.first_consumed",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.first_consumed",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.second_consumed",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.second_consumed",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.second_consumed",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.close_first",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.close_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.close_first",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S07.close_second",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S07.close_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S07.close_second",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S08.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S08.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S08.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S08.relative_set",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S08.relative_set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S08.relative_set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S08.relative_wait",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S08.relative_wait",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S08.relative_wait",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S08.absolute_set",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S08.absolute_set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S08.absolute_set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S08.absolute_wait",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S08.absolute_wait",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S08.absolute_wait",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S08.close",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S08.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S08.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S09.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S09.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S09.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S09.queue",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S09.queue",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S09.queue",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S09.alertable",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S09.alertable",
+            "status": "pass",
+            "observed": 192,
+            "expected": 192,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S09.alertable",
+            "status": "pass",
+            "observed": 192,
+            "expected": 192,
+            "error": 0
+          }
+        },
+        {
+          "case": "S09.delivered_once",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S09.delivered_once",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S09.delivered_once",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S09.event_unchanged",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S09.event_unchanged",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S09.event_unchanged",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S09.close",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S09.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S09.close",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S10.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S10.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S10.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S10.thread_count",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S10.thread_count",
+            "status": "pass",
+            "observed": 4,
+            "expected": 4,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S10.thread_count",
+            "status": "pass",
+            "observed": 4,
+            "expected": 4,
+            "error": 0
+          }
+        },
+        {
+          "case": "S10.join",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S10.join",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S10.join",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S10.workers_ok",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S10.workers_ok",
+            "status": "pass",
+            "observed": 4,
+            "expected": 4,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S10.workers_ok",
+            "status": "pass",
+            "observed": 4,
+            "expected": 4,
+            "error": 0
+          }
+        },
+        {
+          "case": "S10.threads_closed",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S10.threads_closed",
+            "status": "pass",
+            "observed": 4,
+            "expected": 4,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S10.threads_closed",
+            "status": "pass",
+            "observed": 4,
+            "expected": 4,
+            "error": 0
+          }
+        },
+        {
+          "case": "S10.counter",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S10.counter",
+            "status": "pass",
+            "observed": 1024,
+            "expected": 1024,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S10.counter",
+            "status": "pass",
+            "observed": 1024,
+            "expected": 1024,
+            "error": 0
+          }
+        },
+        {
+          "case": "S10.close_mutex",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S10.close_mutex",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S10.close_mutex",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.create",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.create",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.duplicate",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.duplicate",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.duplicate",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.modify_denied",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.modify_denied",
+            "status": "pass",
+            "observed": 5,
+            "expected": 5,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.modify_denied",
+            "status": "pass",
+            "observed": 5,
+            "expected": 5,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.not_signaled",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.not_signaled",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.not_signaled",
+            "status": "pass",
+            "observed": 258,
+            "expected": 258,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.original_set",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.original_set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.original_set",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.wait_allowed",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.wait_allowed",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.wait_allowed",
+            "status": "pass",
+            "observed": 0,
+            "expected": 0,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.close_restricted",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.close_restricted",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.close_restricted",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        },
+        {
+          "case": "S11.close_original",
+          "state": "MATCH_PASS",
+          "windows": {
+            "type": "case",
+            "case": "S11.close_original",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          },
+          "wine": {
+            "type": "case",
+            "case": "S11.close_original",
+            "status": "pass",
+            "observed": 1,
+            "expected": 1,
+            "error": 0
+          }
+        }
+      ],
+      "windows_metrics_ms": {
+        "S08.relative_wait": 94,
+        "S08.absolute_wait": 516,
+        "S10.join": 0
+      },
+      "wine_metrics_ms": {
+        "S08.relative_wait": 101,
+        "S08.absolute_wait": 500,
+        "S10.join": 17
+      },
+      "complete_pass": true
+    }
+  ]
+}

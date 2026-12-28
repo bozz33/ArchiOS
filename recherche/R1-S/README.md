@@ -1,6 +1,6 @@
 # R1-S — premier banc différentiel Win32
 
-**Statut au 28 décembre 2026 :** kit de qualification proposé, testé sur fixtures pour le comparateur. La compilation et l'exécution PE/Wine sont à confirmer par les journaux CI ou VM. Aucun résultat Windows/Wine réel ne doit être déduit des fixtures. Sur décision de l'utilisateur, **les VM sont autorisées pour le laboratoire**, mais Windows invité et VM requise restent exclus de l'architecture de production d'ArchiOS. Les essais physiques ultérieurs restent nécessaires pour GPU, pilotes, UEFI/Secure Boot et performances matérielles.
+**Statut au 28 décembre 2026 :** première campagne réelle en VM terminée sur [le run 52287835583](evidence/2026-12-28-run-52287835583/README.md), 252/252 comparaisons réussies sur Windows Server 2025 et Wine 9.0. Le comparateur a aussi été testé sur fixtures. Aucun résultat Windows/Wine réel ne doit être déduit des fixtures. Sur décision de l'utilisateur, **les VM sont autorisées pour le laboratoire**, mais Windows invité et VM requise restent exclus de l'architecture de production d'ArchiOS. Les essais physiques ultérieurs restent nécessaires pour GPU, pilotes, UEFI/Secure Boot et performances matérielles.
 
 ## 1. Recette et périmètre
 
@@ -63,7 +63,7 @@ Récupérer les deux répertoires et la preuve build. Pour une campagne Wine 11.
 ## 4. Protocole de preuve et validation locale
 
 - Comparateur : 19 tests synthétiques exécutés localement, [journal](validation_locale.txt).
-- L'hôte initial ne dispose pas de MinGW-w64, Wine, KVM ni d'un accès à une VM Windows. Pas de binaire PE local compilé ni exécuté. La CI doit être constatée dans les logs; l'ajout du workflow n'est pas une certification. Un résultat VM documenté sera une preuve d'exécution fonctionnelle ciblée, distincte de la validation physique.
+- L'hôte initial ne dispose pas de MinGW-w64, Wine, KVM ni d'un accès direct à une VM Windows. La CI a réussi la compilation et les exécutions VM; voir [preuves vérifiées](evidence/2026-12-28-run-52287835583/README.md). Un résultat VM documenté sera une preuve d'exécution fonctionnelle ciblée, distincte de la validation physique.
 - Le comparateur exige trois répétitions pour le protocole nominal (le CLI autorise une ou deux répétitions pour diagnostic); un succès n'est pas une preuve de sécurité, de performance, de support PE32, de toutes les interfaces ou de matériel physique.
 - Le fichier report JSON est une collecte de laboratoire, non un format d'attestation cryptographique. Vérifier les preuves brutes, SHA, environnement, logs et provenance. Les fixtures ne peuvent pas être promues en résultats réels.
 - Pour réexécuter les tests uniquement : `python3 -m unittest discover -s tests -v`.

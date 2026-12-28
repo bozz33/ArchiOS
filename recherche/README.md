@@ -26,7 +26,7 @@ Les archives R0 et R0.3–R0.5 ont été importées sans modification des origin
 
 ## Qualification R1 ouverte en parallèle des recherches
 
-[R1-S : banc de synchronisation Win32](R1-S/README.md) — 84 assertions dans S01–S11, sonde PE à compiler, comparateur strict (19 tests synthétiques), S12 NTSYNC séparé. [Réponse à l’audit](R1-S/Reponse_audit_2026-12-28.md). [Précontrôle MSIX R0.5 v2](R0.5/suite-v2/README.md) — 27 tests synthétiques. Les originaux ne sont pas modifiés. Les campagnes VM sont autorisées, mais la recette matérielle réelle (GPU, firmware, boot, etc.) reste distincte.
+[R1-S : banc de synchronisation Win32](R1-S/README.md) — 84 assertions dans S01–S11, sonde PE compilée, comparateur strict (19 tests synthétiques), [première campagne VM](R1-S/evidence/2026-12-28-run-52287835583/README.md) : 252/252 comparaisons sur Windows Server 2025 vs Wine 9.0, S12 NTSYNC séparé/non qualifié. [Réponse à l’audit](R1-S/Reponse_audit_2026-12-28.md). [Précontrôle MSIX R0.5 v2](R0.5/suite-v2/README.md) — 27 tests synthétiques. Les originaux ne sont pas modifiés. Les campagnes VM sont autorisées, mais la recette matérielle réelle (GPU, firmware, boot, etc.) reste distincte.
 
 Apache-2.0 s’applique aux contributions originales du projet, pas aux composants tiers cités. Voir [LICENSE](../LICENSE) et [NOTICE](../NOTICE).
 
@@ -38,7 +38,7 @@ Apache-2.0 s’applique aux contributions originales du projet, pas aux composan
 4. Comparaison différentielle réelle sur Windows de référence et Linux/Wine, même binaire PE, environnement/version gelés. Distinguer résultats en VM (laboratoire autorisé) et résultats sur matériel physique.
 5. Recettes d'applications réelles, versions, opérations métier, matériel, régressions et sécurité.
 
-Les niveaux 4 et 5 restent à réaliser et documenter. La création d’un workflow ne constitue pas un résultat. Les mesures de niveaux 1–3 ne constituent pas une preuve de compatibilité de toutes les applications ni un taux de couverture de Windows.
+Le niveau 4 est amorcé par R1-S en VM (périmètre 84 assertions sur 11 familles); la qualification physique, le chemin NTSYNC, Wine 11.x et le niveau 5 restent à réaliser et documenter. Les mesures de niveaux 1–3 ne constituent pas une preuve de compatibilité de toutes les applications ni un taux de couverture de Windows.
 
 ## Feuille de route
 

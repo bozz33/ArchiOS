@@ -6,3 +6,6 @@
 *.png -text
 *.jpg -text
 *.pdf -text
+
+# Raw Win32/CI evidence is deliberately byte-for-byte, including CRLF from PE CRT.
+recherche/R1-S/evidence/** -text
