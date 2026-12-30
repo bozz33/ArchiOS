@@ -1,0 +1,251 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ArchiOS R2.3 <archios@local>
+Date: Tue, 29 Dec 2026 10:00:00 +0000
+Subject: [PATCH 4/4] winex11,ole32,win32u: Prevent ghost drops onto obscured Wine windows
+
+During DoDragDrop(), OLEDD_TrackStateChange() resolves the target using
+WindowFromPoint(), which only traverses the wineserver HWND z-order and
+is blind to native X11 windows (e.g. PCManFM, Xfe) stacked above a Wine
+window. As reproduced in ArchiOS R2.2 (physical-xfe-overlay and
+physical-pc-overlay), dragging out of 7-Zip over a Linux file manager
+can drop onto a second 7-Zip window hidden behind it.
+
+Add WINE_DRAG_DROP_VERIFY_TARGET to NtUserDragDropCall and an optional
+user_driver->pVerifyDropTarget hook (default TRUE for non-X11 drivers).
+In winex11.drv, walk the X11 stacking order top-down (skipping unmapped
+and InputOnly windows plus Wine's clip_window/selection_wnd, descending
+through WM reparent frames) and verify that the candidate root HWND's
+X11 window (resolved via X11DRV_get_whole_window(), including cross-
+process Wine windows via __wine_x11_whole_window) is actually topmost
+at the drop point.
+---
+ dlls/ole32/Makefile.in | 2 (+1/-1)
+ dlls/ole32/ole2.c | 7 (+7/-0)
+ dlls/win32u/clipboard.c | 12 (+12/-0)
+ dlls/win32u/driver.c | 7 (+7/-0)
+ dlls/winex11.drv/init.c | 1 (+1/-0)
+ dlls/winex11.drv/window.c | 66 (+66/-0)
+ dlls/winex11.drv/x11drv.h | 1 (+1/-0)
+ include/ntuser.h | 1 (+1/-0)
+ include/wine/gdi_driver.h | 3 (+2/-1)
+
+diff --git a/dlls/ole32/Makefile.in b/dlls/ole32/Makefile.in
+--- a/dlls/ole32/Makefile.in
++++ b/dlls/ole32/Makefile.in
+@@ -1,7 +1,7 @@
+ EXTRADEFS = -D_OLE32_
+ MODULE    = ole32.dll
+ IMPORTLIB = ole32
+-IMPORTS   = uuid advapi32 user32 gdi32 combase rpcrt4 kernelbase coml2
++IMPORTS   = uuid advapi32 user32 gdi32 win32u combase rpcrt4 kernelbase coml2
+ DELAYIMPORTS = oleaut32
+ 
+ VER_OLESELFREGISTER = 1
+diff --git a/dlls/ole32/ole2.c b/dlls/ole32/ole2.c
+--- a/dlls/ole32/ole2.c
++++ b/dlls/ole32/ole2.c
+@@ -43,6 +43,7 @@
+ 
+ #include "compobj_private.h"
+ #include "olestd.h"
++#include "ntuser.h"
+ #include "wine/list.h"
+ 
+ #include "wine/debug.h"
+@@ -2298,6 +2299,12 @@
+   pt.x = trackerInfo->curMousePos.x;
+   pt.y = trackerInfo->curMousePos.y;
+   hwndNewTarget = WindowFromPoint(pt);
++  if (hwndNewTarget && !NtUserMessageCall( hwndNewTarget, WINE_DRAG_DROP_VERIFY_TARGET,
++                                           MAKELONG(pt.x, pt.y), 0, NULL,
++                                           NtUserDragDropCall, FALSE ))
++  {
++    hwndNewTarget = NULL;
++  }
+ 
+   trackerInfo->returnValue = IDropSource_QueryContinueDrag(trackerInfo->dropSource,
+                                                            trackerInfo->escPressed,
+diff --git a/dlls/win32u/clipboard.c b/dlls/win32u/clipboard.c
+--- a/dlls/win32u/clipboard.c
++++ b/dlls/win32u/clipboard.c
+@@ -804,6 +804,18 @@
+         return status;
+     }
+ 
++    case WINE_DRAG_DROP_VERIFY_TARGET:
++    {
++        RECT rect = {GET_X_LPARAM(wparam), GET_Y_LPARAM(wparam),
++                     GET_X_LPARAM(wparam), GET_Y_LPARAM(wparam)};
++        POINT pt;
++
++        rect = map_rect_virt_to_raw( rect, get_thread_dpi() );
++        pt.x = rect.left;
++        pt.y = rect.top;
++        return user_driver->pVerifyDropTarget( hwnd, &pt );
++    }
++
+     default:
+         FIXME( "Unknown NtUserDragDropCall msg %#x\n", msg );
+         break;
+diff --git a/dlls/win32u/driver.c b/dlls/win32u/driver.c
+--- a/dlls/win32u/driver.c
++++ b/dlls/win32u/driver.c
+@@ -862,6 +862,11 @@
+     return 0;
+ }
+ 
++static BOOL nulldrv_VerifyDropTarget( HWND hwnd, const POINT *pt )
++{
++    return TRUE;
++}
++
+ static BOOL nulldrv_WindowPosChanging( HWND hwnd, UINT swp_flags, BOOL shaped, const struct window_rects *rects )
+ {
+     return TRUE;
+@@ -1344,6 +1349,7 @@
+     loaderdrv_OpenGLInit,
+     /* thread management */
+     nulldrv_ThreadDetach,
++    nulldrv_VerifyDropTarget,
+ };
+ 
+ const struct user_driver_funcs *user_driver = &lazy_load_driver;
+@@ -1439,6 +1445,7 @@
+     SET_USER_FUNC(VulkanInit);
+     SET_USER_FUNC(OpenGLInit);
+     SET_USER_FUNC(ThreadDetach);
++    SET_USER_FUNC(VerifyDropTarget);
+ #undef SET_USER_FUNC
+ 
+     prev = InterlockedCompareExchangePointer( (void **)&user_driver, driver, (void *)&lazy_load_driver );
+diff --git a/dlls/winex11.drv/init.c b/dlls/winex11.drv/init.c
+--- a/dlls/winex11.drv/init.c
++++ b/dlls/winex11.drv/init.c
+@@ -670,6 +670,7 @@
+     .pVulkanInit = X11DRV_VulkanInit,
+     .pOpenGLInit = X11DRV_OpenGLInit,
+     .pThreadDetach = X11DRV_ThreadDetach,
++    .pVerifyDropTarget = X11DRV_VerifyDropTarget,
+ };
+ 
+ 
+diff --git a/dlls/winex11.drv/window.c b/dlls/winex11.drv/window.c
+--- a/dlls/winex11.drv/window.c
++++ b/dlls/winex11.drv/window.c
+@@ -3051,6 +3051,72 @@
+     return ret;
+ }
+ 
++static int is_verify_drop_error( Display *display, XErrorEvent *event, void *arg )
++{
++    return (event->error_code == BadWindow || event->error_code == BadDrawable);
++}
++
++static BOOL x11_window_matches_at_point( Display *display, Window parent, int x, int y,
++                                         Window target_win, Window clip_win, Window sel_win )
++{
++    Window root, unused_parent, *children = NULL;
++    unsigned int nchildren = 0;
++    BOOL result = FALSE;
++    int i;
++
++    if (!XQueryTree( display, parent, &root, &unused_parent, &children, &nchildren ))
++        return FALSE;
++
++    /* Walk top-to-bottom in X11 stacking order. */
++    for (i = (int)nchildren - 1; i >= 0; i--)
++    {
++        XWindowAttributes attrs;
++        Window child = children[i];
++
++        if (child == clip_win || child == sel_win) continue;
++        if (!XGetWindowAttributes( display, child, &attrs )) continue;
++        if (attrs.map_state != IsViewable || attrs.class != InputOutput) continue;
++        if (x < attrs.x || x >= attrs.x + attrs.width ||
++            y < attrs.y || y >= attrs.y + attrs.height)
++            continue;
++
++        if (child == target_win)
++            result = TRUE;
++        else
++            result = x11_window_matches_at_point( display, child, x - attrs.x, y - attrs.y,
++                                                  target_win, clip_win, sel_win );
++        break;
++    }
++
++    if (children) XFree( children );
++    return result;
++}
++
++BOOL X11DRV_VerifyDropTarget( HWND hwnd, const POINT *pt )
++{
++    struct x11drv_thread_data *data = x11drv_thread_data();
++    HWND top_hwnd;
++    Window target_win;
++    POINT root_pt;
++    BOOL ok;
++
++    if (!data || !hwnd || !pt || is_virtual_desktop()) return TRUE;
++    if (hwnd == NtUserGetDesktopWindow()) return TRUE;
++
++    top_hwnd = NtUserGetAncestor( hwnd, GA_ROOT );
++    if (!top_hwnd) return FALSE;
++    target_win = X11DRV_get_whole_window( top_hwnd );
++    if (!target_win) return FALSE;
++    if (target_win == root_window) return TRUE;
++
++    root_pt = virtual_screen_to_root( pt->x, pt->y );
++    X11DRV_expect_error( data->display, is_verify_drop_error, NULL );
++    ok = x11_window_matches_at_point( data->display, root_window, root_pt.x, root_pt.y,
++                                      target_win, data->clip_window, data->selection_wnd );
++    if (X11DRV_check_error()) return FALSE;
++    return ok;
++}
++
+ 
+ /***********************************************************************
+  *		X11DRV_GetDC   (X11DRV.@)
+diff --git a/dlls/winex11.drv/x11drv.h b/dlls/winex11.drv/x11drv.h
+--- a/dlls/winex11.drv/x11drv.h
++++ b/dlls/winex11.drv/x11drv.h
+@@ -261,6 +261,7 @@
+                                          UINT flags );
+ extern LRESULT X11DRV_WintabProc( HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam, void *buffer );
+ extern void X11DRV_ThreadDetach(void);
++extern BOOL X11DRV_VerifyDropTarget( HWND hwnd, const POINT *pt );
+ 
+ /* X11 driver internal functions */
+ 
+diff --git a/include/ntuser.h b/include/ntuser.h
+--- a/include/ntuser.h
++++ b/include/ntuser.h
+@@ -699,6 +699,7 @@
+     WINE_DRAG_DROP_DRAG,
+     WINE_DRAG_DROP_DROP,
+     WINE_DRAG_DROP_POST,
++    WINE_DRAG_DROP_VERIFY_TARGET,
+ };
+ 
+ struct ntuser_property_list
+diff --git a/include/wine/gdi_driver.h b/include/wine/gdi_driver.h
+--- a/include/wine/gdi_driver.h
++++ b/include/wine/gdi_driver.h
+@@ -224,7 +224,7 @@
+ };
+ 
+ /* increment this when you change the DC function table */
+-#define WINE_GDI_DRIVER_VERSION 111
++#define WINE_GDI_DRIVER_VERSION 230012
+ 
+ #define GDI_PRIORITY_NULL_DRV        0  /* null driver */
+ #define GDI_PRIORITY_FONT_DRV      100  /* any font driver */
+@@ -449,6 +449,7 @@
+     UINT    (*pOpenGLInit)(UINT,const struct opengl_funcs *,const struct opengl_driver_funcs **);
+     /* thread management */
+     void    (*pThreadDetach)(void);
++    BOOL    (*pVerifyDropTarget)(HWND, const POINT *);
+ };
+ 
+ W32KAPI void __wine_set_user_driver( const struct user_driver_funcs *funcs, UINT version );
+-- 
+2.45.0

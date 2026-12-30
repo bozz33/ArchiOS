@@ -1,0 +1,64 @@
+{
+  "modules": {
+    "win32u.so": "ca5e59aacc08e8e9f8c59e7f68a6f074c783778c988473efb58d834b1664a2e0",
+    "winex11.so": "737fee619026683fd3c54696225b7c4b1fcb152e643ae7ce1a99662638fcb10d",
+    "ole32.dll": "719aad19041b050a5518dfdfea231fe5a3cac888448872136e30e6d38f399d78",
+    "user32.dll": "63296265b8071bbab861eabac4936fdcf2551635bfca6e351a381535df878fa1"
+  },
+  "gestures": {
+    "escape-pc-virtual": {
+      "record": "f247cf75ff0341cd878aea48106473bda6d2bae3db39920360e44f2f96d89668",
+      "events": [
+        "012c:trace:ole:wce_physical_preview WCE transfer metadata flags=44d0 physical=0",
+        "012c:trace:ole:lab_drag_title WCE focus L\"SysListView32\"",
+        "012c:trace:ole:lab_drag_title WCE selected L\"WCE:alpha.txt\"",
+        "012c:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+        "012c:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=1800568",
+        "012c:trace:xdnd:xdnd_source_send_leave WCE leave target=1800568",
+        "012c:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=400007",
+        "012c:trace:xdnd:lab_offer WCE XDS offer alpha.txt",
+        "012c:trace:xdnd:xdnd_source_send_leave WCE leave target=400007"
+      ],
+      "status": "cancel"
+    },
+    "virtual-pc-conflict": {
+      "record": "e2052ea5690f236ffd27b7123c88477eba1ebeef2c9a3a4779a81f6251e2f85d",
+      "events": [
+        "012c:trace:ole:wce_physical_preview WCE transfer metadata flags=44d0 physical=0",
+        "012c:trace:ole:lab_drag_title WCE focus L\"SysListView32\"",
+        "012c:trace:ole:lab_drag_title WCE selected L\"WCE:alpha.txt\"",
+        "012c:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+        "012c:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=1800568",
+        "012c:trace:xdnd:xdnd_source_send_leave WCE leave target=1800568",
+        "012c:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=400007",
+        "012c:trace:xdnd:lab_offer WCE XDS offer alpha.txt",
+        "012c:trace:xdnd:X11DRV_XdndSourceDrop WCE drop target=400007",
+        "012c:trace:xdnd:lab_save WCE XDS request drop=1",
+        "012c:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=1",
+        "012c:trace:xdnd:xdnd_source_selection_request WCE XDS reply E",
+        "012c:trace:xdnd:handle_xdnd_finished_event XdndFinished from 400007 accepted=0 effect=0x0"
+      ],
+      "status": "protected"
+    },
+    "virtual-pc-recover": {
+      "record": "466141b258907ae8ee41936bea02f03abf9b64d121b2d59d49596bf4c06eaed5",
+      "events": [
+        "012c:trace:ole:wce_physical_preview WCE transfer metadata flags=44d0 physical=0",
+        "012c:trace:ole:lab_drag_title WCE focus L\"SysListView32\"",
+        "012c:trace:ole:lab_drag_title WCE selected L\"WCE:alpha.txt\"",
+        "012c:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+        "012c:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=400007",
+        "012c:trace:xdnd:lab_offer WCE XDS offer alpha.txt",
+        "012c:trace:xdnd:X11DRV_XdndSourceDrop WCE drop target=400007",
+        "012c:trace:xdnd:lab_save WCE XDS request drop=1",
+        "012c:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=1",
+        "012c:trace:xdnd:xdnd_source_selection_request WCE XDS reply S",
+        "012c:trace:xdnd:handle_xdnd_finished_event XdndFinished from 400007 accepted=1 effect=0x1"
+      ],
+      "status": "copy",
+      "sha256": "5cc95f3aca6772dd3fff588b5e0ede27225c53a70e1a377194f2a67dac0843c0"
+    }
+  },
+  "badWindowLines": 0,
+  "closeTarget": "d782b969b4074e6214228bf36df81e4c31628f43e699bfb5a6c85ca39a6a884b"
+}

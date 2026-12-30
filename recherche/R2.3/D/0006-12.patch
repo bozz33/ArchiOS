@@ -1,0 +1,11 @@
+--- a/dlls/winex11.drv/event.c
++++ b/dlls/winex11.drv/event.c
+@@ -1868,6 +1868,8 @@
+     Atom actions[3];
+     int nactions = 0;
+ 
++    XChangeProperty( display, src->src_win, XInternAtom( display, "_ARCHIOS_WCE_DEFERRED_COPY", False ),
++                     XA_STRING, 8, PropModeReplace, (const unsigned char *)"1", 1 );
+     XChangeProperty( display, src->src_win, x11drv_atom(XdndTypeList),
+                      XA_ATOM, 32, PropModeReplace, (unsigned char *)types, 1 );
+     if (src->allowed_effect & DROPEFFECT_COPY) actions[nactions++] = x11drv_atom(XdndActionCopy);

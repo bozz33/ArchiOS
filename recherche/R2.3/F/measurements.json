@@ -1,0 +1,55 @@
+{
+  "native": {
+    "attempts": 2,
+    "received": 0,
+    "proxy": "\nxwininfo: Window id: 0x200002 (has no name)\n\n  Absolute upper-left X:  0\n  Absolute upper-left Y:  0\n  Relative upper-left X:  0\n  Relative upper-left Y:  0\n  Width: 8192\n  Height: 8192\n  Depth: 0\n  Visual: 0x23\n  Visual Class: TrueColor\n  Border width: 0\n  Class: InputOnly\n  Colormap: 0x0 (not installed)\n  Bit Gravity State: ForgetGravity\n  Window Gravity State: NorthWestGravity\n  Backing Store State: NotUseful\n  Save Under State: no\n  Map State: IsUnMapped\n  Override Redirect State: no\n  Corners:  +0+0  --6892+0  --6892--7372  +0--7372\n  -geometry 8192x8192+0+0\n\nx:285 y:278 screen:0 window:566\n",
+    "traces": {
+      "pc.log": "6ecf700c20fb4cbd23e09854322f5dfde976fb30a97d0263a52ffd877161378e",
+      "phys.log": "1c4e4b01dd8397f8cbc80cbbc510d2bae544ac0bbe3922e80d42fbc9374918d8",
+      "loaded.sha": "7e8567a1450b7046514f0719961c99aeb99885ea47a3cdb0b12ba1ffe042bfdf",
+      "weston.log": "f395f986a303852cfaaadc8da534e46d94a49c1687c55a6f821a57fc771dedba"
+    }
+  },
+  "11": {
+    "unexpected_calls_before": 4,
+    "unexpected_calls_after": 0,
+    "sweeps": [
+      {
+        "n": 161,
+        "median_ms": 0.20742
+      },
+      {
+        "n": 159,
+        "median_ms": 0.265927
+      },
+      {
+        "n": 162,
+        "median_ms": 0.207772
+      }
+    ],
+    "total": 482,
+    "median_ms": 0.216372,
+    "p95_ms": 0.946098
+  },
+  "12": {
+    "unexpected_calls_before": 4,
+    "unexpected_calls_after": 0,
+    "sweeps": [
+      {
+        "n": 160,
+        "median_ms": 0.20842
+      },
+      {
+        "n": 160,
+        "median_ms": 0.273628
+      },
+      {
+        "n": 163,
+        "median_ms": 0.231424
+      }
+    ],
+    "total": 483,
+    "median_ms": 0.225623,
+    "p95_ms": 0.941798
+  }
+}

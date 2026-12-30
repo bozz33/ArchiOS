@@ -1,0 +1,14 @@
+{
+  "wine-11.0": {
+    "0001-user32-preserve-target-effect-on-DragEnter.patch": "b7ae2576286d035df397985e3d9d05c904c21735f1bd17fd61136debf3c54740",
+    "0002-winex11-defer-xdnd-drop-to-message-loop.patch": "ee35fa9056b273bc59b57495d714c56b95fc3d08221fdab3472f8407f762e483",
+    "0003-winex11-fix-export-hdrop-uri-encoding.patch": "46b04853e4ed74646e62f6e107257b63b223289096b76a559382af64be63165a",
+    "0004-winex11-prevent-ghost-drop-through-native-windows.patch": "a9b7dda91b623e7a8bca4dcec41759d7100e2bafe04c44d389e02685c4587618"
+  },
+  "wine-12.0-rc3": {
+    "0001-user32-preserve-target-effect-on-DragEnter.patch": "b7ae2576286d035df397985e3d9d05c904c21735f1bd17fd61136debf3c54740",
+    "0002-winex11-defer-xdnd-drop-to-message-loop.patch": "ee35fa9056b273bc59b57495d714c56b95fc3d08221fdab3472f8407f762e483",
+    "0003-winex11-fix-export-hdrop-uri-encoding.patch": "46b04853e4ed74646e62f6e107257b63b223289096b76a559382af64be63165a",
+    "0004-winex11-prevent-ghost-drop-through-native-windows.patch": "8fb008ad5aec1a64c3d1fd405e6929f291bafbdbe31af4f85cee94ad82029718"
+  }
+}

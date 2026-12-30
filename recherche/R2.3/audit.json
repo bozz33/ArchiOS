@@ -1,0 +1,66 @@
+{
+  "patches": {
+    "0001-user32-preserve-target-effect-on-DragEnter.patch": "b7ae2576286d035df397985e3d9d05c904c21735f1bd17fd61136debf3c54740",
+    "0002-winex11-defer-xdnd-drop-to-message-loop.patch": "f44df8fd5cda3a0dd8fbb01a5df13db05efa75c231df76f6045d23fd53b87d2b",
+    "0003-winex11-fix-export-hdrop-uri-encoding.patch": "46b04853e4ed74646e62f6e107257b63b223289096b76a559382af64be63165a",
+    "0004-winex11-prevent-ghost-drop-through-native-windows.patch": "27791ce1b75bf0d5f4d06abf281ef7b7d88f44ae1cc96be064ed0d373e9ba329"
+  },
+  "wine-11.0": {
+    "files": {
+      "dlls/ole32/Makefile.in": "e77174c14a2764e460270319cc59806dbaa751f380b694a362c085014ff1f428",
+      "dlls/ole32/ole2.c": "93c1adb02ee026dc4903c353d3ebdfdf1b3c56e672a0895f463db07c8dccd0a3",
+      "dlls/user32/clipboard.c": "13b8e5bb4c29ffbf909cadeee26031832cd2e9a0ee08cc18679e75df6a6be64c",
+      "dlls/win32u/clipboard.c": "90b03416640c623a989f34f96ff78cd30a9a064a1cc82a70282ad5886c9eeca0",
+      "dlls/win32u/driver.c": "4ab6282d7593f772f9fc59360d13413ce6585d449e4979cc1d292c5c383da156",
+      "dlls/winex11.drv/clipboard.c": "b7807308df12c7d9ebcf60d445e0aa1ab0a1c4559c08bcb1662ae1eb9f2b4180",
+      "dlls/winex11.drv/event.c": "d18259d6e6d14223b2da5f7005cc87e7fdcfbe27fd0028f27dfae27dd78c8607",
+      "dlls/winex11.drv/init.c": "ce7f660783820716ce2c145ff2cd04ce6b385169fe626e1e7b47ae675fea6c55",
+      "dlls/winex11.drv/window.c": "a47fb3464a2e00b992b60f29c3ff2299fcc499727e9346336889b6a7bd617be2",
+      "dlls/winex11.drv/x11drv.h": "654c85388bac17d3dd2625c71a0a735d9859f44b909cbb4f5d2649b4a6a75cb4",
+      "dlls/winex11.drv/x11drv_main.c": "52e2f22ce27e33b567c91f30b62e3a39e05bd075d3da2b4f9f79774fb7fe8feb",
+      "include/ntuser.h": "bfa04484995548efe4107c44993495708a4b24c81f8f4d9fc9c116da683fdc7a",
+      "include/wine/gdi_driver.h": "bb800643ecea564a364869fa904930ce6d02aadfc2a0ea99874de03689cbd39d"
+    },
+    "isolated": {
+      "0001": "OK",
+      "0002": "OK",
+      "0003": "OK",
+      "0004": "error: patch failed: dlls/ole32/Makefile.in:1\nerror: dlls/ole32/Makefile.in: patch does not apply\nerror: patch failed: include/wine/gdi_driver.h:224\nerror: include/wine/gdi_driver.h: patch does not apply"
+    },
+    "series": {
+      "0001": "OK",
+      "0002": "OK",
+      "0003": "OK",
+      "0004": "error: patch failed: dlls/ole32/Makefile.in:1\nerror: dlls/ole32/Makefile.in: patch does not apply\nerror: patch failed: include/wine/gdi_driver.h:224\nerror: include/wine/gdi_driver.h: patch does not apply"
+    }
+  },
+  "wine-12.0-rc3": {
+    "files": {
+      "dlls/ole32/Makefile.in": "cb5bcac09afab0f330a9e59ff821e4d5f980c63f3df49b107c7dd75c8f439d3c",
+      "dlls/ole32/ole2.c": "0fdf055bd553b8a6495b351d688558f9f3764b7bf8b046ca1f1a58e65e43901b",
+      "dlls/user32/clipboard.c": "ebd54e80e9c1ec2cb741b30f678c3042ae1e10ce11414e14977e9fcd40179f3b",
+      "dlls/win32u/clipboard.c": "e36f6334ec1fb77263aa0c5f50075f0c47d6093783eb1ad8185e63c01b5ddbaf",
+      "dlls/win32u/driver.c": "5c76ddcc75df9fb101358a14f8ae248e41eb2391f0cf48af8bba97169600a9c2",
+      "dlls/winex11.drv/clipboard.c": "d013b1777b7e8d81f38a7737e9e9f1493acf4d129c16a2aafaefad4afd1863cb",
+      "dlls/winex11.drv/event.c": "b0744c1f3c7465ce9f9b28e93ba872c62ef58e5f99a53f5cd59316659190e357",
+      "dlls/winex11.drv/init.c": "7b333a0c9d8ebd6471f836bb304924c2ba473743d39de431a6c6a1af5f2e9581",
+      "dlls/winex11.drv/window.c": "1745a4528b5151c14fd73d293c191e3bc5c2f55cdc8ffc7e4b179407e73d8c83",
+      "dlls/winex11.drv/x11drv.h": "a791bb95f538c6abfb8ab8a6f03dc27f966af9f9f4960fe977f5e5de1f27fe72",
+      "dlls/winex11.drv/x11drv_main.c": "27a3c98685127b7001615351e5394f3e2d22ee3f4b96f4c9d2b4da2b5e6b39cd",
+      "include/ntuser.h": "73ae8d74f1ed04257ce552466c66620fb356d23ef95237c5da474de464b8b651",
+      "include/wine/gdi_driver.h": "05371a4e1ba3c04f9e06fcd0ec2e1d25dabe29a224ed1ab9b6da6068c6f4bdef"
+    },
+    "isolated": {
+      "0001": "OK",
+      "0002": "OK",
+      "0003": "OK",
+      "0004": "error: patch failed: include/wine/gdi_driver.h:224\nerror: include/wine/gdi_driver.h: patch does not apply"
+    },
+    "series": {
+      "0001": "OK",
+      "0002": "OK",
+      "0003": "OK",
+      "0004": "error: patch failed: include/wine/gdi_driver.h:224\nerror: include/wine/gdi_driver.h: patch does not apply"
+    }
+  }
+}

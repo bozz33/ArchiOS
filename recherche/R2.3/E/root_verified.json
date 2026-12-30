@@ -1,0 +1,64 @@
+{
+  "11-base": {
+    "modules": {
+      "win32u.so": "ca5e59aacc08e8e9f8c59e7f68a6f074c783778c988473efb58d834b1664a2e0",
+      "winex11.so": "9cd2801006b2c8866a27f4675bf3164eb991e2c1a4b09caa6cc79de37cb0dcfe",
+      "ole32.dll": "5f9a8545e0a6f8dadf1328d48e5d19659e05c3c6d6775f0b88c1f1fcbc611909",
+      "user32.dll": "63296265b8071bbab861eabac4936fdcf2551635bfca6e351a381535df878fa1"
+    },
+    "trace": "cd20f6b9aff7b7832c2aca3e73afc01da66d8afdf134a78ef0a6699f068df029",
+    "events": [
+      "0024:trace:ole:wce_physical_preview WCE transfer metadata flags=4008 physical=1"
+    ]
+  },
+  "11-fix": {
+    "modules": {
+      "win32u.so": "ca5e59aacc08e8e9f8c59e7f68a6f074c783778c988473efb58d834b1664a2e0",
+      "winex11.so": "9cd2801006b2c8866a27f4675bf3164eb991e2c1a4b09caa6cc79de37cb0dcfe",
+      "ole32.dll": "06ef84218c4bab8a70925ff3652eb74ddfc05b8832121cf6c5e230505e60e97b",
+      "user32.dll": "63296265b8071bbab861eabac4936fdcf2551635bfca6e351a381535df878fa1"
+    },
+    "trace": "5c7928e1983dbe8676fa4824bf9164a4c3342cba179ef9470fc2ae94662c1c66",
+    "events": [
+      "0024:trace:ole:wce_physical_preview WCE transfer metadata flags=4008 physical=1",
+      "0024:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+      "0024:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=400007",
+      "0024:trace:xdnd:xdnd_source_selection_request WCE request drop=0",
+      "0024:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=0",
+      "0024:trace:xdnd:X11DRV_XdndSourceDrop WCE drop target=400007",
+      "0024:trace:xdnd:handle_xdnd_finished_event XdndFinished from 400007 accepted=1 effect=0x1"
+    ],
+    "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+  },
+  "12-base": {
+    "modules": {
+      "win32u.so": "0ea0edfd9aa1728f0d4d21162a484f6472075d9184162dd7e74e15367e3308cf",
+      "winex11.so": "a948b6a8f46a0170752829a7b243742bfede87e6e88f06cd474529f76e4efb0c",
+      "ole32.dll": "bcb2b1f2109c31adfd039d1415aaea7cb7d53e82a862b7fd5a1fb0a9a60e7971",
+      "user32.dll": "c58b371e4d2bcb7615897b7265da05aee6a25de074473e29c8b930fcf0aae927"
+    },
+    "trace": "01e461927d689c832200bcba8a9ac4a3f06f78adc7efbfc18586e41e04dd233e",
+    "events": [
+      "0024:trace:ole:wce_physical_preview WCE transfer metadata flags=4008 physical=1"
+    ]
+  },
+  "12-fix": {
+    "modules": {
+      "win32u.so": "0ea0edfd9aa1728f0d4d21162a484f6472075d9184162dd7e74e15367e3308cf",
+      "winex11.so": "a948b6a8f46a0170752829a7b243742bfede87e6e88f06cd474529f76e4efb0c",
+      "ole32.dll": "877a88c59a20b79e5cff01a290c2327bac350b710226e0f8cb60889f4b5ba499",
+      "user32.dll": "c58b371e4d2bcb7615897b7265da05aee6a25de074473e29c8b930fcf0aae927"
+    },
+    "trace": "2daa8037dd056a08c83cb22def797d8d9556ab5182f5fa7aab96789bfae5402e",
+    "events": [
+      "0024:trace:ole:wce_physical_preview WCE transfer metadata flags=4008 physical=1",
+      "0024:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+      "0024:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=400007",
+      "0024:trace:xdnd:xdnd_source_selection_request WCE request drop=0",
+      "0024:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=0",
+      "0024:trace:xdnd:X11DRV_XdndSourceDrop WCE drop target=400007",
+      "0024:trace:xdnd:handle_xdnd_finished_event XdndFinished from 400007 accepted=1 effect=0x1"
+    ],
+    "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+  }
+}

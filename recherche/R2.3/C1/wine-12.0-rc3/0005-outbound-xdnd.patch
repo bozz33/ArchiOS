@@ -1,0 +1,1066 @@
+diff --git a/dlls/ole32/ole2.c b/dlls/ole32/ole2.c
+--- a/dlls/ole32/ole2.c
++++ b/dlls/ole32/ole2.c
+@@ -40,6 +40,7 @@
+ #include "winreg.h"
+ #include "ole2.h"
+ #include "ole2ver.h"
++#include "shlobj.h"
+ 
+ #include "compobj_private.h"
+ #include "olestd.h"
+@@ -69,11 +70,22 @@
+   HRESULT      returnValue;
+ 
+   BOOL       escPressed;
++  HWND       hwndTrackWindow;
+   HWND       curTargetHWND;	/* window the mouse is hovering over */
+   IDropTarget* curDragTarget;
++  BOOL       xdndActive;
++  BOOL       xdndHasHDrop;
++  BOOL       xdndQueried;
++  DWORD      xdndEffect;
++  BOOL       physicalPreview;
++  BOOL       waitingForDrop;
++  BOOL       haveHDropMedium;
++  STGMEDIUM  hdropMedium;
+   POINTL     curMousePos;       /* current position of the mouse in screen coordinates */
+   DWORD      dwKeyState;        /* current state of the shift and ctrl keys and the mouse buttons */
+ } TrackerWindowInfo;
++
++static UINT wm_xdnd_get_hdrop;
+ 
+ typedef struct tagOleMenuDescriptor  /* OleMenuDescriptor */
+ {
+@@ -734,6 +746,29 @@
+ /***********************************************************************
+  * DoDragDrop [OLE32.@]
+  */
++/* 7-Zip 26.02 PanelDrag.cpp: GetTransfer metadata, never the file list.
++ * Unknown providers and temporary items require an actual drop. */
++static BOOL wce_physical_preview( IDataObject *obj )
++{
++    FORMATETC fmt = { RegisterClipboardFormatW(L"7-Zip::GetTransfer"), NULL,
++                      DVASPECT_CONTENT, -1, TYMED_HGLOBAL };
++    STGMEDIUM stg = {0};
++    BOOL result = FALSE;
++    const DWORD *p;
++    if (!fmt.cfFormat || IDataObject_QueryGetData(obj, &fmt) != S_OK ||
++        IDataObject_GetData(obj, &fmt, &stg) != S_OK) return FALSE;
++    if (stg.tymed == TYMED_HGLOBAL && GlobalSize(stg.hGlobal) >= 112 &&
++        (p = GlobalLock(stg.hGlobal)))
++    {
++        result = p[0] == 3 && p[1] == 112 && p[2] == 1 && !p[3] &&
++                 (p[16] & (8 | 16 | 64)) == 8;
++        TRACE("WCE transfer metadata flags=%lx physical=%d\n",p[16],result);
++        GlobalUnlock(stg.hGlobal);
++    }
++    ReleaseStgMedium(&stg);
++    return result;
++}
++
+ HRESULT WINAPI DoDragDrop (
+   IDataObject *pDataObject,  /* [in] ptr to the data obj           */
+   IDropSource* pDropSource,  /* [in] ptr to the source obj         */
+@@ -766,12 +801,21 @@
+   trackerInfo.escPressed        = FALSE;
+   trackerInfo.curTargetHWND     = 0;
+   trackerInfo.curDragTarget     = 0;
++  trackerInfo.xdndActive        = FALSE;
++  trackerInfo.xdndHasHDrop      = FALSE;
++  trackerInfo.xdndQueried       = FALSE;
++  trackerInfo.xdndEffect        = DROPEFFECT_NONE;
++  trackerInfo.physicalPreview = wce_physical_preview( pDataObject );
++  trackerInfo.waitingForDrop = FALSE;
++  trackerInfo.haveHDropMedium   = FALSE;
++  memset(&trackerInfo.hdropMedium, 0, sizeof(trackerInfo.hdropMedium));
+ 
+   hwndTrackWindow = CreateWindowW(OLEDD_DRAGTRACKERCLASS, L"TrackerWindow",
+                                   WS_POPUP, CW_USEDEFAULT, CW_USEDEFAULT,
+                                   CW_USEDEFAULT, CW_USEDEFAULT, 0, 0, 0,
+                                   &trackerInfo);
+ 
++  trackerInfo.hwndTrackWindow = hwndTrackWindow;
+   if (hwndTrackWindow)
+   {
+     /*
+@@ -2124,6 +2168,7 @@
+     wndClass.lpszClassName = OLEDD_DRAGTRACKERCLASS;
+ 
+     RegisterClassW (&wndClass);
++    wm_xdnd_get_hdrop = RegisterWindowMessageW( L"WineOleXdndGetHDrop" );
+ }
+ 
+ /***
+@@ -2173,6 +2218,29 @@
+       KillTimer(hwnd, DRAG_TIMER_ID);
+       break;
+     }
++    default:
++      if (wm_xdnd_get_hdrop && uMsg == wm_xdnd_get_hdrop)
++      {
++        TrackerWindowInfo *info = (TrackerWindowInfo *)GetWindowLongPtrW( hwnd, 0 );
++        if (info && (info->waitingForDrop || (info->physicalPreview && info->xdndActive)) && info->dataObject)
++        {
++          FORMATETC fmt = { CF_HDROP, NULL, DVASPECT_CONTENT, -1, TYMED_HGLOBAL };
++          if (!info->haveHDropMedium) TRACE( "WCE GetData request drop=%d\n", info->waitingForDrop );
++          if ((info->haveHDropMedium || IDataObject_GetData( info->dataObject, &fmt, &info->hdropMedium ) == S_OK) &&
++              info->hdropMedium.tymed == TYMED_HGLOBAL && info->hdropMedium.hGlobal)
++          {
++            SIZE_T size = GlobalSize( info->hdropMedium.hGlobal );
++            void *ptr = GlobalLock( info->hdropMedium.hGlobal );
++            info->haveHDropMedium = TRUE;
++            if (ptr && size >= sizeof(DROPFILES) && size <= 16 * 1024 * 1024)
++              NtUserMessageCall( hwnd, WINE_DRAG_DROP_SOURCE_DATA, size, (LPARAM)ptr, NULL,
++                                 NtUserDragDropCall, FALSE );
++            if (ptr) GlobalUnlock( info->hdropMedium.hGlobal );
++          }
++        }
++        return 0;
++      }
++      break;
+   }
+ 
+   /*
+@@ -2238,8 +2306,33 @@
+         IDropTarget_Release( info->curDragTarget );
+         info->curDragTarget = NULL;
+     }
++    else if (info->xdndActive)
++    {
++        if (info->returnValue == DRAGDROP_S_DROP && info->xdndEffect != DROPEFFECT_NONE)
++        {
++            info->waitingForDrop = TRUE;
++            *info->pdwEffect = NtUserMessageCall( info->hwndTrackWindow, WINE_DRAG_DROP_SOURCE_DROP,
++                                                  0, 0, NULL, NtUserDragDropCall, FALSE );
++            info->waitingForDrop = FALSE;
++        }
++        else
++        {
++            NtUserMessageCall( info->hwndTrackWindow, WINE_DRAG_DROP_SOURCE_LEAVE,
++                               0, 0, NULL, NtUserDragDropCall, FALSE );
++            *info->pdwEffect = DROPEFFECT_NONE;
++        }
++        info->xdndActive = FALSE;
++        info->xdndEffect = DROPEFFECT_NONE;
++    }
+     else
+         *info->pdwEffect = DROPEFFECT_NONE;
++
++    if (info->haveHDropMedium)
++    {
++        ReleaseStgMedium( &info->hdropMedium );
++        info->haveHDropMedium = FALSE;
++        memset( &info->hdropMedium, 0, sizeof(info->hdropMedium) );
++    }
+ }
+ 
+ static HRESULT give_feedback( TrackerWindowInfo *info )
+@@ -2248,7 +2341,7 @@
+     int res;
+     HCURSOR cur;
+ 
+-    if (info->curDragTarget == NULL)
++    if (info->curDragTarget == NULL && !info->xdndActive)
+         *info->pdwEffect = DROPEFFECT_NONE;
+ 
+     hr = IDropSource_GiveFeedback( info->dropSource, *info->pdwEffect );
+@@ -2329,6 +2422,13 @@
+ 
+   }
+ 
++  if (trackerInfo->xdndActive && (hwndNewTarget || trackerInfo->curDragTarget))
++  {
++    NtUserMessageCall( trackerInfo->hwndTrackWindow, WINE_DRAG_DROP_SOURCE_LEAVE,
++                       0, 0, NULL, NtUserDragDropCall, FALSE );
++    trackerInfo->xdndActive = FALSE;
++    trackerInfo->xdndEffect = DROPEFFECT_NONE;
++  }
+   if (trackerInfo->returnValue == S_OK)
+   {
+     if (trackerInfo->curDragTarget)
+@@ -2339,6 +2439,24 @@
+                            trackerInfo->curMousePos,
+                            trackerInfo->pdwEffect);
+       *trackerInfo->pdwEffect &= trackerInfo->dwOKEffect;
++    }
++    else if (!hwndNewTarget)
++    {
++      DWORD effect;
++      if (!trackerInfo->xdndQueried)
++      {
++        FORMATETC fmt = { CF_HDROP, NULL, DVASPECT_CONTENT, -1, TYMED_HGLOBAL };
++        trackerInfo->xdndQueried = TRUE;
++        trackerInfo->xdndHasHDrop = IDataObject_QueryGetData( trackerInfo->dataObject, &fmt ) == S_OK;
++        TRACE( "WCE QueryGetData %d\n", trackerInfo->xdndHasHDrop );
++      }
++      effect = NtUserMessageCall( trackerInfo->hwndTrackWindow, WINE_DRAG_DROP_SOURCE_UPDATE,
++                                  MAKELONG(pt.x, pt.y),
++                                  (trackerInfo->dwOKEffect & 0xff) | (trackerInfo->xdndHasHDrop ? 0x100 : 0),
++                                  NULL, NtUserDragDropCall, FALSE );
++      trackerInfo->xdndActive = trackerInfo->xdndHasHDrop;
++      trackerInfo->xdndEffect = effect;
++      *trackerInfo->pdwEffect = effect;
+     }
+     give_feedback( trackerInfo );
+   }
+diff --git a/dlls/win32u/clipboard.c b/dlls/win32u/clipboard.c
+--- a/dlls/win32u/clipboard.c
++++ b/dlls/win32u/clipboard.c
+@@ -816,6 +816,29 @@
+         return user_driver->pVerifyDropTarget( hwnd, &pt );
+     }
+ 
++    case WINE_DRAG_DROP_SOURCE_UPDATE:
++    {
++        RECT rect = {GET_X_LPARAM(wparam), GET_Y_LPARAM(wparam),
++                     GET_X_LPARAM(wparam), GET_Y_LPARAM(wparam)};
++        POINT pt;
++
++        rect = map_rect_virt_to_raw( rect, get_thread_dpi() );
++        pt.x = rect.left;
++        pt.y = rect.top;
++        return user_driver->pXdndSourceUpdate( hwnd, &pt, (DWORD)(lparam & 0xff), !!(lparam & 0x100) );
++    }
++
++    case WINE_DRAG_DROP_SOURCE_DROP:
++        return user_driver->pXdndSourceDrop( hwnd );
++
++    case WINE_DRAG_DROP_SOURCE_LEAVE:
++        user_driver->pXdndSourceLeave( hwnd );
++        return 0;
++
++    case WINE_DRAG_DROP_SOURCE_DATA:
++        if (!lparam || wparam < sizeof(DROPFILES)) return FALSE;
++        return user_driver->pXdndSourceSetData( (const void *)lparam, (ULONG)wparam );
++
+     default:
+         FIXME( "Unknown NtUserDragDropCall msg %#x\n", msg );
+         break;
+diff --git a/dlls/win32u/driver.c b/dlls/win32u/driver.c
+--- a/dlls/win32u/driver.c
++++ b/dlls/win32u/driver.c
+@@ -867,6 +867,25 @@
+     return TRUE;
+ }
+ 
++static DWORD nulldrv_XdndSourceUpdate( HWND hwnd, const POINT *pt, DWORD allowed, BOOL has_hdrop )
++{
++    return 0; /* DROPEFFECT_NONE */
++}
++
++static DWORD nulldrv_XdndSourceDrop( HWND hwnd )
++{
++    return 0; /* DROPEFFECT_NONE */
++}
++
++static void nulldrv_XdndSourceLeave( HWND hwnd )
++{
++}
++
++static BOOL nulldrv_XdndSourceSetData( const void *data, ULONG size )
++{
++    return FALSE;
++}
++
+ static BOOL nulldrv_WindowPosChanging( HWND hwnd, UINT swp_flags, BOOL shaped, const struct window_rects *rects )
+ {
+     return TRUE;
+@@ -1356,6 +1375,10 @@
+     /* thread management */
+     nulldrv_ThreadDetach,
+     nulldrv_VerifyDropTarget,
++    nulldrv_XdndSourceUpdate,
++    nulldrv_XdndSourceDrop,
++    nulldrv_XdndSourceLeave,
++    nulldrv_XdndSourceSetData,
+ };
+ 
+ const struct user_driver_funcs *user_driver = &lazy_load_driver;
+@@ -1453,6 +1476,10 @@
+     SET_USER_FUNC(OpenGLInit);
+     SET_USER_FUNC(ThreadDetach);
+     SET_USER_FUNC(VerifyDropTarget);
++    SET_USER_FUNC(XdndSourceUpdate);
++    SET_USER_FUNC(XdndSourceDrop);
++    SET_USER_FUNC(XdndSourceLeave);
++    SET_USER_FUNC(XdndSourceSetData);
+ #undef SET_USER_FUNC
+ 
+     prev = InterlockedCompareExchangePointer( (void **)&user_driver, driver, (void *)&lazy_load_driver );
+diff --git a/dlls/winex11.drv/clipboard.c b/dlls/winex11.drv/clipboard.c
+--- a/dlls/winex11.drv/clipboard.c
++++ b/dlls/winex11.drv/clipboard.c
+@@ -1537,6 +1537,7 @@
+         free( unixFilename );
+     }
+     put_property( display, win, prop, target, 8, textUriList, next );
++    free( unicode_data );
+     free( textUriList );
+     return TRUE;
+ 
+@@ -1544,6 +1545,12 @@
+     free( unicode_data );
+     free( textUriList );
+     return FALSE;
++}
++
++
++BOOL x11drv_export_hdrop( Display *display, Window win, Atom prop, Atom target, void *data, size_t size )
++{
++    return export_hdrop( display, win, prop, target, data, size );
+ }
+ 
+ 
+@@ -2219,6 +2226,9 @@
+            event->owner, debugstr_xatom( event->selection ), debugstr_xatom( event->target ),
+            event->requestor, debugstr_xatom( event->property ));
+ 
++    if (event->selection == x11drv_atom(XdndSelection))
++        return xdnd_source_selection_request( xev );
++
+     if (event->owner != selection_window) goto done;
+     if ((event->selection != x11drv_atom(CLIPBOARD)) &&
+         (!use_primary_selection || event->selection != XA_PRIMARY)) goto done;
+diff --git a/dlls/winex11.drv/event.c b/dlls/winex11.drv/event.c
+--- a/dlls/winex11.drv/event.c
++++ b/dlls/winex11.drv/event.c
+@@ -1673,6 +1673,578 @@
+ }
+ 
+ 
++static UINT xdnd_get_hdrop_msg(void)
++{
++    static UINT msg;
++    if (!msg)
++    {
++        static const WCHAR name[] = {'W','i','n','e','O','l','e','X','d','n','d','G','e','t','H','D','r','o','p',0};
++        UNICODE_STRING str;
++        RtlInitUnicodeString( &str, name );
++        msg = NtUserRegisterWindowMessage( &str );
++    }
++    return msg;
++}
++
++
++static Window read_window_prop( Display *display, Window win, Atom prop )
++{
++    Atom type;
++    int format;
++    unsigned long count = 0, remaining = 0;
++    unsigned char *data = NULL;
++    Window ret = None;
++
++    if (!XGetWindowProperty( display, win, prop, 0, 1, False, XA_WINDOW,
++                             &type, &format, &count, &remaining, &data ))
++    {
++        if (type == XA_WINDOW && format == 32 && count == 1 && data)
++            ret = *(Window *)data;
++        if (data) XFree( data );
++    }
++    return ret;
++}
++
++
++static int read_xdnd_aware_version( Display *display, Window win )
++{
++    Atom type;
++    int format;
++    unsigned long count = 0, remaining = 0;
++    unsigned char *data = NULL;
++    int version = 0;
++
++    if (!XGetWindowProperty( display, win, x11drv_atom(XdndAware), 0, 1, False, XA_ATOM,
++                             &type, &format, &count, &remaining, &data ))
++    {
++        if (type == XA_ATOM && format == 32 && count == 1 && data)
++            version = (int)(*(Atom *)data);
++        if (data) XFree( data );
++    }
++    return version;
++}
++
++
++static BOOL query_xdnd_aware_window( Display *display, Window win, Window *proxy_out, int *ver_out )
++{
++    Window proxy = read_window_prop( display, win, x11drv_atom(XdndProxy) );
++    int version;
++
++    if (proxy && proxy != win)
++    {
++        if (read_window_prop( display, proxy, x11drv_atom(XdndProxy) ) != proxy)
++            proxy = win;
++    }
++    else proxy = win;
++
++    version = read_xdnd_aware_version( display, proxy );
++    if (version <= 0) return FALSE;
++    *proxy_out = proxy;
++    *ver_out = min( version, WINE_XDND_VERSION );
++    return TRUE;
++}
++
++
++static BOOL find_xdnd_target_at( Display *display, Window parent, int x, int y,
++                                 Window ignore1, Window ignore2, Window ignore3,
++                                 Window *target_out, Window *proxy_out, int *ver_out )
++{
++    Window root, unused_parent, *children = NULL;
++    unsigned int nchildren = 0;
++    BOOL found = FALSE;
++    int i;
++
++    if (!XQueryTree( display, parent, &root, &unused_parent, &children, &nchildren ))
++        return FALSE;
++
++    for (i = (int)nchildren - 1; i >= 0; i--)
++    {
++        XWindowAttributes attrs;
++        Window child = children[i];
++
++        if (child == ignore1 || child == ignore2 || child == ignore3) continue;
++        if (!XGetWindowAttributes( display, child, &attrs )) continue;
++        if (attrs.map_state != IsViewable || attrs.class != InputOutput) continue;
++        if (x < attrs.x || x >= attrs.x + attrs.width ||
++            y < attrs.y || y >= attrs.y + attrs.height)
++            continue;
++
++        if (query_xdnd_aware_window( display, child, proxy_out, ver_out ))
++        {
++            *target_out = child;
++            found = TRUE;
++            break;
++        }
++        if (find_xdnd_target_at( display, child, x - attrs.x, y - attrs.y,
++                                 ignore1, ignore2, ignore3, target_out, proxy_out, ver_out ))
++        {
++            found = TRUE;
++            break;
++        }
++        /* Hit a non-XdndAware topmost window; do not look behind it. */
++        break;
++    }
++
++    if (children) XFree( children );
++    return found;
++}
++
++
++static void xdnd_source_send_leave( Display *display, struct xdnd_source_state *src )
++{
++    XClientMessageEvent e;
++
++    if (!src->target_win) return;
++    TRACE_(xdnd)( "WCE leave target=%lx\n", src->target_win );
++    memset( &e, 0, sizeof(e) );
++    e.type = ClientMessage;
++    e.display = display;
++    e.window = src->target_win;
++    e.message_type = x11drv_atom(XdndLeave);
++    e.format = 32;
++    e.data.l[0] = src->src_win;
++    X11DRV_expect_error( display, is_bad_window_error, NULL );
++    XSendEvent( display, src->proxy_win ? src->proxy_win : e.window, False, NoEventMask, (XEvent *)&e );
++    XSync( display, False );
++    X11DRV_check_error();
++}
++
++
++static void xdnd_source_reset( Display *display, struct xdnd_source_state *src, BOOL send_leave )
++{
++    if (send_leave && src->target_win)
++        xdnd_source_send_leave( display, src );
++
++    if (src->active && src->src_win && XGetSelectionOwner( display, x11drv_atom(XdndSelection) ) == src->src_win)
++    {
++        X11DRV_expect_error( display, is_bad_window_error, NULL );
++        XSetSelectionOwner( display, x11drv_atom(XdndSelection), None, CurrentTime );
++        XFlush( display );
++        X11DRV_check_error();
++    }
++
++    if (src->src_win) XDestroyWindow( display, src->src_win );
++    src->src_win = None;
++    free( src->hdrop_data );
++    src->hdrop_data = NULL;
++    src->hdrop_size = 0;
++    src->hdrop_requested = FALSE;
++    src->active = FALSE;
++    src->awaiting_finished = FALSE;
++    src->finished_received = FALSE;
++    src->accepted = FALSE;
++    src->selection_lost = FALSE;
++    src->target_win = None;
++    src->proxy_win = None;
++    src->tracker_hwnd = 0;
++    src->allowed_effect = DROPEFFECT_NONE;
++    src->requested_effect = DROPEFFECT_NONE;
++    src->accepted_effect = DROPEFFECT_NONE;
++    src->version = 0;
++}
++
++
++static BOOL ensure_xdnd_source_window( Display *display, struct xdnd_source_state *src )
++{
++    if (src->src_win) return TRUE;
++    src->src_win = XCreateWindow( display, root_window, -1, -1, 1, 1, 0,
++                                  0, InputOnly, CopyFromParent, 0, NULL );
++    return src->src_win != None;
++}
++
++
++static DWORD xdnd_choose_preferred_effect( DWORD allowed )
++{
++    if (allowed & DROPEFFECT_COPY) return DROPEFFECT_COPY;
++    if (allowed & DROPEFFECT_MOVE) return DROPEFFECT_MOVE;
++    if (allowed & DROPEFFECT_LINK) return DROPEFFECT_LINK;
++    return DROPEFFECT_NONE;
++}
++
++
++static void xdnd_publish_properties( Display *display, struct xdnd_source_state *src )
++{
++    Atom types[1] = { x11drv_atom(text_uri_list) };
++    Atom actions[3];
++    int nactions = 0;
++
++    XChangeProperty( display, src->src_win, x11drv_atom(XdndTypeList),
++                     XA_ATOM, 32, PropModeReplace, (unsigned char *)types, 1 );
++    if (src->allowed_effect & DROPEFFECT_COPY) actions[nactions++] = x11drv_atom(XdndActionCopy);
++    if (src->allowed_effect & DROPEFFECT_MOVE) actions[nactions++] = x11drv_atom(XdndActionMove);
++    if (src->allowed_effect & DROPEFFECT_LINK) actions[nactions++] = x11drv_atom(XdndActionLink);
++    if (!nactions) actions[nactions++] = x11drv_atom(XdndActionCopy);
++    XChangeProperty( display, src->src_win, x11drv_atom(XdndActionList),
++                     XA_ATOM, 32, PropModeReplace, (unsigned char *)actions, nactions );
++}
++
++
++static void xdnd_send_enter( Display *display, struct xdnd_source_state *src )
++{
++    XClientMessageEvent e;
++
++    memset( &e, 0, sizeof(e) );
++    e.type = ClientMessage;
++    e.display = display;
++    e.window = src->target_win;
++    e.message_type = x11drv_atom(XdndEnter);
++    e.format = 32;
++    e.data.l[0] = src->src_win;
++    e.data.l[1] = (long)src->version << 24;
++    e.data.l[2] = x11drv_atom(text_uri_list);
++    X11DRV_expect_error( display, is_bad_window_error, NULL );
++    XSendEvent( display, src->proxy_win ? src->proxy_win : e.window, False, NoEventMask, (XEvent *)&e );
++    XSync( display, False );
++    X11DRV_check_error();
++}
++
++
++static void xdnd_send_position( Display *display, struct xdnd_source_state *src, POINT root_pt )
++{
++    XClientMessageEvent e;
++    DWORD pref = xdnd_choose_preferred_effect( src->allowed_effect );
++
++    src->requested_effect = pref;
++    memset( &e, 0, sizeof(e) );
++    e.type = ClientMessage;
++    e.display = display;
++    e.window = src->target_win;
++    e.message_type = x11drv_atom(XdndPosition);
++    e.format = 32;
++    e.data.l[0] = src->src_win;
++    e.data.l[2] = ((long)(root_pt.x & 0xffff) << 16) | (root_pt.y & 0xffff);
++    e.data.l[3] = CurrentTime;
++    e.data.l[4] = drop_effect_to_xdnd_action( pref );
++    X11DRV_expect_error( display, is_bad_window_error, NULL );
++    XSendEvent( display, src->proxy_win ? src->proxy_win : e.window, False, NoEventMask, (XEvent *)&e );
++    XSync( display, False );
++    X11DRV_check_error();
++}
++
++
++static void handle_xdnd_status_event( HWND hwnd, XClientMessageEvent *event )
++{
++    struct x11drv_thread_data *data = x11drv_thread_data();
++    struct xdnd_source_state *src;
++    DWORD effect;
++
++    if (!data || !data->xdnd_src.active || event->window != data->xdnd_src.src_win) return;
++    src = &data->xdnd_src;
++    if ((Window)event->data.l[0] != src->target_win && (Window)event->data.l[0] != src->proxy_win)
++        return;
++
++    if (src->awaiting_finished) return;
++    src->accepted = !!(event->data.l[1] & 1);
++    if (!src->accepted)
++    {
++        src->accepted_effect = DROPEFFECT_NONE;
++    }
++    else
++    {
++        effect = xdnd_action_to_drop_effect( event->data.l[4] ) & src->allowed_effect;
++        src->accepted_effect = effect;
++    }
++    TRACE_(xdnd)( "XdndStatus from %lx accepted=%d effect=0x%lx\n",
++           (unsigned long)event->data.l[0], src->accepted, (unsigned long)src->accepted_effect );
++}
++
++
++static void handle_xdnd_finished_event( HWND hwnd, XClientMessageEvent *event )
++{
++    struct x11drv_thread_data *data = x11drv_thread_data();
++    struct xdnd_source_state *src;
++
++    if (!data || !data->xdnd_src.active || event->window != data->xdnd_src.src_win) return;
++    src = &data->xdnd_src;
++    if ((Window)event->data.l[0] != src->target_win && (Window)event->data.l[0] != src->proxy_win)
++        return;
++
++    if (!src->awaiting_finished) return;
++    src->finished_received = TRUE;
++    if (src->version >= 5)
++    {
++        src->accepted = !!(event->data.l[1] & 1);
++        if (src->accepted && event->data.l[2])
++            src->accepted_effect = xdnd_action_to_drop_effect( event->data.l[2] ) & src->allowed_effect;
++        else if (!src->accepted)
++            src->accepted_effect = DROPEFFECT_NONE;
++    }
++    TRACE_(xdnd)( "XdndFinished from %lx accepted=%d effect=0x%lx\n",
++           (unsigned long)event->data.l[0], src->accepted, (unsigned long)src->accepted_effect );
++}
++
++
++BOOL xdnd_source_selection_request( XEvent *xev )
++{
++    XSelectionRequestEvent *event = &xev->xselectionrequest;
++    struct x11drv_thread_data *data = x11drv_thread_data();
++    Display *display = event->display;
++    Atom rprop = None;
++    XEvent result;
++
++    if (!data || !data->xdnd_src.active || event->owner != data->xdnd_src.src_win)
++        goto reply;
++
++    rprop = event->property ? event->property : event->target;
++    if (event->target == x11drv_atom(TARGETS))
++    {
++        Atom targets[2] = { x11drv_atom(TARGETS), x11drv_atom(text_uri_list) };
++        XChangeProperty( display, event->requestor, rprop, XA_ATOM, 32,
++                         PropModeReplace, (unsigned char *)targets, 2 );
++    }
++    else if (event->target == x11drv_atom(text_uri_list))
++    {
++        struct xdnd_source_state *src = &data->xdnd_src;
++        if (!src->hdrop_data && (!src->hdrop_requested || src->awaiting_finished) && src->tracker_hwnd)
++        {
++            TRACE_(xdnd)( "WCE request drop=%d\n", src->awaiting_finished );
++            src->hdrop_requested = TRUE;
++            send_message( src->tracker_hwnd, xdnd_get_hdrop_msg(), 0, 0 );
++        }
++        if (!src->hdrop_data || !x11drv_export_hdrop( display, event->requestor, rprop,
++                                                      event->target, src->hdrop_data, src->hdrop_size ))
++            rprop = None;
++    }
++    else
++    {
++        rprop = None;
++    }
++
++reply:
++    memset( &result, 0, sizeof(result) );
++    result.xselection.type = SelectionNotify;
++    result.xselection.display = display;
++    result.xselection.requestor = event->requestor;
++    result.xselection.selection = event->selection;
++    result.xselection.property = rprop;
++    result.xselection.target = event->target;
++    result.xselection.time = event->time;
++    X11DRV_expect_error( display, is_bad_window_error, NULL );
++    XSendEvent( display, event->requestor, False, NoEventMask, &result );
++    XSync( display, False );
++    X11DRV_check_error();
++    return FALSE;
++}
++
++
++BOOL X11DRV_XdndSourceSetData( const void *buf, ULONG size )
++{
++    struct x11drv_thread_data *data = x11drv_thread_data();
++    void *copy;
++
++    const DROPFILES *drop = buf;
++    const BYTE *bytes = buf;
++    ULONG i;
++
++    if (!data || !data->xdnd_src.active || !buf || size < sizeof(*drop) || size > 16 * 1024 * 1024 ||
++        drop->pFiles < sizeof(*drop) || drop->pFiles >= size)
++        return FALSE;
++    /* export_hdrop expects a terminated, non-empty MULTI_SZ. */
++    if (drop->fWide)
++    {
++        const WCHAR *names = (const WCHAR *)(bytes + drop->pFiles);
++        ULONG count = (size - drop->pFiles) / sizeof(WCHAR);
++        if ((drop->pFiles & 1) || count < 3 || !names[0]) return FALSE;
++        for (i = 1; i < count && (names[i-1] || names[i]); ++i) {}
++        if (i == count) return FALSE;
++    }
++    else
++    {
++        if (!bytes[drop->pFiles]) return FALSE;
++        for (i = drop->pFiles + 1; i < size && (bytes[i-1] || bytes[i]); ++i) {}
++        if (i == size) return FALSE;
++    }
++    if (!(copy = malloc( size ))) return FALSE;
++    memcpy( copy, buf, size );
++    free( data->xdnd_src.hdrop_data );
++    data->xdnd_src.hdrop_data = copy;
++    data->xdnd_src.hdrop_size = size;
++    return TRUE;
++}
++
++
++DWORD X11DRV_XdndSourceUpdate( HWND tracker_hwnd, const POINT *pt, DWORD allowed, BOOL has_hdrop )
++{
++    struct x11drv_thread_data *data = x11drv_thread_data();
++    struct xdnd_source_state *src;
++    Window target = None, proxy = None;
++    POINT root_pt;
++    int version = 0;
++
++    allowed &= DROPEFFECT_COPY;
++    if (!data || !pt || !has_hdrop || !allowed || is_virtual_desktop())
++    {
++        if (data && data->xdnd_src.active)
++            xdnd_source_reset( data->display, &data->xdnd_src, TRUE );
++        return DROPEFFECT_NONE;
++    }
++
++    src = &data->xdnd_src;
++    root_pt = virtual_screen_to_root( pt->x, pt->y );
++
++    X11DRV_expect_error( data->display, is_bad_window_error, NULL );
++    find_xdnd_target_at( data->display, root_window, root_pt.x, root_pt.y,
++                         data->clip_window, data->selection_wnd, src->src_win,
++                         &target, &proxy, &version );
++    if (X11DRV_check_error() || !target)
++    {
++        if (src->active) xdnd_source_reset( data->display, src, TRUE );
++        return DROPEFFECT_NONE;
++    }
++
++    if (!ensure_xdnd_source_window( data->display, src ))
++        return DROPEFFECT_NONE;
++
++    if (!src->active)
++    {
++        src->active = TRUE;
++        src->tracker_hwnd = tracker_hwnd;
++        src->allowed_effect = allowed;
++        src->accepted = FALSE;
++        src->accepted_effect = DROPEFFECT_NONE;
++        src->finished_received = FALSE;
++        src->selection_lost = FALSE;
++        xdnd_publish_properties( data->display, src );
++        XSetSelectionOwner( data->display, x11drv_atom(XdndSelection), src->src_win, CurrentTime );
++        if (XGetSelectionOwner( data->display, x11drv_atom(XdndSelection) ) != src->src_win)
++        {
++            xdnd_source_reset( data->display, src, FALSE );
++            return DROPEFFECT_NONE;
++        }
++    }
++
++    src->allowed_effect = allowed;
++    src->tracker_hwnd = tracker_hwnd;
++
++    if (target != src->target_win || proxy != src->proxy_win)
++    {
++        if (src->target_win) xdnd_source_send_leave( data->display, src );
++        src->target_win = target;
++        src->proxy_win = proxy;
++        src->version = version;
++        src->accepted = FALSE;
++        src->accepted_effect = DROPEFFECT_NONE;
++        TRACE_(xdnd)( "WCE enter target=%lx\n", target );
++        xdnd_send_enter( data->display, src );
++    }
++
++    xdnd_send_position( data->display, src, root_pt );
++    return src->accepted ? src->accepted_effect : DROPEFFECT_NONE;
++}
++
++
++static Bool is_xdnd_source_wait_event( Display *display, XEvent *event, XPointer arg )
++{
++    Window src_win = (Window)(UINT_PTR)arg;
++    if (event->type == SelectionRequest &&
++        event->xselectionrequest.owner == src_win &&
++        event->xselectionrequest.selection == x11drv_atom(XdndSelection))
++        return True;
++    if (event->type == SelectionClear &&
++        event->xselectionclear.window == src_win &&
++        event->xselectionclear.selection == x11drv_atom(XdndSelection))
++        return True;
++    if (event->type == ClientMessage &&
++        event->xclient.window == src_win &&
++        event->xclient.message_type == x11drv_atom(XdndFinished))
++        return True;
++    return False;
++}
++
++
++DWORD X11DRV_XdndSourceDrop( HWND tracker_hwnd )
++{
++    struct x11drv_thread_data *data = x11drv_thread_data();
++    struct xdnd_source_state *src;
++    XClientMessageEvent e;
++    DWORD start, result = DROPEFFECT_NONE;
++    struct pollfd pfd;
++
++    if (!data || !data->xdnd_src.active) return DROPEFFECT_NONE;
++    src = &data->xdnd_src;
++    if (!src->target_win || !src->accepted || !src->accepted_effect ||
++        src->tracker_hwnd != tracker_hwnd ||
++        XGetSelectionOwner( data->display, x11drv_atom(XdndSelection) ) != src->src_win)
++    {
++        xdnd_source_reset( data->display, src, TRUE );
++        return DROPEFFECT_NONE;
++    }
++
++    TRACE_(xdnd)( "WCE drop target=%lx\n", src->target_win );
++    src->awaiting_finished = TRUE;
++    src->finished_received = FALSE;
++
++    memset( &e, 0, sizeof(e) );
++    e.type = ClientMessage;
++    e.display = data->display;
++    e.window = src->target_win;
++    e.message_type = x11drv_atom(XdndDrop);
++    e.format = 32;
++    e.data.l[0] = src->src_win;
++    e.data.l[2] = CurrentTime;
++    X11DRV_expect_error( data->display, is_bad_window_error, NULL );
++    XSendEvent( data->display, src->proxy_win ? src->proxy_win : e.window, False, NoEventMask, (XEvent *)&e );
++    XSync( data->display, False );
++    if (X11DRV_check_error())
++    {
++        xdnd_source_reset( data->display, src, FALSE );
++        return DROPEFFECT_NONE;
++    }
++
++    start = NtGetTickCount();
++    pfd.fd = ConnectionNumber( data->display );
++    pfd.events = POLLIN;
++    while (!src->finished_received && !src->selection_lost &&
++           (NtGetTickCount() - start) < 30000)
++    {
++        XEvent ev;
++        while (!src->finished_received && !src->selection_lost && NtGetTickCount() - start < 30000 &&
++               XCheckIfEvent( data->display, &ev, is_xdnd_source_wait_event,
++                              (XPointer)(UINT_PTR)src->src_win ))
++        {
++            if (ev.type == SelectionRequest)
++                xdnd_source_selection_request( &ev );
++            else if (ev.type == SelectionClear)
++                src->selection_lost = TRUE;
++            else if (ev.type == ClientMessage)
++                handle_xdnd_finished_event( tracker_hwnd, &ev.xclient );
++        }
++        if (src->finished_received || src->selection_lost) break;
++        XFlush( data->display );
++        poll( &pfd, 1, 50 );
++    }
++
++    if (!src->finished_received) WARN_(xdnd)( "WCE selection lost or timeout\n" );
++    if (src->finished_received && src->accepted && src->hdrop_data)
++        result = src->accepted_effect & DROPEFFECT_COPY;
++
++    xdnd_source_reset( data->display, src, FALSE );
++    return result;
++}
++
++
++void X11DRV_XdndSourceLeave( HWND tracker_hwnd )
++{
++    struct x11drv_thread_data *data = x11drv_thread_data();
++    if (!data || !data->xdnd_src.active) return;
++    xdnd_source_reset( data->display, &data->xdnd_src, TRUE );
++}
++
++
++void xdnd_source_cleanup(void)
++{
++    struct x11drv_thread_data *data = x11drv_thread_data();
++    if (!data) return;
++    if (data->xdnd_src.active)
++        xdnd_source_reset( data->display, &data->xdnd_src, TRUE );
++    if (data->xdnd_src.src_win)
++    {
++        XDestroyWindow( data->display, data->xdnd_src.src_win );
++        data->xdnd_src.src_win = None;
++    }
++}
++
++
+ struct client_message_handler
+ {
+     int    atom;                                  /* protocol atom */
+@@ -1688,7 +2260,9 @@
+     { XATOM_XdndEnter,    handle_xdnd_enter_event },
+     { XATOM_XdndPosition, handle_xdnd_position_event },
+     { XATOM_XdndDrop,     handle_xdnd_drop_event },
+-    { XATOM_XdndLeave,    handle_xdnd_leave_event }
++    { XATOM_XdndLeave,    handle_xdnd_leave_event },
++    { XATOM_XdndStatus,   handle_xdnd_status_event },
++    { XATOM_XdndFinished, handle_xdnd_finished_event }
+ };
+ 
+ 
+@@ -1700,7 +2274,8 @@
+     XClientMessageEvent *event = &xev->xclient;
+     unsigned int i;
+ 
+-    if (!hwnd) return FALSE;
++    if (!hwnd && (event->window != x11drv_thread_data()->xdnd_src.src_win ||
++        (event->message_type != x11drv_atom(XdndStatus) && event->message_type != x11drv_atom(XdndFinished)))) return FALSE;
+ 
+     if (event->format != 32)
+     {
+diff --git a/dlls/winex11.drv/init.c b/dlls/winex11.drv/init.c
+--- a/dlls/winex11.drv/init.c
++++ b/dlls/winex11.drv/init.c
+@@ -673,6 +673,10 @@
+     .pOpenGLInit = X11DRV_OpenGLInit,
+     .pThreadDetach = X11DRV_ThreadDetach,
+     .pVerifyDropTarget = X11DRV_VerifyDropTarget,
++    .pXdndSourceUpdate = X11DRV_XdndSourceUpdate,
++    .pXdndSourceDrop = X11DRV_XdndSourceDrop,
++    .pXdndSourceLeave = X11DRV_XdndSourceLeave,
++    .pXdndSourceSetData = X11DRV_XdndSourceSetData,
+ };
+ 
+ 
+diff --git a/dlls/winex11.drv/x11drv.h b/dlls/winex11.drv/x11drv.h
+--- a/dlls/winex11.drv/x11drv.h
++++ b/dlls/winex11.drv/x11drv.h
+@@ -262,6 +262,10 @@
+ extern LRESULT X11DRV_WintabProc( HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam, void *buffer );
+ extern void X11DRV_ThreadDetach(void);
+ extern BOOL X11DRV_VerifyDropTarget( HWND hwnd, const POINT *pt );
++extern DWORD X11DRV_XdndSourceUpdate( HWND hwnd, const POINT *pt, DWORD allowed, BOOL has_hdrop );
++extern DWORD X11DRV_XdndSourceDrop( HWND hwnd );
++extern void X11DRV_XdndSourceLeave( HWND hwnd );
++extern BOOL X11DRV_XdndSourceSetData( const void *data, ULONG size );
+ 
+ /* X11 driver internal functions */
+ 
+@@ -302,6 +306,9 @@
+                                                    size_t *size );
+ extern void xdnd_dispatch_pending_drop( HWND hwnd );
+ extern void xdnd_cancel_pending_drop( HWND hwnd );
++extern BOOL x11drv_export_hdrop( Display *display, Window win, Atom prop, Atom target, void *data, size_t size );
++extern BOOL xdnd_source_selection_request( XEvent *xev );
++extern void xdnd_source_cleanup(void);
+ 
+ /**************************************************************************
+  * X11 GDI driver
+@@ -419,6 +426,26 @@
+     HWND   hwnd;
+     Window source_win;
+     Window target_win;
++};
++
++struct xdnd_source_state
++{
++    BOOL   active;
++    BOOL   awaiting_finished;
++    BOOL   finished_received;
++    BOOL   accepted;
++    BOOL   selection_lost;
++    BOOL   hdrop_requested;
++    Window src_win;
++    Window target_win;
++    Window proxy_win;
++    HWND   tracker_hwnd;
++    DWORD  allowed_effect;
++    DWORD  requested_effect;
++    DWORD  accepted_effect;
++    int    version;
++    void  *hdrop_data;
++    size_t hdrop_size;
+ };
+ 
+ struct x11drv_thread_data
+@@ -454,6 +481,7 @@
+     struct display_state current_state;       /* display state tracking the current X11 state */
+     unsigned long net_active_window_serial;   /* serial of last pending _NET_ACTIVE_WINDOW request */
+     struct xdnd_pending_drop xdnd_drop;       /* deferred XDND drop awaiting message-loop dispatch */
++    struct xdnd_source_state xdnd_src;        /* outbound XDND drag-source state */
+ };
+ 
+ extern struct x11drv_thread_data *x11drv_init_thread_data(void);
+@@ -585,6 +613,8 @@
+     XATOM_XdndActionPrivate,
+     XATOM_XdndSelection,
+     XATOM_XdndTypeList,
++    XATOM_XdndProxy,
++    XATOM_XdndActionList,
+     XATOM_HTML_Format,
+     XATOM_WCF_DIF,
+     XATOM_WCF_ENHMETAFILE,
+diff --git a/dlls/winex11.drv/x11drv_main.c b/dlls/winex11.drv/x11drv_main.c
+--- a/dlls/winex11.drv/x11drv_main.c
++++ b/dlls/winex11.drv/x11drv_main.c
+@@ -174,6 +174,8 @@
+     "XdndActionPrivate",
+     "XdndSelection",
+     "XdndTypeList",
++    "XdndProxy",
++    "XdndActionList",
+     "HTML Format",
+     "WCF_DIF",
+     "WCF_ENHMETAFILE",
+@@ -690,6 +692,7 @@
+     if (data)
+     {
+         xdnd_cancel_pending_drop( 0 );
++        xdnd_source_cleanup();
+         if (data->xim) XCloseIM( data->xim );
+         if (data->font_set) XFreeFontSet( data->display, data->font_set );
+         if (data->net_supported) XFree( data->net_supported );
+diff --git a/include/ntuser.h b/include/ntuser.h
+--- a/include/ntuser.h
++++ b/include/ntuser.h
+@@ -700,6 +700,10 @@
+     WINE_DRAG_DROP_DROP,
+     WINE_DRAG_DROP_POST,
+     WINE_DRAG_DROP_VERIFY_TARGET,
++    WINE_DRAG_DROP_SOURCE_UPDATE,
++    WINE_DRAG_DROP_SOURCE_DROP,
++    WINE_DRAG_DROP_SOURCE_LEAVE,
++    WINE_DRAG_DROP_SOURCE_DATA,
+ };
+ 
+ struct ntuser_property_list
+diff --git a/include/wine/gdi_driver.h b/include/wine/gdi_driver.h
+--- a/include/wine/gdi_driver.h
++++ b/include/wine/gdi_driver.h
+@@ -225,7 +225,7 @@
+ };
+ 
+ /* increment this when you change the DC function table */
+-#define WINE_GDI_DRIVER_VERSION 230012
++#define WINE_GDI_DRIVER_VERSION 230112
+ 
+ #define GDI_PRIORITY_NULL_DRV        0  /* null driver */
+ #define GDI_PRIORITY_FONT_DRV      100  /* any font driver */
+@@ -455,6 +455,10 @@
+     /* thread management */
+     void    (*pThreadDetach)(void);
+     BOOL    (*pVerifyDropTarget)(HWND, const POINT *);
++    DWORD   (*pXdndSourceUpdate)(HWND, const POINT *, DWORD, BOOL);
++    DWORD   (*pXdndSourceDrop)(HWND);
++    void    (*pXdndSourceLeave)(HWND);
++    BOOL    (*pXdndSourceSetData)(const void *, ULONG);
+ };
+ 
+ W32KAPI void __wine_set_user_driver( const struct user_driver_funcs *funcs, UINT version );

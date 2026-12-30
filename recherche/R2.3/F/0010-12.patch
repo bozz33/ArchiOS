@@ -1,0 +1,35 @@
+--- a/dlls/ole32/ole2.c
++++ b/dlls/ole32/ole2.c
+@@ -75,6 +75,7 @@
+   HWND       curTargetHWND;	/* window the mouse is hovering over */
+   IDropTarget* curDragTarget;
+   BOOL       xdndActive;
++  POINT      lastExternalPoint;
+   BOOL       xdndHasHDrop;
+   BOOL       xdndQueried;
+   DWORD      xdndEffect;
+@@ -2428,6 +2429,16 @@
+                                                            trackerInfo->escPressed,
+                                                            trackerInfo->dwKeyState);
+ 
++  /* A different desktop window may have been exposed when the native
++   * destination vanished. Never retarget a stationary drag to OLE. */
++  if (trackerInfo->xdndActive && hwndNewTarget && hwndNewTarget != GetDesktopWindow() &&
++      trackerInfo->lastExternalPoint.x == pt.x && trackerInfo->lastExternalPoint.y == pt.y &&
++      (trackerInfo->returnValue == S_OK || trackerInfo->returnValue == DRAGDROP_S_DROP))
++  {
++    TRACE("WCE cancelled stationary XDND to OLE transition\n");
++    trackerInfo->returnValue = DRAGDROP_S_CANCEL;
++  }
++
+   if (trackerInfo->curTargetHWND != hwndNewTarget &&
+       (trackerInfo->returnValue == S_OK ||
+        trackerInfo->returnValue == DRAGDROP_S_DROP))
+@@ -2479,6 +2490,7 @@
+                                   MAKELONG(pt.x, pt.y),
+                                   (trackerInfo->dwOKEffect & 0xff) | (trackerInfo->xdndHasHDrop ? 0x100 : 0),
+                                   NULL, NtUserDragDropCall, FALSE );
++      trackerInfo->lastExternalPoint = pt;
+       trackerInfo->xdndActive = trackerInfo->xdndHasHDrop;
+       trackerInfo->xdndEffect = effect;
+       *trackerInfo->pdwEffect = effect;

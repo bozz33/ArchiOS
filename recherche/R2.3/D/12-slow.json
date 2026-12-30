@@ -1,0 +1,14 @@
+{
+  "modules": {
+    "win32u.so": "0ea0edfd9aa1728f0d4d21162a484f6472075d9184162dd7e74e15367e3308cf",
+    "winex11.so": "9ee88e68a6226b98bf04d7a683018ba5eb0e6e0dd4bbd4dc3f5edcae676e0569",
+    "ole32.dll": "bcb2b1f2109c31adfd039d1415aaea7cb7d53e82a862b7fd5a1fb0a9a60e7971",
+    "user32.dll": "c58b371e4d2bcb7615897b7265da05aee6a25de074473e29c8b930fcf0aae927"
+  },
+  "pe": "ebc4f14a05deb7443a2ca3c8c379b6ae1b0f1a3fe193e00f51e10da6bb3adf3a",
+  "1": {
+    "count": 146,
+    "median_ms": 3.166481,
+    "p95_ms": 15.009259
+  }
+}

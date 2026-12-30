@@ -1,0 +1,50 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ArchiOS R2.3 <archios@local>
+Date: Tue, 29 Dec 2026 10:00:00 +0000
+Subject: [PATCH 1/4] user32: Preserve accepted effect from IDropTarget::DragEnter
+
+In drag_drop_drag(), when IDropTarget::DragEnter() returns S_OK, Wine
+only logged the returned effect without updating object->target_effect.
+As a result, the first XdndStatus reply after XdndEnter could falsely
+report accept=0 until a subsequent DragOver() updated target_effect
+(observed in ArchiOS R2.2 pc-archive/wire.log).
+
+Also reset object->target_effect to DROPEFFECT_NONE whenever DragEnter()
+or DragOver() does not return S_OK.
+---
+ dlls/user32/clipboard.c | 13 (+11/-2)
+
+diff --git a/dlls/user32/clipboard.c b/dlls/user32/clipboard.c
+--- a/dlls/user32/clipboard.c
++++ b/dlls/user32/clipboard.c
+@@ -1204,9 +1204,14 @@
+             DWORD effect_ignore = effect;
+             hr = IDropTarget_DragEnter( object->drop_target, &object->IDataObject_iface,
+                                         MK_LBUTTON, pointl, &effect_ignore );
+-            if (hr == S_OK) TRACE( "the application accepted the drop (effect = %ld)\n", effect_ignore );
++            if (hr == S_OK)
++            {
++                object->target_effect = effect_ignore;
++                TRACE( "the application accepted the drop (effect = %ld)\n", effect_ignore );
++            }
+             else
+             {
++                object->target_effect = DROPEFFECT_NONE;
+                 WARN( "IDropTarget_DragEnter returned %#lx\n", hr );
+                 IDropTarget_Release( object->drop_target );
+                 object->drop_target = NULL;
+@@ -1217,7 +1222,11 @@
+     {
+         hr = IDropTarget_DragOver( object->drop_target, MK_LBUTTON, pointl, &effect );
+         if (hr == S_OK) object->target_effect = effect;
+-        else WARN( "IDropTarget_DragOver returned %#lx\n", hr );
++        else
++        {
++            object->target_effect = DROPEFFECT_NONE;
++            WARN( "IDropTarget_DragOver returned %#lx\n", hr );
++        }
+     }
+ 
+     if (object->drop_target && object->target_effect != DROPEFFECT_NONE)
+-- 
+2.45.0

@@ -1,0 +1,50 @@
+--- a/dlls/ole32/ole2.c
++++ b/dlls/ole32/ole2.c
+@@ -838,7 +838,7 @@
+      */
+     SetCapture(hwndTrackWindow);
+     /* The compositor observes owner changes while the source has pointer focus. */
+-    if (lab_early && (dwOKEffect & DROPEFFECT_COPY))
++    if (lab_early && trackerInfo.physicalPreview && (dwOKEffect & DROPEFFECT_COPY))
+     {
+         FORMATETC fmt = {CF_HDROP, NULL, DVASPECT_CONTENT, -1, TYMED_HGLOBAL};
+         trackerInfo.xdndQueried = TRUE;
+--- a/dlls/winex11.drv/event.c
++++ b/dlls/winex11.drv/event.c
+@@ -2367,6 +2367,14 @@
+     if (target != src->target_win || proxy != src->proxy_win)
+     {
+         if (src->target_win) xdnd_source_send_leave( data->display, src );
++        if (getenv("WCE_INPUT_RELAY"))
++        {
++            /* Never carry a file list from one recipient to another. */
++            free(src->hdrop_data);
++            src->hdrop_data = NULL;
++            src->hdrop_size = 0;
++            src->hdrop_requested = FALSE;
++        }
+         src->target_win = target;
+         src->proxy_win = proxy;
+         src->version = version;
+@@ -2418,6 +2426,21 @@
+         return DROPEFFECT_NONE;
+     }
+ 
++    if (getenv("WCE_INPUT_RELAY"))
++    {
++        XWindowAttributes attrs;
++        Status found;
++        X11DRV_expect_error(data->display, is_bad_window_error, NULL);
++        found = XGetWindowAttributes(data->display, src->target_win, &attrs);
++        if (X11DRV_check_error() || !found || attrs.map_state != IsViewable ||
++            (attrs.class == InputOnly && (!src->hdrop_requested || !src->hdrop_data)))
++        {
++            TRACE_(xdnd)("WCE blocked relay drop without visible target and current preview\n");
++            xdnd_source_reset(data->display, src, TRUE);
++            return DROPEFFECT_NONE;
++        }
++    }
++
+     TRACE_(xdnd)( "WCE drop target=%lx\n", src->target_win );
+     src->awaiting_finished = TRUE;
+     src->finished_received = FALSE;

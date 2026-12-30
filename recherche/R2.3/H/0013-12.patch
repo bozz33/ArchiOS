@@ -1,0 +1,149 @@
+--- a/dlls/winex11.drv/event.c
++++ b/dlls/winex11.drv/event.c
+@@ -1819,6 +1819,46 @@
+ }
+ 
+ 
++/* Thread-affine like xdnd_src. Keep the busy latch across a nested reset
++ * until the synchronous tracker callback has actually returned. */
++static __thread struct
++{
++    unsigned long serial, current, pending;
++    Atom offered;
++} gesture;
++
++static void invalidate_offer( struct xdnd_source_state *src )
++{
++    gesture.current = 0;
++    gesture.offered = None;
++    free( src->hdrop_data );
++    src->hdrop_data = NULL;
++    src->hdrop_size = 0;
++    src->hdrop_requested = FALSE;
++}
++
++static BOOL owns_offer( Display *display, struct xdnd_source_state *src )
++{
++    return gesture.current && src->active && src->target_win && src->src_win && !src->selection_lost &&
++           src->tracker_hwnd && XGetSelectionOwner( display, x11drv_atom(XdndSelection) ) == src->src_win;
++}
++
++static BOOL fetch_offer( Display *display, struct xdnd_source_state *src )
++{
++    unsigned long id = gesture.current;
++    if (gesture.pending || !owns_offer( display, src )) return FALSE;
++    gesture.pending = id;
++    send_message( src->tracker_hwnd, xdnd_get_hdrop_msg(), 0, 0 );
++    gesture.pending = 0;
++    if (gesture.current != id) return FALSE;
++    if (!owns_offer( display, src ))
++    {
++        invalidate_offer( src );
++        return FALSE;
++    }
++    return src->hdrop_data != NULL;
++}
++
+ static void xdnd_source_reset( Display *display, struct xdnd_source_state *src, BOOL send_leave )
+ {
+     if (send_leave && src->target_win)
+@@ -1834,10 +1874,7 @@
+ 
+     if (src->src_win) XDestroyWindow( display, src->src_win );
+     src->src_win = None;
+-    free( src->hdrop_data );
+-    src->hdrop_data = NULL;
+-    src->hdrop_size = 0;
+-    src->hdrop_requested = FALSE;
++    invalidate_offer( src );
+     src->active = FALSE;
+     src->awaiting_finished = FALSE;
+     src->finished_received = FALSE;
+@@ -1976,7 +2013,7 @@
+     if (!valid) return FALSE;
+     src->hdrop_requested=TRUE;
+     TRACE_(xdnd)("WCE XDS request drop=1\n");
+-    send_message(src->tracker_hwnd,xdnd_get_hdrop_msg(),0,0);
++    if (!fetch_offer( d, src )) return FALSE;
+     return lab_copy(src,dir,name);
+ }
+ 
+@@ -1992,7 +2029,11 @@
+     e.format = 32;
+     e.data.l[0] = src->src_win;
+     e.data.l[1] = (long)src->version << 24;
+-    e.data.l[2] = lab_offer(display,src);
++    gesture.offered = lab_offer(display,src);
++    if (!(gesture.current = ++gesture.serial)) gesture.current = ++gesture.serial;
++    TRACE_(xdnd)("WCE generation=%lu owner=%lx target=%lx format=%lx\n",
++                 gesture.current, src->src_win, src->target_win, gesture.offered);
++    e.data.l[2] = gesture.offered;
+     XChangeProperty(display,src->src_win,x11drv_atom(XdndTypeList),XA_ATOM,32,PropModeReplace,
+                     (unsigned char *)&e.data.l[2],1);
+     X11DRV_expect_error( display, is_bad_window_error, NULL );
+@@ -2085,13 +2126,16 @@
+     Atom rprop = None;
+     XEvent result;
+ 
+-    if (!data || !data->xdnd_src.active || event->owner != data->xdnd_src.src_win)
++    if (!data || gesture.pending || event->selection != x11drv_atom(XdndSelection) ||
++        event->owner != data->xdnd_src.src_win || !data->xdnd_src.active || !event->owner ||
++        XGetSelectionOwner( display, event->selection ) != event->owner ||
++        (event->target != x11drv_atom(TARGETS) && (!gesture.current || event->target != gesture.offered)))
+         goto reply;
+ 
+     rprop = event->property ? event->property : event->target;
+     if (event->target == x11drv_atom(TARGETS))
+     {
+-        Atom targets[2] = { x11drv_atom(TARGETS), x11drv_atom(text_uri_list) };
++        Atom targets[2] = { x11drv_atom(TARGETS), gesture.offered ? gesture.offered : x11drv_atom(text_uri_list) };
+         XChangeProperty( display, event->requestor, rprop, XA_ATOM, 32,
+                          PropModeReplace, (unsigned char *)targets, 2 );
+     }
+@@ -2108,7 +2152,11 @@
+         {
+             TRACE_(xdnd)( "WCE request drop=%d\n", src->awaiting_finished );
+             src->hdrop_requested = TRUE;
+-            send_message( src->tracker_hwnd, xdnd_get_hdrop_msg(), 0, 0 );
++            if (!fetch_offer( display, src ))
++            {
++                rprop = None;
++                goto reply;
++            }
+         }
+         if (!src->hdrop_data || !x11drv_export_hdrop( display, event->requestor, rprop,
+                                                       event->target, src->hdrop_data, src->hdrop_size ))
+@@ -2145,7 +2193,8 @@
+     const BYTE *bytes = buf;
+     ULONG i;
+ 
+-    if (!data || !data->xdnd_src.active || !buf || size < sizeof(*drop) || size > 16 * 1024 * 1024 ||
++    if (!data || !gesture.pending || gesture.pending != gesture.current ||
++        !owns_offer( data->display, &data->xdnd_src ) || !buf || size < sizeof(*drop) || size > 16 * 1024 * 1024 ||
+         drop->pFiles < sizeof(*drop) || drop->pFiles >= size)
+         return FALSE;
+     /* export_hdrop expects a terminated, non-empty MULTI_SZ. */
+@@ -2204,6 +2253,7 @@
+             if (src->active && getenv("WCE_EARLY_SELECTION"))
+             {
+                 if (src->target_win) xdnd_source_send_leave(data->display,src);
++                invalidate_offer( src );
+                 src->target_win = src->proxy_win = None;
+                 src->accepted = FALSE;
+                 src->accepted_effect = DROPEFFECT_NONE;
+@@ -2248,14 +2298,7 @@
+     if (target != src->target_win || proxy != src->proxy_win)
+     {
+         if (src->target_win) xdnd_source_send_leave( data->display, src );
+-        if (getenv("WCE_INPUT_RELAY"))
+-        {
+-            /* Never carry a file list from one recipient to another. */
+-            free(src->hdrop_data);
+-            src->hdrop_data = NULL;
+-            src->hdrop_size = 0;
+-            src->hdrop_requested = FALSE;
+-        }
++        invalidate_offer( src );
+         src->target_win = target;
+         src->proxy_win = proxy;
+         src->version = version;

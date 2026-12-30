@@ -1,0 +1,20 @@
+--- a/dlls/ole32/ole2.c
++++ b/dlls/ole32/ole2.c
+@@ -2422,7 +2422,7 @@
+ 
+   }
+ 
+-  if (trackerInfo->xdndActive && (hwndNewTarget || trackerInfo->curDragTarget))
++  if (trackerInfo->xdndActive && ((hwndNewTarget && hwndNewTarget != GetDesktopWindow()) || trackerInfo->curDragTarget))
+   {
+     NtUserMessageCall( trackerInfo->hwndTrackWindow, WINE_DRAG_DROP_SOURCE_LEAVE,
+                        0, 0, NULL, NtUserDragDropCall, FALSE );
+@@ -2440,7 +2440,7 @@
+                            trackerInfo->pdwEffect);
+       *trackerInfo->pdwEffect &= trackerInfo->dwOKEffect;
+     }
+-    else if (!hwndNewTarget)
++    else if (!hwndNewTarget || hwndNewTarget == GetDesktopWindow())
+     {
+       DWORD effect;
+       if (!trackerInfo->xdndQueried)

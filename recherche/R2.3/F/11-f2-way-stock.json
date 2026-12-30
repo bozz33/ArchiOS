@@ -1,0 +1,159 @@
+{
+  "modules": {
+    "win32u.so": "ca5e59aacc08e8e9f8c59e7f68a6f074c783778c988473efb58d834b1664a2e0",
+    "winex11.so": "737fee619026683fd3c54696225b7c4b1fcb152e643ae7ce1a99662638fcb10d",
+    "ole32.dll": "719aad19041b050a5518dfdfea231fe5a3cac888448872136e30e6d38f399d78",
+    "user32.dll": "63296265b8071bbab861eabac4936fdcf2551635bfca6e351a381535df878fa1"
+  },
+  "gestures": {
+    "virtual-pc-key": {
+      "record": "67b9c0801eb7c1218e73dcd581d01306b24b1c8819a3ef41e727b029409398b6",
+      "events": [
+        "0130:trace:ole:wce_physical_preview WCE transfer metadata flags=44d0 physical=0",
+        "0130:trace:ole:lab_drag_title WCE focus L\"SysListView32\"",
+        "0130:trace:ole:lab_drag_title WCE selected L\"WCE:alpha.txt\"",
+        "0130:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+        "0130:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=1800568",
+        "0130:trace:xdnd:xdnd_source_send_leave WCE leave target=1800568",
+        "0130:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=400007",
+        "0130:trace:xdnd:lab_offer WCE XDS offer alpha.txt",
+        "0130:trace:xdnd:X11DRV_XdndSourceDrop WCE drop target=400007",
+        "0130:trace:xdnd:lab_save WCE XDS request drop=1",
+        "0130:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=1",
+        "0130:trace:xdnd:xdnd_source_selection_request WCE XDS reply S",
+        "0130:trace:xdnd:handle_xdnd_finished_event XdndFinished from 400007 accepted=1 effect=0x1"
+      ],
+      "status": "copy",
+      "sha256": "5cc95f3aca6772dd3fff588b5e0ede27225c53a70e1a377194f2a67dac0843c0"
+    },
+    "physical-pc-key": {
+      "record": "7a3b1612b721f6b341ecf2bc0be763d0f980b27284db105772c13fd652d33c95",
+      "events": [
+        "0024:trace:ole:wce_physical_preview WCE transfer metadata flags=4008 physical=1",
+        "0024:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+        "0024:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=1800568",
+        "0024:trace:xdnd:xdnd_source_send_leave WCE leave target=1800568",
+        "0024:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=400007",
+        "0024:trace:xdnd:xdnd_source_selection_request WCE request drop=0",
+        "0024:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=0",
+        "0024:trace:xdnd:X11DRV_XdndSourceDrop WCE drop target=400007",
+        "0024:trace:xdnd:handle_xdnd_finished_event XdndFinished from 400007 accepted=1 effect=0x1"
+      ],
+      "status": "copy",
+      "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+    },
+    "escape-pc": {
+      "record": "addc658583e8dd12ec2be20293a5789c1ca17c3e21d2ff90df5bb84899ba13a7",
+      "events": [
+        "0024:trace:ole:wce_physical_preview WCE transfer metadata flags=4008 physical=1",
+        "0024:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+        "0024:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=1800568",
+        "0024:trace:xdnd:xdnd_source_send_leave WCE leave target=1800568",
+        "0024:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=400007",
+        "0024:trace:xdnd:xdnd_source_selection_request WCE request drop=0",
+        "0024:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=0",
+        "0024:trace:xdnd:xdnd_source_send_leave WCE leave target=400007"
+      ],
+      "status": "cancel"
+    },
+    "escape-xfe": {
+      "record": "f4f3b061de3b1c3a87137464ba5280a338fc8276c1a5eeb858db2f7463ee42fd",
+      "events": [
+        "0024:trace:ole:wce_physical_preview WCE transfer metadata flags=4008 physical=1",
+        "0024:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+        "0024:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=1800568",
+        "0024:trace:xdnd:xdnd_source_send_leave WCE leave target=1800568"
+      ],
+      "status": "cancel"
+    },
+    "physical-xfe-fast": {
+      "record": "99ee8680e0af673fcce999a3919b4a1a75fbd8419f6b38f229a7932eef1a7ed2",
+      "events": [
+        "0024:trace:ole:wce_physical_preview WCE transfer metadata flags=4008 physical=1",
+        "0024:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+        "0024:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=1800568",
+        "0024:trace:xdnd:X11DRV_XdndSourceDrop WCE drop target=1800568",
+        "0024:trace:xdnd:xdnd_source_selection_request WCE request drop=1",
+        "0024:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=1",
+        "0024:trace:xdnd:handle_xdnd_finished_event XdndFinished from 1800568 accepted=1 effect=0x1"
+      ],
+      "status": "copy",
+      "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+    },
+    "physical-xfe-slow": {
+      "record": "22097954fd5ccc4395394c2de3f784268992de708d0a5595accbdf57d95fc984",
+      "events": [
+        "0024:trace:ole:wce_physical_preview WCE transfer metadata flags=4008 physical=1",
+        "0024:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+        "0024:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=1800568",
+        "0024:trace:xdnd:X11DRV_XdndSourceDrop WCE drop target=1800568",
+        "0024:trace:xdnd:xdnd_source_selection_request WCE request drop=1",
+        "0024:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=1",
+        "0024:trace:xdnd:handle_xdnd_finished_event XdndFinished from 1800568 accepted=1 effect=0x1"
+      ],
+      "status": "copy",
+      "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+    },
+    "virtual-xfe-slow": {
+      "record": "a9abd491d6c162d46d3efa06d85cdb34453dcf8e1e32ec377b54712fc28f9ae2",
+      "events": [
+        "0130:trace:ole:wce_physical_preview WCE transfer metadata flags=44d0 physical=0",
+        "0130:trace:ole:lab_drag_title WCE focus L\"SysListView32\"",
+        "0130:trace:ole:lab_drag_title WCE selected L\"WCE:alpha.txt\"",
+        "0130:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+        "0130:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=1800568",
+        "0130:trace:xdnd:X11DRV_XdndSourceDrop WCE drop target=1800568",
+        "0130:trace:xdnd:xdnd_source_selection_request WCE request drop=1",
+        "0130:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=1",
+        "0130:trace:xdnd:handle_xdnd_finished_event XdndFinished from 1800568 accepted=1 effect=0x1"
+      ],
+      "status": "copy",
+      "sha256": "5cc95f3aca6772dd3fff588b5e0ede27225c53a70e1a377194f2a67dac0843c0"
+    },
+    "physical-xfe-key": {
+      "record": "afc2a10abaa81cec0cef1116506a64c349cf22b9ef62d399bffa8e74a93d769c",
+      "events": [
+        "0024:trace:ole:wce_physical_preview WCE transfer metadata flags=4008 physical=1",
+        "0024:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+        "0024:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=1800568",
+        "0024:trace:xdnd:X11DRV_XdndSourceDrop WCE drop target=1800568",
+        "0024:trace:xdnd:xdnd_source_selection_request WCE request drop=1",
+        "0024:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=1",
+        "0024:trace:xdnd:handle_xdnd_finished_event XdndFinished from 1800568 accepted=1 effect=0x1"
+      ],
+      "status": "copy",
+      "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+    },
+    "virtual-xfe-key": {
+      "record": "eaa6a137e02e0a81a58de037e348abd209cd5f0190b324ab1fecafa573d72c11",
+      "events": [
+        "0130:trace:ole:wce_physical_preview WCE transfer metadata flags=44d0 physical=0",
+        "0130:trace:ole:lab_drag_title WCE focus L\"SysListView32\"",
+        "0130:trace:ole:lab_drag_title WCE selected L\"WCE:alpha.txt\"",
+        "0130:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+        "0130:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=1800568",
+        "0130:trace:xdnd:X11DRV_XdndSourceDrop WCE drop target=1800568",
+        "0130:trace:xdnd:xdnd_source_selection_request WCE request drop=1",
+        "0130:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=1",
+        "0130:trace:xdnd:handle_xdnd_finished_event XdndFinished from 1800568 accepted=1 effect=0x1"
+      ],
+      "status": "copy",
+      "sha256": "5cc95f3aca6772dd3fff588b5e0ede27225c53a70e1a377194f2a67dac0843c0"
+    },
+    "uri-pc-name": {
+      "record": "5d189593c3c90f9e560e04a468f749065c8b5aca4cde64fe79b3b8550475b229",
+      "events": [
+        "0024:trace:ole:wce_physical_preview WCE transfer metadata flags=4008 physical=1",
+        "0024:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+        "0024:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=400007",
+        "0024:trace:xdnd:xdnd_source_selection_request WCE request drop=0",
+        "0024:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=0",
+        "0024:trace:xdnd:X11DRV_XdndSourceDrop WCE drop target=400007",
+        "0024:trace:xdnd:handle_xdnd_finished_event XdndFinished from 400007 accepted=1 effect=0x1"
+      ],
+      "status": "copy",
+      "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+    }
+  },
+  "badWindowLines": 0
+}

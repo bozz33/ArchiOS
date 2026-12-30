@@ -1,0 +1,22 @@
+--- a/src/FXWindow.cpp
++++ b/src/FXWindow.cpp
+@@ -49,6 +49,7 @@
+ #include "FXRootWindow.h"
+ #include "FXShell.h"
+ #include "FXTopWindow.h"
++#include "FXMenuPane.h"
+ #include "FXException.h"
+ #include "FXStatusLine.h"
+ #include "FXTranslator.h"
+@@ -2577,7 +2578,10 @@
+     FXTRACE((150,"%s::ungrab %p\n",getClassName(),this));
+     getApp()->mouseGrabWindow=NULL;
+ #ifndef WIN32
+-    XUngrabPointer(DISPLAY(getApp()),getApp()->event.time);
++    // A popup mapped beneath the pointer can release its grab before
++    // the next input event. The old timestamp may predate the grab.
++    const Time stamp=isMemberOf(FXMETACLASS(FXMenuPane)) ? CurrentTime : getApp()->event.time;
++    XUngrabPointer(DISPLAY(getApp()),stamp);
+     XFlush(DISPLAY(getApp()));
+ #else
+     ReleaseCapture();

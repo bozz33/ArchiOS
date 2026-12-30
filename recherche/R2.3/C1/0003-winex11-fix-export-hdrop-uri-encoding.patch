@@ -1,0 +1,46 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ArchiOS R2.3 <archios@local>
+Date: Tue, 29 Dec 2026 10:00:00 +0000
+Subject: [PATCH 3/4] winex11: Encode file URIs in export_hdrop() per RFC 3986
+
+export_hdrop() previously percent-encoded every byte after "file:///",
+including '/' (%2F) and ASCII unreserved characters. Keep '/' and
+RFC 3986 unreserved characters (ALPHA / DIGIT / "-" / "." / "_" / "~")
+literal so strict Linux file managers accept exported text/uri-list
+entries cleanly (preparation for outbound XDND in WCE-DND-Outbound).
+---
+ dlls/winex11.drv/clipboard.c | 18 (+14/-4)
+
+diff --git a/dlls/winex11.drv/clipboard.c b/dlls/winex11.drv/clipboard.c
+--- a/dlls/winex11.drv/clipboard.c
++++ b/dlls/winex11.drv/clipboard.c
+@@ -1514,13 +1514,23 @@
+         }
+         lstrcpyA(&textUriList[next], "file:///");
+         next += 8;
+-        /* URL encode everything - unnecessary, but easier/lighter than linking in shlwapi, and can't hurt */
++        /* Encode per RFC 3986, keeping path separators and unreserved chars literal. */
+         for (u = 1; unixFilename[u]; u++)
+         {
+             static const char hex_table[] = "0123456789abcdef";
+-            textUriList[next++] = '%';
+-            textUriList[next++] = hex_table[(unsigned char)unixFilename[u] >> 4];
+-            textUriList[next++] = hex_table[unixFilename[u] & 0xf];
++            unsigned char c = (unsigned char)unixFilename[u];
++            if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') ||
++                (c >= '0' && c <= '9') || c == '/' || c == '-' ||
++                c == '.' || c == '_' || c == '~')
++            {
++                textUriList[next++] = (char)c;
++            }
++            else
++            {
++                textUriList[next++] = '%';
++                textUriList[next++] = hex_table[c >> 4];
++                textUriList[next++] = hex_table[c & 0xf];
++            }
+         }
+         textUriList[next++] = '\r';
+         textUriList[next++] = '\n';
+-- 
+2.45.0

@@ -1,0 +1,211 @@
+{
+  "controls": {
+    "Weston X11": "no offer",
+    "Weston Wayland": "move",
+    "Mutter X11": "copy",
+    "Mutter Wine 11 F2": "no enter"
+  },
+  "11": {
+    "modules": {
+      "ole32.dll": "62d64c9c300daa1122b6bcfe8101d41f56208590fe103c7a759c9c2e6e1ab348",
+      "user32.dll": "63296265b8071bbab861eabac4936fdcf2551635bfca6e351a381535df878fa1",
+      "win32u.so": "ca5e59aacc08e8e9f8c59e7f68a6f074c783778c988473efb58d834b1664a2e0",
+      "winex11.so": "68a321e78e5ff414fde6b78da228dc8c4d53f4ba74cf29d1d95f0af6e866c944"
+    },
+    "cases": {
+      "base/copy": {
+        "wine": "8f8bcbed7ef5589d7764a02506655e836b1026b587efc3b0b2164e04754fc1b2",
+        "wayland": "30a553c61ab29c0ed6e20529dcba49e23768f0722ad0401f6bef98d2873cd2e8",
+        "hover": "bb9613094b4e3b42708f581f4b94bd7faa8b236ce23d9f764c7baa226f73acad",
+        "owner_after_1s": 0,
+        "result": "no XDND enter"
+      },
+      "relay/copy": {
+        "wine": "f5a79b56c01bfebd8109ce88fc429aa246b6d146753bfdcabcf3debdd9602d7a",
+        "wayland": "e95b67ada59c52c4f61fcd03cf197ac0fc875dd54425232be9d682fcc9539647",
+        "hover": "4ca7f2eeb07dda55994fa6a04d2575eee1d0682bf9dffadaf98b3cd2bf589fc3",
+        "owner_after_1s": 0,
+        "result": "no XDND enter"
+      },
+      "early/copy": {
+        "wine": "94fdc9503aa63389d8a48f9eb2a37dd2202b787adc06e7999bcacc39281ff322",
+        "wayland": "4c6b4e36ebbe12461cc0f170387ca34e2d62c54b3c60e7bbb2990735799fedf2",
+        "hover": "b89a7197716f16c18cc394478d1f6dafca3e02da23ea0d05c45df93e202ce940",
+        "owner_after_1s": 16777222,
+        "result": "no XDND enter"
+      },
+      "both/copy": {
+        "wine": "2ce4cf155f7fb0a8634243cbd75c39c2bedd935ea1224cab3de37dcbba6cfe1f",
+        "wayland": "198a732bb59881b49a7affe8b0beb23b8fc63c51747d697e4d7e3817780e41ad",
+        "hover": "4900ad6791ee816b5df870ca1f726e54e2c69975fdf61f92b35d19b25e0b8b9c",
+        "owner_after_1s": 0,
+        "result": "copy",
+        "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+      },
+      "both/cancel": {
+        "wine": "c301b914352b3cf2e4074816e6329013e45c3727b9b124394c63de4ef145094b",
+        "wayland": "9337bb44fb08f07a18dd4047fdb944fd78bd0e1c7ec9786b92afeb01301b5838",
+        "hover": "9c5ec8d7ccf40f0cad8e9cc6eead521e0bfe7d950ca9ed32cc192773caa46cba",
+        "owner_after_1s": 0,
+        "result": "cancel"
+      },
+      "both/recover": {
+        "wine": "3f4e7e64bbd75a515a47e56cef0122f8050cb75001d162ba4d4a12d0be77e533",
+        "wayland": "c29e99fb5608f1e32c5d95ad1f97525b81e41853cd03398ef03969d0a368fd69",
+        "hover": "270d1602fe0f449cf3e67ac23785fc76cbde28301b67811a4370fbb9598307b7",
+        "owner_after_1s": 0,
+        "result": "ambiguous cached URI - excluded"
+      },
+      "zip/copy": {
+        "wine": "979120015fbc3ccab74a17a621fe18b29682c6bad6bf2b6c9e1fe96995026f56",
+        "wayland": "db7d08092ea423e6c9d4c7612ff3379be951b84e61e38e25282a6b323ef9b2fe",
+        "hover": "ab65695eb8bd3a0634fa093536b457f96a1c9c2f1c6ac740dd8942f51b32a8fc",
+        "owner_after_1s": 16777222,
+        "result": "virtual refused"
+      }
+    },
+    "stale_before_guard": "alpha received instead of beta",
+    "guard": {
+      "modules": {
+        "ole32.dll": "6e0518770075d34827116c04605820a1d9ce89a399429ec39bf2fd8295adcdea",
+        "user32.dll": "63296265b8071bbab861eabac4936fdcf2551635bfca6e351a381535df878fa1",
+        "win32u.so": "ca5e59aacc08e8e9f8c59e7f68a6f074c783778c988473efb58d834b1664a2e0",
+        "winex11.so": "ec4d4db565394f3fee707d0ae6a71862b366fc0c1d29bc48c8090c2871529fe2"
+      },
+      "cases": {
+        "zip/copy": {
+          "wine": "6ad66f57cd9bf71adeb5775aa7171ee1edb1419cdf98727927aa624e2f7f6542",
+          "wayland": "6fe44257440c70591cb3d063fb75cf6bdd9c9e05fb31180adcb72e2214ecf59f",
+          "result": "unsupported, not extracted"
+        },
+        "pair/copy": {
+          "wine": "699fe782230fec9f70870bb726b00c2a722da971a3fbfb7a9237d373abbed847",
+          "wayland": "2e92e0f8da07e76b961c8e8ad4efa0009bcc143eafa36dcf1ab746f26334dc51",
+          "result": "copy",
+          "files": {
+            "alpha.txt": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+          }
+        },
+        "pair/beta-first": {
+          "wine": "1e5bdd6f55b3e2b86fedb012b6e872df9977ae02d565f0ec54982e186b834c19",
+          "wayland": "7603adceba449a7c6259daefb1bc508bc59f9dfc6e86dbde6de488cdd1f93f8c",
+          "result": "copy",
+          "files": {
+            "beta.txt": "8922ac9511af17dedbb2e81e5fb47079c41e7804f77ada96b0fc1235bf4d67a9"
+          }
+        },
+        "pair/cancel": {
+          "wine": "b55f3253fdd1043f4a3e1a0fa0d96e1c0f416a22ed4df5c097dd6a234911e785",
+          "wayland": "b4be95f191174aa213ea4b6853d5ed512225dc0c9eac6dbc4e2dd56acfc5b8af",
+          "result": "cancel"
+        },
+        "pair/beta-after": {
+          "wine": "4121f014d2accf3d7132c8ec9ed29e373dfbfd405c167bafdec0430d9354d9ca",
+          "wayland": "cb781e9b6c3c0a21d303b6a6268adc4b4b6e07e259a7a33f4047210a783ea38d",
+          "result": "blocked"
+        }
+      }
+    }
+  },
+  "12": {
+    "modules": {
+      "ole32.dll": "587a61036fa2156a789384c59e34cce6ef705d66b74663373f5e0b26ae7b6b65",
+      "user32.dll": "c58b371e4d2bcb7615897b7265da05aee6a25de074473e29c8b930fcf0aae927",
+      "win32u.so": "0ea0edfd9aa1728f0d4d21162a484f6472075d9184162dd7e74e15367e3308cf",
+      "winex11.so": "d5371e128ab1aa5546d60bb9e825184f339c43c314ac1f28d7479768bef6fa8e"
+    },
+    "cases": {
+      "base/copy": {
+        "wine": "3ba441c2beaf423c81fd15c616d57320bdcecf811b8f29cbdca78abe9795b74f",
+        "wayland": "eefaab9819f06a8b40c4fca0f09215037da3815ed9097af1e2e942bb99d0773d",
+        "hover": "65a825e79ae7cbf0ed10bf1db8da32462b1f13d2b7bc8fabcd1a540ef89d7bf3",
+        "owner_after_1s": 0,
+        "result": "no XDND enter"
+      },
+      "relay/copy": {
+        "wine": "97b0aac3d5762e45ccda67e55e6105948b7e63f222feb228e45ec6ef1fd5e45b",
+        "wayland": "da2773b9eb544c6dd888d39b98133de39cf9515d7f813851a92c2d5d94ba78e2",
+        "hover": "9f11746911afc14020fd08b252ca56467d2140cb3e6dc0498bf7e9303606e823",
+        "owner_after_1s": 0,
+        "result": "no XDND enter"
+      },
+      "early/copy": {
+        "wine": "e0ad25d8bbdcc0e9a8aef6b070e81289782502fd84f0d88f199cf3d25bca53c6",
+        "wayland": "2571f0b35eb6a5c2951a47b15f58849b71057a432258ea6662d54bb7eec58cef",
+        "hover": "9ef885e2c42685ee916123346b0590b8fcf5fbfec02910e4b9b43dac5f875ddd",
+        "owner_after_1s": 14680070,
+        "result": "no XDND enter"
+      },
+      "both/copy": {
+        "wine": "8ff689b86c8238e62f2e65d2bfdff7a9067a3466820eaed259ed6a4742ef0e98",
+        "wayland": "e5092aab5bb58019107762d03277e47dca70231ed278bb65aa1c9a5a35192204",
+        "hover": "1b5b75d3d70ff4b856c42898e7fdbec21aa02f148e7988ef98be49afc7a848fa",
+        "owner_after_1s": 0,
+        "result": "copy",
+        "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+      },
+      "both/cancel": {
+        "wine": "d2164cf1630590b60012af9cbb118a0421acd33a8274d798d0fa6c8e6a1c80ba",
+        "wayland": "d1ac8b93e3fe4fb68209cf4c86ea5d8a8415db2daa66c83155018cd792fc787d",
+        "hover": "9121292ad83cabad36b1cb7ab1554b537f201312694bb9c5107de183df1df8d4",
+        "owner_after_1s": 0,
+        "result": "cancel"
+      },
+      "both/recover": {
+        "wine": "24a3b960ce2cc72856cf09c01827c237597bb53cff67e9668b8f941e587cf8ca",
+        "wayland": "f5a13b451511283dcc001dade2a5c57296c2b03baeebd9e430d5a2299dfd224d",
+        "hover": "4e8e33bc55b299416514a2b3fdf2b226a40f8d577248927315815258e9b0cc21",
+        "owner_after_1s": 0,
+        "result": "ambiguous cached URI - excluded"
+      },
+      "zip/copy": {
+        "wine": "18e03c5c407c9f342f426cfac5d19c62b552d0a681b9e8b70e815fcaf9a7df6b",
+        "wayland": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hover": "58f494ddc3c53d8474d4eb67715bf093a356cf4cbb2aa4c29156abcdfcdf48a9",
+        "owner_after_1s": 14680070,
+        "result": "receiver absent - excluded"
+      }
+    },
+    "guard": {
+      "modules": {
+        "ole32.dll": "096a60a72fda68d6a5529f6a53670c736d4d4c6b98ded942d32f5f0a4bdb74f9",
+        "user32.dll": "c58b371e4d2bcb7615897b7265da05aee6a25de074473e29c8b930fcf0aae927",
+        "win32u.so": "0ea0edfd9aa1728f0d4d21162a484f6472075d9184162dd7e74e15367e3308cf",
+        "winex11.so": "69ecec014950792935d304892494649c86b7a2142ff63eeb913dfa0bb2650476"
+      },
+      "cases": {
+        "zip/copy": {
+          "wine": "76fc0e7cb748cb912ad767b3155bb9352e83dd84e308309aaf954d3e2780ee60",
+          "wayland": "8d2a4f3dde217eb5425a19e57164dcd4ce9b697ddc0e762107be819cda9225ad",
+          "result": "unsupported, not extracted"
+        },
+        "pair/copy": {
+          "wine": "8b80f14a8f7667a5887dc99300a59493fb570edbc811878ad0ac5d85cae9c68d",
+          "wayland": "721d7a1912284e6c33641d47fcb125f131c025aafbbba83b5fcf49a87f45ca89",
+          "result": "copy",
+          "files": {
+            "alpha.txt": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+          }
+        },
+        "pair/beta-first": {
+          "wine": "d2dea3addfd0f19cdbde66eb46aadf3a3514bd737f760af5aaf790fe3d03f291",
+          "wayland": "d5683015c7737c194e5a1dbf3c170fdfba08bed45ee35e822aaafe4d88fed59b",
+          "result": "copy",
+          "files": {
+            "beta.txt": "8922ac9511af17dedbb2e81e5fb47079c41e7804f77ada96b0fc1235bf4d67a9"
+          }
+        },
+        "pair/cancel": {
+          "wine": "79279f82987f5c96cb80f75b7dc0bd30e92b9b97c804b94adb1ad7dd88cc17cb",
+          "wayland": "3b42c491a3e6fbe4feca977737b398f02dd8389f5a2c03d2e114147f6f0bd064",
+          "result": "cancel"
+        },
+        "pair/beta-after": {
+          "wine": "92ad856759b7f006aee9c255f44201e84222590432c05a1cb8a1adb50d50de5f",
+          "wayland": "c033fb561e85f6089b76488dfe54a55aac0107b8c827cbeefb52466a29307348",
+          "result": "blocked"
+        }
+      }
+    }
+  }
+}

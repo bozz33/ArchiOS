@@ -1,0 +1,20 @@
+{
+  "modules": {
+    "win32u.so": "ca5e59aacc08e8e9f8c59e7f68a6f074c783778c988473efb58d834b1664a2e0",
+    "winex11.so": "9cd2801006b2c8866a27f4675bf3164eb991e2c1a4b09caa6cc79de37cb0dcfe",
+    "ole32.dll": "5f9a8545e0a6f8dadf1328d48e5d19659e05c3c6d6775f0b88c1f1fcbc611909",
+    "user32.dll": "63296265b8071bbab861eabac4936fdcf2551635bfca6e351a381535df878fa1"
+  },
+  "pe": "ebc4f14a05deb7443a2ca3c8c379b6ae1b0f1a3fe193e00f51e10da6bb3adf3a",
+  "virtual-pc-key": {
+    "record": "a2fb6c71197b40240654606b3b534f957fa80a594809e35f186c83277ddfcc63",
+    "events": [
+      "0128:trace:ole:wce_physical_preview WCE transfer metadata flags=44d0 physical=0",
+      "0128:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+      "0128:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=400007",
+      "0128:trace:xdnd:xdnd_source_selection_request WCE request drop=0",
+      "0128:trace:xdnd:xdnd_source_send_leave WCE leave target=400007"
+    ],
+    "status": "preview refused"
+  }
+}

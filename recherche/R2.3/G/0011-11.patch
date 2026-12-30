@@ -1,0 +1,143 @@
+--- a/dlls/ole32/ole2.c
++++ b/dlls/ole32/ole2.c
+@@ -791,6 +791,7 @@
+   DWORD       dwOKEffect,    /* [in] effects allowed by the source */
+   DWORD       *pdwEffect)    /* [out] ptr to effects of the source */
+ {
++  BOOL lab_early = GetEnvironmentVariableW(L"WCE_EARLY_SELECTION", NULL, 0) != 0;
+   WCHAR lab_title[260]=L"TrackerWindow";
+   TrackerWindowInfo trackerInfo;
+   HWND            hwndTrackWindow;
+@@ -836,6 +837,17 @@
+      * Capture the mouse input
+      */
+     SetCapture(hwndTrackWindow);
++    /* The compositor observes owner changes while the source has pointer focus. */
++    if (lab_early && (dwOKEffect & DROPEFFECT_COPY))
++    {
++        FORMATETC fmt = {CF_HDROP, NULL, DVASPECT_CONTENT, -1, TYMED_HGLOBAL};
++        trackerInfo.xdndQueried = TRUE;
++        trackerInfo.xdndHasHDrop = IDataObject_QueryGetData(pDataObject, &fmt) == S_OK;
++        TRACE("WCE early QueryGetData %d\n",trackerInfo.xdndHasHDrop);
++        if (trackerInfo.xdndHasHDrop)
++            NtUserMessageCall(hwndTrackWindow, WINE_DRAG_DROP_SOURCE_UPDATE,
++                              0, 0x180 | DROPEFFECT_COPY, NULL, NtUserDragDropCall, FALSE);
++    }
+ 
+     msg.message = 0;
+ 
+@@ -886,6 +898,8 @@
+     /*
+      * Destroy the temporary window.
+      */
++    if (lab_early)
++        NtUserMessageCall(hwndTrackWindow, WINE_DRAG_DROP_SOURCE_LEAVE, 0, 0, NULL, NtUserDragDropCall, FALSE);
+     DestroyWindow(hwndTrackWindow);
+ 
+     /* restore cursor */
+--- a/dlls/winex11.drv/event.c
++++ b/dlls/winex11.drv/event.c
+@@ -1887,13 +1887,18 @@
+ 
+         if (child == ignore1 || child == ignore2 || child == ignore3) continue;
+         if (!XGetWindowAttributes( display, child, &attrs )) continue;
+-        if (attrs.map_state != IsViewable || attrs.class != InputOutput) continue;
++        if (attrs.map_state != IsViewable) continue;
++        if (attrs.class != InputOutput &&
++            !(parent == root_window && attrs.class == InputOnly && attrs.override_redirect &&
++              getenv("WCE_INPUT_RELAY"))) continue;
+         if (x < attrs.x || x >= attrs.x + attrs.width ||
+             y < attrs.y || y >= attrs.y + attrs.height)
+             continue;
+ 
+         if (query_xdnd_aware_window( display, child, proxy_out, ver_out ))
+         {
++            if (attrs.class == InputOnly)
++                TRACE_(xdnd)("WCE input relay %lx\n",child);
+             *target_out = child;
+             found = TRUE;
+             break;
+@@ -2215,7 +2220,7 @@
+         TRACE_(xdnd)("WCE XDS reply %c\n",status);
+         XChangeProperty(display,event->requestor,rprop,event->target,8,PropModeReplace,&status,1);
+     }
+-    else if (event->target == x11drv_atom(text_uri_list))
++    else if (event->target == x11drv_atom(text_uri_list) && data->xdnd_src.target_win)
+     {
+         struct xdnd_source_state *src = &data->xdnd_src;
+         if (!src->hdrop_data && (!src->hdrop_requested || src->awaiting_finished) && src->tracker_hwnd)
+@@ -2291,9 +2296,10 @@
+     struct x11drv_thread_data *data = x11drv_thread_data();
+     struct xdnd_source_state *src;
+     Window target = None, proxy = None;
+-    POINT root_pt;
++    POINT root_pt = {0};
+     int version = 0;
+ 
++    BOOL early = (allowed & 0x80) && getenv("WCE_EARLY_SELECTION");
+     allowed &= DROPEFFECT_COPY;
+     if (!data || !pt || !has_hdrop || !allowed || is_virtual_desktop())
+     {
+@@ -2303,17 +2309,31 @@
+     }
+ 
+     src = &data->xdnd_src;
+-    root_pt = virtual_screen_to_root( pt->x, pt->y );
+-
+-    X11DRV_expect_error( data->display, is_bad_window_error, NULL );
+-    find_xdnd_target_at( data->display, root_window, root_pt.x, root_pt.y,
+-                         data->clip_window, data->selection_wnd, src->src_win,
+-                         &target, &proxy, &version );
+-    if (X11DRV_check_error() || !target)
+-    {
+-        if (src->active) xdnd_source_reset( data->display, src, TRUE );
++    if (src->active && src->tracker_hwnd != tracker_hwnd) return DROPEFFECT_NONE;
++    if (!early)
++    {
++        root_pt = virtual_screen_to_root( pt->x, pt->y );
++
++        X11DRV_expect_error( data->display, is_bad_window_error, NULL );
++        find_xdnd_target_at( data->display, root_window, root_pt.x, root_pt.y,
++                             data->clip_window, data->selection_wnd, src->src_win,
++                             &target, &proxy, &version );
++        if (X11DRV_check_error() || !target)
++        {
++            if (src->active && getenv("WCE_EARLY_SELECTION"))
++            {
++                if (src->target_win) xdnd_source_send_leave(data->display,src);
++                src->target_win = src->proxy_win = None;
++                src->accepted = FALSE;
++                src->accepted_effect = DROPEFFECT_NONE;
++            }
++            else if (src->active) xdnd_source_reset( data->display, src, TRUE );
++            return DROPEFFECT_NONE;
++        }
++
++    }
++    else if (src->active || XGetSelectionOwner(data->display,x11drv_atom(XdndSelection)) != None)
+         return DROPEFFECT_NONE;
+-    }
+ 
+     if (!ensure_xdnd_source_window( data->display, src ))
+         return DROPEFFECT_NONE;
+@@ -2339,6 +2359,11 @@
+     src->allowed_effect = allowed;
+     src->tracker_hwnd = tracker_hwnd;
+ 
++    if (early)
++    {
++        TRACE_(xdnd)("WCE early owner %lx\n",src->src_win);
++        return DROPEFFECT_NONE;
++    }
+     if (target != src->target_win || proxy != src->proxy_win)
+     {
+         if (src->target_win) xdnd_source_send_leave( data->display, src );
+@@ -2450,7 +2475,7 @@
+ {
+     struct x11drv_thread_data *data = x11drv_thread_data();
+     if (!data || !data->xdnd_src.active) return;
+-    xdnd_source_reset( data->display, &data->xdnd_src, TRUE );
++    if (data->xdnd_src.tracker_hwnd == tracker_hwnd) xdnd_source_reset( data->display, &data->xdnd_src, TRUE );
+ }
+ 
+ 

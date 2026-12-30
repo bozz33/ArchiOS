@@ -1,0 +1,314 @@
+{
+  "fixtures": {
+    "alpha.txt": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9",
+    "beta.txt": "8922ac9511af17dedbb2e81e5fb47079c41e7804f77ada96b0fc1235bf4d67a9"
+  },
+  "controls": {
+    "base": {
+      "file": "alpha.txt",
+      "requests": 1,
+      "log": "959696e7cd8813ef5d340baaf3efbf498bda39a6b78cc7a58f5ec86227874702",
+      "library": "7f8952b872b751f506f1e089e74ff60e01922bfba73b19880f9cd3904c2a361f"
+    },
+    "fixed": {
+      "file": "beta.txt",
+      "requests": 2,
+      "log": "e40bb000d372195a19eecddf6eca138ce0544d12f78f69c8bdf0dc7aeb9fce3e",
+      "library": "e7a15f79e6ade88d854d1968e476cbaaefa04b3a0727c616ec57b10c3f47aae5"
+    }
+  },
+  "wine": {
+    "fixed-h2-11-pair": {
+      "modules": {
+        "ole32.dll": "f2266a355bb371d73a8b6eec0b3bae3c53cc528ef9cc9080384b32af7be8fc6a",
+        "user32.dll": "63296265b8071bbab861eabac4936fdcf2551635bfca6e351a381535df878fa1",
+        "win32u.so": "ca5e59aacc08e8e9f8c59e7f68a6f074c783778c988473efb58d834b1664a2e0",
+        "winex11.so": "9ec23f3cebb43de8acaff37c2af45e205a766ae461c7e9b306f3f931cde7cd88"
+      },
+      "cases": {
+        "cancel": {
+          "files": {},
+          "requests": 1,
+          "owner_after_1s": 0,
+          "wine": "761d4962ad6bbed4ab74a9ed2e2eca8d6dec371f173489900ff026ce5849cda7",
+          "wayland": "c51ac4828df822049f96af5d56291e452f5042382597387ba952fe618ff525b0",
+          "generation": 1,
+          "result": "cancel"
+        },
+        "beta-after": {
+          "files": {
+            "beta.txt": "8922ac9511af17dedbb2e81e5fb47079c41e7804f77ada96b0fc1235bf4d67a9"
+          },
+          "requests": 1,
+          "owner_after_1s": 0,
+          "wine": "94d7b91e3e377a55d5a7b654bf744f03293c2d87ffbb295d0f094da05b30cda2",
+          "wayland": "7baee560f9e21d1a49c6ce032b12f2bc40d91e13ea693921a6e40a2978459776",
+          "generation": 2,
+          "result": "copy"
+        },
+        "copy": {
+          "files": {
+            "alpha.txt": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+          },
+          "requests": 1,
+          "owner_after_1s": 0,
+          "wine": "52667e31c4cd0c38b8744e497fc5f5475de1a7888e96fc878e2099b267815637",
+          "wayland": "f4fb01554a00364bbc824115502d6eb2d592827aabb67968a108b625af05e6b3",
+          "generation": 3,
+          "result": "copy"
+        },
+        "beta-first": {
+          "files": {
+            "beta.txt": "8922ac9511af17dedbb2e81e5fb47079c41e7804f77ada96b0fc1235bf4d67a9"
+          },
+          "requests": 1,
+          "owner_after_1s": 0,
+          "wine": "fa5bc9b4880ea411b27a06fdf897181cbfffebf43a30d87b680514bc2301f74d",
+          "wayland": "18a381af27eafa22e3eee735f1c575bbe47f11de54bb30e7c7aaf217f2b8f639",
+          "generation": 4,
+          "result": "copy"
+        },
+        "repeat-cancel": {
+          "files": {},
+          "requests": 1,
+          "owner_after_1s": 0,
+          "wine": "1a6ac24af9de16a59fa207df61defbfe27431d0d64d499485e01409cdab9b5d7",
+          "wayland": "91e2e0ffedda660513b4080357c79450ec8a7f5976dc4f81ce43e5e2900a676f",
+          "generation": 5,
+          "result": "cancel"
+        },
+        "beta-repeat": {
+          "files": {
+            "beta.txt": "8922ac9511af17dedbb2e81e5fb47079c41e7804f77ada96b0fc1235bf4d67a9"
+          },
+          "requests": 1,
+          "owner_after_1s": 0,
+          "wine": "8b252441d65fe7ea6c2e6d9b7248743145e7a0999c9a9297b37812cc266f43d8",
+          "wayland": "f1da9bb84fb860f8e079b33f3385476aefb562fda607b0e9eb4e98ed79b9c090",
+          "generation": 6,
+          "result": "copy"
+        }
+      }
+    },
+    "stock-h2-11-pair": {
+      "modules": {
+        "ole32.dll": "f2266a355bb371d73a8b6eec0b3bae3c53cc528ef9cc9080384b32af7be8fc6a",
+        "user32.dll": "63296265b8071bbab861eabac4936fdcf2551635bfca6e351a381535df878fa1",
+        "win32u.so": "ca5e59aacc08e8e9f8c59e7f68a6f074c783778c988473efb58d834b1664a2e0",
+        "winex11.so": "9ec23f3cebb43de8acaff37c2af45e205a766ae461c7e9b306f3f931cde7cd88"
+      },
+      "cases": {
+        "cancel": {
+          "files": {},
+          "requests": 1,
+          "owner_after_1s": 0,
+          "wine": "86b7bb0afc7972d67c77a40c8a77922cb013f9b49dfb712960f23ccd11cbe967",
+          "wayland": "ad69d8dc0293491fc6fe3060c560878ec6b4c59455a77a857730d87ce84141dd",
+          "generation": 1,
+          "result": "cancel"
+        },
+        "beta-after": {
+          "files": {},
+          "requests": 0,
+          "owner_after_1s": 0,
+          "wine": "acfa7fc9fb48125488bc9a519e9c40dabbfca081d4bf7500ff15264eb55a62f9",
+          "wayland": "fefdc0aabf50d5397bb7f0e258c42baac080fc564a90c46bb625beee83e70cf4",
+          "generation": 2,
+          "result": "blocked"
+        }
+      }
+    },
+    "fixed-g3-11-pair": {
+      "modules": {
+        "ole32.dll": "6e0518770075d34827116c04605820a1d9ce89a399429ec39bf2fd8295adcdea",
+        "user32.dll": "63296265b8071bbab861eabac4936fdcf2551635bfca6e351a381535df878fa1",
+        "win32u.so": "ca5e59aacc08e8e9f8c59e7f68a6f074c783778c988473efb58d834b1664a2e0",
+        "winex11.so": "ec4d4db565394f3fee707d0ae6a71862b366fc0c1d29bc48c8090c2871529fe2"
+      },
+      "cases": {
+        "cancel": {
+          "files": {},
+          "requests": 1,
+          "owner_after_1s": 0,
+          "wine": "36e5658d3c3f417067866301e749f5945da4c810b05ca60e075bca502f916c07",
+          "wayland": "d9a74ef39d2ae3a9119cee8604fa4c031628f3fc270cc26b5ff4c86ba0c447b7",
+          "result": "cancel"
+        },
+        "beta-after": {
+          "files": {
+            "beta.txt": "8922ac9511af17dedbb2e81e5fb47079c41e7804f77ada96b0fc1235bf4d67a9"
+          },
+          "requests": 1,
+          "owner_after_1s": 0,
+          "wine": "e71cc6385d1607ab7d27067dec22a64160544d5b2e99beaddfb2d403a34c5561",
+          "wayland": "8fe667f842f94519d9b7e2c2eba9692f93603726057be0aadd1ad5709212b938",
+          "result": "copy"
+        }
+      }
+    },
+    "fixed-h2-11-zip": {
+      "modules": {
+        "ole32.dll": "f2266a355bb371d73a8b6eec0b3bae3c53cc528ef9cc9080384b32af7be8fc6a",
+        "user32.dll": "63296265b8071bbab861eabac4936fdcf2551635bfca6e351a381535df878fa1",
+        "win32u.so": "ca5e59aacc08e8e9f8c59e7f68a6f074c783778c988473efb58d834b1664a2e0",
+        "winex11.so": "9ec23f3cebb43de8acaff37c2af45e205a766ae461c7e9b306f3f931cde7cd88"
+      },
+      "cases": {
+        "copy": {
+          "files": {},
+          "requests": 0,
+          "owner_after_1s": 0,
+          "wine": "937b47bf91fbf60a8e814f8f0b7a124af600ba80c13b817d1e679f5fdc6df030",
+          "wayland": "b8b4395ac1f6423e7e9292194e7ae4ceeb3c46134cf83e198240d133daa7de4f",
+          "result": "unsupported"
+        }
+      }
+    },
+    "fixed-h2-12-pair": {
+      "modules": {
+        "ole32.dll": "ab1f0025993b8bd06e9322e0388f6b6d4d4d2e6c7e668f40661dc39b95d2bec1",
+        "user32.dll": "c58b371e4d2bcb7615897b7265da05aee6a25de074473e29c8b930fcf0aae927",
+        "win32u.so": "0ea0edfd9aa1728f0d4d21162a484f6472075d9184162dd7e74e15367e3308cf",
+        "winex11.so": "d306aac7bbcf5f7402475bd8fce6c0acc73f6d266dc6c9059ca1c79f52a950fc"
+      },
+      "cases": {
+        "cancel": {
+          "files": {},
+          "requests": 1,
+          "owner_after_1s": 0,
+          "wine": "baaf2825bb031e968ad205875367e78d6d4c0a066a402d3cf2689a0082023736",
+          "wayland": "ea49badb30cdb5c6225520d6d8b512df892c9e42b81069aa1715f9de54d2aec7",
+          "generation": 1,
+          "result": "cancel"
+        },
+        "beta-after": {
+          "files": {
+            "beta.txt": "8922ac9511af17dedbb2e81e5fb47079c41e7804f77ada96b0fc1235bf4d67a9"
+          },
+          "requests": 1,
+          "owner_after_1s": 0,
+          "wine": "9a4c6315aaf69addc890536b7f8f54c67f6712be80181bbe806cbe99c2310d62",
+          "wayland": "1c5a0e6db882722d441a7388bfd0dce6ce64516e57758c1e366b7e2f12fa4fae",
+          "generation": 2,
+          "result": "copy"
+        },
+        "copy": {
+          "files": {
+            "alpha.txt": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+          },
+          "requests": 1,
+          "owner_after_1s": 0,
+          "wine": "84f11f21f2d6aeb194d6c03c9aa0c56c1aa760fc490756185d513fbd7dd52f93",
+          "wayland": "ba2069541cf1d66bfca93acd4d88f4968e6f801675fae18405a20745e9d6f7a2",
+          "generation": 3,
+          "result": "copy"
+        },
+        "beta-first": {
+          "files": {
+            "beta.txt": "8922ac9511af17dedbb2e81e5fb47079c41e7804f77ada96b0fc1235bf4d67a9"
+          },
+          "requests": 1,
+          "owner_after_1s": 0,
+          "wine": "5345f37495dbb991e6aa728c5bbe9f34bbce47791cb82938a632593077de1e7e",
+          "wayland": "aa17279cd42f51645e947e6e73f4195522ba6a84c393e04a203dc390147462a6",
+          "generation": 4,
+          "result": "copy"
+        },
+        "repeat-cancel": {
+          "files": {},
+          "requests": 1,
+          "owner_after_1s": 0,
+          "wine": "45a4869d03e0c717e0635b3433207312c40e1cab4610b3cd0afe1ebe96a11dd3",
+          "wayland": "ad88a75563c28fdc613968ab7917f6e2293cfec7cbad39e7b8e4e1091d5ad47a",
+          "generation": 5,
+          "result": "cancel"
+        },
+        "beta-repeat": {
+          "files": {
+            "beta.txt": "8922ac9511af17dedbb2e81e5fb47079c41e7804f77ada96b0fc1235bf4d67a9"
+          },
+          "requests": 1,
+          "owner_after_1s": 0,
+          "wine": "4d6bf6fc7a1554481fe582b15ed592ef9470dcb9ed8b18d1a6bae1f68efc8219",
+          "wayland": "c346a21dbdf319f36e4c717987a84aa3dd80625cd59723f324602e8e7e12cc4f",
+          "generation": 6,
+          "result": "copy"
+        }
+      }
+    },
+    "stock-h2-12-pair": {
+      "modules": {
+        "ole32.dll": "ab1f0025993b8bd06e9322e0388f6b6d4d4d2e6c7e668f40661dc39b95d2bec1",
+        "user32.dll": "c58b371e4d2bcb7615897b7265da05aee6a25de074473e29c8b930fcf0aae927",
+        "win32u.so": "0ea0edfd9aa1728f0d4d21162a484f6472075d9184162dd7e74e15367e3308cf",
+        "winex11.so": "d306aac7bbcf5f7402475bd8fce6c0acc73f6d266dc6c9059ca1c79f52a950fc"
+      },
+      "cases": {
+        "cancel": {
+          "files": {},
+          "requests": 1,
+          "owner_after_1s": 0,
+          "wine": "3cc0a059d8f92238771132996e7bb2c802df749ae8559200a6b0ad84c58c0318",
+          "wayland": "37ff6f8038e5ce25623dd8a655082594aaa41f9e39358cce6e3f8d08a9206e97",
+          "generation": 1,
+          "result": "cancel"
+        },
+        "beta-after": {
+          "files": {},
+          "requests": 0,
+          "owner_after_1s": 0,
+          "wine": "a8a4a449d16569138aef567bd6c9d95ade95b3b1207495a69101af45b21ba26e",
+          "wayland": "df96107cc455c7841ea626a486c7af3fed512b262b6eb5c18c0cad7ecfd35a83",
+          "generation": 2,
+          "result": "blocked"
+        }
+      }
+    },
+    "fixed-g3-12-pair": {
+      "modules": {
+        "ole32.dll": "096a60a72fda68d6a5529f6a53670c736d4d4c6b98ded942d32f5f0a4bdb74f9",
+        "user32.dll": "c58b371e4d2bcb7615897b7265da05aee6a25de074473e29c8b930fcf0aae927",
+        "win32u.so": "0ea0edfd9aa1728f0d4d21162a484f6472075d9184162dd7e74e15367e3308cf",
+        "winex11.so": "69ecec014950792935d304892494649c86b7a2142ff63eeb913dfa0bb2650476"
+      },
+      "cases": {
+        "cancel": {
+          "files": {},
+          "requests": 1,
+          "owner_after_1s": 0,
+          "wine": "67bcf3fa08d388409c2cba95aa5725f77415c9ad156048fc1a05496099d4febb",
+          "wayland": "0070084d68bc4f103952cc98d3ed343badc986bab8ebb002c4bd9158940c5743",
+          "result": "cancel"
+        },
+        "beta-after": {
+          "files": {
+            "beta.txt": "8922ac9511af17dedbb2e81e5fb47079c41e7804f77ada96b0fc1235bf4d67a9"
+          },
+          "requests": 1,
+          "owner_after_1s": 0,
+          "wine": "7ac22b25c9d5e64244f7551057d531c2a5fa30c8fdc64c947051aa0ada9ef960",
+          "wayland": "8133cb4ebdbcfad8e9b72221eb64eb06273a6f929b28a4a1317c3889b4fd632f",
+          "result": "copy"
+        }
+      }
+    },
+    "fixed-h2-12-zip": {
+      "modules": {
+        "ole32.dll": "ab1f0025993b8bd06e9322e0388f6b6d4d4d2e6c7e668f40661dc39b95d2bec1",
+        "user32.dll": "c58b371e4d2bcb7615897b7265da05aee6a25de074473e29c8b930fcf0aae927",
+        "win32u.so": "0ea0edfd9aa1728f0d4d21162a484f6472075d9184162dd7e74e15367e3308cf",
+        "winex11.so": "d306aac7bbcf5f7402475bd8fce6c0acc73f6d266dc6c9059ca1c79f52a950fc"
+      },
+      "cases": {
+        "copy": {
+          "files": {},
+          "requests": 0,
+          "owner_after_1s": 0,
+          "wine": "1b00bca835b9070f52db36f3e8f21f62207fef62c816c6dfb19aa1b88238e67d",
+          "wayland": "56321b01ba38e14929909ebe8364cd3704cd991a1d9d59da9722617dd7bf84c7",
+          "result": "unsupported"
+        }
+      }
+    }
+  }
+}

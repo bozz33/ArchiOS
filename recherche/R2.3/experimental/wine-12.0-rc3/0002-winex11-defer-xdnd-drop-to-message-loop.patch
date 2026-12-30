@@ -1,0 +1,307 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ArchiOS R2.3 <archios@local>
+Date: Tue, 29 Dec 2026 10:00:00 +0000
+Subject: [PATCH 2/4] winex11: Defer XDND drop execution to the message loop
+
+When an XdndDrop ClientMessage is processed synchronously inside
+call_event_handler(), thread_data->current_event remains non-NULL.
+If IDropTarget::Drop() opens a modal dialog (such as 7-Zip's "Confirm
+File Copy" MessageBoxW), X11DRV_ProcessEvents() forces mask = 0,
+filtering out Expose, KeyPress, ButtonPress, and all other X11 events
+so the dialog stays black and unresponsive.
+
+Post an internal driver message (WM_X11DRV_XDND_DROP) so that
+drag_drop_drop() executes from the Win32 message loop with
+current_event == NULL. Guard against concurrent XDND transactions
+clobbering user32's global dnd_data_object, cancel pending drops on
+window destruction or thread detach, and trap BadWindow when sending
+XdndFinished/XdndStatus to a source window that closed early.
+---
+ dlls/winex11.drv/x11drv.h | 15 (+14/-1)
+ dlls/winex11.drv/event.c | 159 (+127/-32)
+ dlls/winex11.drv/window.c | 4 (+4/-0)
+ dlls/winex11.drv/x11drv_main.c | 1 (+1/-0)
+
+diff --git a/dlls/winex11.drv/x11drv.h b/dlls/winex11.drv/x11drv.h
+--- a/dlls/winex11.drv/x11drv.h
++++ b/dlls/winex11.drv/x11drv.h
+@@ -299,6 +299,8 @@
+ extern struct format_entry *import_xdnd_selection( Display *display, Window win, Atom selection,
+                                                    Atom *targets, UINT count,
+                                                    size_t *size );
++extern void xdnd_dispatch_pending_drop( HWND hwnd );
++extern void xdnd_cancel_pending_drop( HWND hwnd );
+ 
+ /**************************************************************************
+  * X11 GDI driver
+@@ -407,6 +409,15 @@
+ struct display_state
+ {
+     Window net_active_window;
++};
++
++struct xdnd_pending_drop
++{
++    BOOL   pending;
++    BOOL   in_progress;
++    HWND   hwnd;
++    Window source_win;
++    Window target_win;
+ };
+ 
+ struct x11drv_thread_data
+@@ -441,6 +452,7 @@
+     struct display_state pending_state;       /* display state tracking the pending / requested state */
+     struct display_state current_state;       /* display state tracking the current X11 state */
+     unsigned long net_active_window_serial;   /* serial of last pending _NET_ACTIVE_WINDOW request */
++    struct xdnd_pending_drop xdnd_drop;       /* deferred XDND drop awaiting message-loop dispatch */
+ };
+ 
+ extern struct x11drv_thread_data *x11drv_init_thread_data(void);
+@@ -635,7 +647,8 @@
+     WM_X11DRV_UPDATE_CLIPBOARD = WM_WINE_FIRST_DRIVER_MSG,
+     WM_X11DRV_SET_WIN_REGION,
+     WM_X11DRV_DELETE_TAB,
+-    WM_X11DRV_ADD_TAB
++    WM_X11DRV_ADD_TAB,
++    WM_X11DRV_XDND_DROP
+ };
+ 
+ /* _NET_WM_STATE properties that we keep track of */
+diff --git a/dlls/winex11.drv/event.c b/dlls/winex11.drv/event.c
+--- a/dlls/winex11.drv/event.c
++++ b/dlls/winex11.drv/event.c
+@@ -1421,11 +1421,18 @@
+  */
+ static void handle_xdnd_enter_event( HWND hWnd, XClientMessageEvent *event )
+ {
++    struct x11drv_thread_data *thread_data = x11drv_thread_data();
+     struct format_entry *data;
+     unsigned long count = 0;
+     Atom *xdndtypes;
+     size_t size;
+     int version;
++
++    if (thread_data && (thread_data->xdnd_drop.pending || thread_data->xdnd_drop.in_progress))
++    {
++        TRACE( "ignoring XdndEnter while previous drop is pending/in progress\n" );
++        return;
++    }
+ 
+     version = (event->data.l[1] & 0xFF000000) >> 24;
+ 
+@@ -1520,60 +1527,148 @@
+ }
+ 
+ 
+-static void handle_xdnd_position_event( HWND hwnd, XClientMessageEvent *event )
++static int is_bad_window_error( Display *display, XErrorEvent *event, void *arg )
++{
++    return (event->error_code == BadWindow);
++}
++
++
++static void send_xdnd_status( Display *display, Window source_win, Window target_win, UINT effect )
+ {
+     XClientMessageEvent e;
+-    POINT point;
+-    UINT effect;
+-
+-    point = root_to_virtual_screen( event->data.l[2] >> 16, event->data.l[2] & 0xFFFF );
+-    effect = xdnd_action_to_drop_effect( event->data.l[4] );
+-    effect = drag_drop_drag( hwnd, point, effect );
+-
+-    TRACE( "actionRequested(%ld) chosen(0x%x) at x(%d),y(%d)\n",
+-           event->data.l[4], effect, point.x, point.y );
+-
+-    /*
+-     * Let source know if we're accepting the drop by
+-     * sending a status message.
+-     */
++
++    memset( &e, 0, sizeof(e) );
+     e.type = ClientMessage;
+-    e.display = event->display;
+-    e.window = event->data.l[0];
++    e.display = display;
++    e.window = source_win;
+     e.message_type = x11drv_atom(XdndStatus);
+     e.format = 32;
+-    e.data.l[0] = event->window;
++    e.data.l[0] = target_win;
+     e.data.l[1] = !!effect;
+     e.data.l[2] = 0; /* Empty Rect */
+     e.data.l[3] = 0; /* Empty Rect */
+     e.data.l[4] = drop_effect_to_xdnd_action( effect );
+-    XSendEvent( event->display, event->data.l[0], False, NoEventMask, (XEvent *)&e );
+-}
+-
+-
+-static void handle_xdnd_drop_event( HWND hwnd, XClientMessageEvent *event )
++    X11DRV_expect_error( display, is_bad_window_error, NULL );
++    XSendEvent( display, source_win, False, NoEventMask, (XEvent *)&e );
++    XSync( display, False );
++    X11DRV_check_error();
++}
++
++
++static void send_xdnd_finished( Display *display, Window source_win, Window target_win, UINT effect )
+ {
+     XClientMessageEvent e;
+-    UINT effect;
+-
+-    effect = drag_drop_drop( hwnd );
+-
+-    /* Tell the target we are finished. */
++
+     memset( &e, 0, sizeof(e) );
+     e.type = ClientMessage;
+-    e.display = event->display;
+-    e.window = event->data.l[0];
++    e.display = display;
++    e.window = source_win;
+     e.message_type = x11drv_atom(XdndFinished);
+     e.format = 32;
+-    e.data.l[0] = event->window;
++    e.data.l[0] = target_win;
+     e.data.l[1] = !!effect;
+     e.data.l[2] = drop_effect_to_xdnd_action( effect );
+-    XSendEvent( event->display, event->data.l[0], False, NoEventMask, (XEvent *)&e );
++    X11DRV_expect_error( display, is_bad_window_error, NULL );
++    XSendEvent( display, source_win, False, NoEventMask, (XEvent *)&e );
++    XSync( display, False );
++    X11DRV_check_error();
++}
++
++
++static void handle_xdnd_position_event( HWND hwnd, XClientMessageEvent *event )
++{
++    struct x11drv_thread_data *thread_data = x11drv_thread_data();
++    POINT point;
++    UINT effect;
++
++    if (thread_data && (thread_data->xdnd_drop.pending || thread_data->xdnd_drop.in_progress))
++    {
++        send_xdnd_status( event->display, event->data.l[0], event->window, DROPEFFECT_NONE );
++        return;
++    }
++
++    point = root_to_virtual_screen( event->data.l[2] >> 16, event->data.l[2] & 0xFFFF );
++    effect = xdnd_action_to_drop_effect( event->data.l[4] );
++    effect = drag_drop_drag( hwnd, point, effect );
++
++    TRACE( "actionRequested(%ld) chosen(0x%x) at x(%d),y(%d)\n",
++           event->data.l[4], effect, point.x, point.y );
++
++    send_xdnd_status( event->display, event->data.l[0], event->window, effect );
++}
++
++
++void xdnd_cancel_pending_drop( HWND hwnd )
++{
++    struct x11drv_thread_data *data = x11drv_thread_data();
++    struct xdnd_pending_drop pending;
++
++    if (!data || !data->xdnd_drop.pending) return;
++    if (hwnd && data->xdnd_drop.hwnd != hwnd) return;
++
++    pending = data->xdnd_drop;
++    memset( &data->xdnd_drop, 0, sizeof(data->xdnd_drop) );
++
++    drag_drop_leave();
++    send_xdnd_finished( data->display, pending.source_win, pending.target_win, DROPEFFECT_NONE );
++}
++
++
++void xdnd_dispatch_pending_drop( HWND hwnd )
++{
++    struct x11drv_thread_data *data = x11drv_thread_data();
++    struct xdnd_pending_drop pending;
++    UINT effect;
++
++    if (!data || !data->xdnd_drop.pending || data->xdnd_drop.hwnd != hwnd) return;
++
++    pending = data->xdnd_drop;
++    data->xdnd_drop.pending = FALSE;
++    data->xdnd_drop.in_progress = TRUE;
++
++    /* Run outside call_event_handler() so current_event is NULL and modal
++     * dialogs opened from IDropTarget::Drop receive X11 events normally. */
++    effect = drag_drop_drop( pending.hwnd );
++
++    memset( &data->xdnd_drop, 0, sizeof(data->xdnd_drop) );
++    send_xdnd_finished( data->display, pending.source_win, pending.target_win, effect );
++}
++
++
++static void handle_xdnd_drop_event( HWND hwnd, XClientMessageEvent *event )
++{
++    struct x11drv_thread_data *data = x11drv_thread_data();
++
++    if (!data) return;
++    if (data->xdnd_drop.pending || data->xdnd_drop.in_progress)
++    {
++        send_xdnd_finished( event->display, event->data.l[0], event->window, DROPEFFECT_NONE );
++        return;
++    }
++
++    data->xdnd_drop.pending = TRUE;
++    data->xdnd_drop.in_progress = FALSE;
++    data->xdnd_drop.hwnd = hwnd;
++    data->xdnd_drop.source_win = event->data.l[0];
++    data->xdnd_drop.target_win = event->window;
++
++    if (!NtUserPostMessage( hwnd, WM_X11DRV_XDND_DROP, 0, 0 ))
++    {
++        WARN( "failed to post WM_X11DRV_XDND_DROP for hwnd %p\n", hwnd );
++        xdnd_cancel_pending_drop( hwnd );
++    }
+ }
+ 
+ 
+ static void handle_xdnd_leave_event( HWND hwnd, XClientMessageEvent *event )
+ {
++    struct x11drv_thread_data *data = x11drv_thread_data();
++
++    if (data && (data->xdnd_drop.pending || data->xdnd_drop.in_progress))
++    {
++        TRACE( "ignoring XdndLeave while drop is pending/in progress\n" );
++        return;
++    }
+     drag_drop_leave();
+ }
+ 
+diff --git a/dlls/winex11.drv/window.c b/dlls/winex11.drv/window.c
+--- a/dlls/winex11.drv/window.c
++++ b/dlls/winex11.drv/window.c
+@@ -2661,6 +2661,7 @@
+ 
+     if (!(data = get_win_data( hwnd ))) return;
+ 
++    xdnd_cancel_pending_drop( hwnd );
+     destroy_whole_window( data, FALSE );
+     if (thread_data->last_focus == hwnd) thread_data->last_focus = 0;
+     if (thread_data->last_xic_hwnd == hwnd) thread_data->last_xic_hwnd = 0;
+@@ -3591,6 +3592,9 @@
+     case WM_X11DRV_ADD_TAB:
+         taskbar_add_tab( hwnd );
+         return 0;
++    case WM_X11DRV_XDND_DROP:
++        xdnd_dispatch_pending_drop( hwnd );
++        return 0;
+     default:
+         FIXME( "got window msg %x hwnd %p wp %lx lp %lx\n", msg, hwnd, (long)wp, lp );
+         return 0;
+diff --git a/dlls/winex11.drv/x11drv_main.c b/dlls/winex11.drv/x11drv_main.c
+--- a/dlls/winex11.drv/x11drv_main.c
++++ b/dlls/winex11.drv/x11drv_main.c
+@@ -689,6 +689,7 @@
+ 
+     if (data)
+     {
++        xdnd_cancel_pending_drop( 0 );
+         if (data->xim) XCloseIM( data->xim );
+         if (data->font_set) XFreeFontSet( data->display, data->font_set );
+         if (data->net_supported) XFree( data->net_supported );
+-- 
+2.45.0

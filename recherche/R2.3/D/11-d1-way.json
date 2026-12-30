@@ -1,0 +1,143 @@
+{
+  "modules": {
+    "win32u.so": "ca5e59aacc08e8e9f8c59e7f68a6f074c783778c988473efb58d834b1664a2e0",
+    "winex11.so": "9cd2801006b2c8866a27f4675bf3164eb991e2c1a4b09caa6cc79de37cb0dcfe",
+    "ole32.dll": "5f9a8545e0a6f8dadf1328d48e5d19659e05c3c6d6775f0b88c1f1fcbc611909",
+    "user32.dll": "63296265b8071bbab861eabac4936fdcf2551635bfca6e351a381535df878fa1"
+  },
+  "pe": "ebc4f14a05deb7443a2ca3c8c379b6ae1b0f1a3fe193e00f51e10da6bb3adf3a",
+  "virtual-pc-key": {
+    "record": "dd315ece9004fa7bb34b52bce73fe57f359a5e43c961db616eefb1e1ec4f6151",
+    "events": [
+      "0130:trace:ole:wce_physical_preview WCE transfer metadata flags=44d0 physical=0",
+      "0130:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+      "0130:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=400007",
+      "0130:trace:xdnd:X11DRV_XdndSourceDrop WCE drop target=400007",
+      "0130:trace:xdnd:xdnd_source_selection_request WCE request drop=1",
+      "0130:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=1",
+      "0130:trace:xdnd:handle_xdnd_finished_event XdndFinished from 400007 accepted=1 effect=0x1"
+    ],
+    "status": "copy",
+    "sha256": "5cc95f3aca6772dd3fff588b5e0ede27225c53a70e1a377194f2a67dac0843c0"
+  },
+  "physical-pc-key": {
+    "record": "468a1ab204a2722449a1fe26f3ea195ab3808101afbaf0f77dc30998587ef703",
+    "events": [
+      "0024:trace:ole:wce_physical_preview WCE transfer metadata flags=4008 physical=1",
+      "0024:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+      "0024:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=400007",
+      "0024:trace:xdnd:X11DRV_XdndSourceDrop WCE drop target=400007",
+      "0024:trace:xdnd:xdnd_source_selection_request WCE request drop=1",
+      "0024:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=1",
+      "0024:trace:xdnd:handle_xdnd_finished_event XdndFinished from 400007 accepted=1 effect=0x1"
+    ],
+    "status": "copy",
+    "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+  },
+  "escape-pc": {
+    "record": "35147482e2daba5fb7ae973161af6f4a9d09d94a189fc74dcef242e2e6ae5b10",
+    "events": [
+      "0024:trace:ole:wce_physical_preview WCE transfer metadata flags=4008 physical=1",
+      "0024:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+      "0024:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=400007",
+      "0024:trace:xdnd:xdnd_source_send_leave WCE leave target=400007"
+    ],
+    "status": "cancel"
+  },
+  "physical-xfe-key": {
+    "record": "90ec20f686bda6bc9f8f63beaab2864f329b51c7dce479ad0ad42bf1ec4a5a5a",
+    "events": [
+      "0024:trace:ole:wce_physical_preview WCE transfer metadata flags=4008 physical=1",
+      "0024:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+      "0024:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=1800568",
+      "0024:trace:xdnd:X11DRV_XdndSourceDrop WCE drop target=1800568",
+      "0024:trace:xdnd:xdnd_source_selection_request WCE request drop=1",
+      "0024:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=1",
+      "0024:trace:xdnd:handle_xdnd_finished_event XdndFinished from 1800568 accepted=1 effect=0x1"
+    ],
+    "status": "copy",
+    "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+  },
+  "virtual-xfe-key": {
+    "record": "51a4be7d58fc010ffc84c3c40a766c291c6b568ef330c86afde1839552191cae",
+    "events": [
+      "0130:trace:ole:wce_physical_preview WCE transfer metadata flags=44d0 physical=0",
+      "0130:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+      "0130:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=1800568",
+      "0130:trace:xdnd:X11DRV_XdndSourceDrop WCE drop target=1800568",
+      "0130:trace:xdnd:xdnd_source_selection_request WCE request drop=1",
+      "0130:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=1",
+      "0130:trace:xdnd:handle_xdnd_finished_event XdndFinished from 1800568 accepted=1 effect=0x1"
+    ],
+    "status": "copy",
+    "sha256": "5cc95f3aca6772dd3fff588b5e0ede27225c53a70e1a377194f2a67dac0843c0"
+  },
+  "physical-xfe-fast": {
+    "record": "8c51760cd450d1d5a8d3357d50257d8215d6f3020c060ad1121412d1439dde65",
+    "events": [
+      "0024:trace:ole:wce_physical_preview WCE transfer metadata flags=4008 physical=1",
+      "0024:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+      "0024:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=1800568",
+      "0024:trace:xdnd:X11DRV_XdndSourceDrop WCE drop target=1800568",
+      "0024:trace:xdnd:xdnd_source_selection_request WCE request drop=1",
+      "0024:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=1",
+      "0024:trace:xdnd:handle_xdnd_finished_event XdndFinished from 1800568 accepted=0 effect=0x0"
+    ],
+    "pointer": [
+      "000:<:5295: 24: Request(26): GrabPointer owner-events=false(0x00) grab-window=0x0180099c event-mask=ButtonPress,ButtonRelease,EnterWindow,LeaveWindow,PointerMotion,VisibilityChange,OwnerGrabButton pointer-mode=Asynchronous(0x01) keyboard-mode=Asynchronous(0x01) confine-to=None(0x00000000) cursor=0x018004f9 time=CurrentTime(0x00000000)",
+      "000:<:5297:  8: Request(27): UngrabPointer time=0x00082b90",
+      "000:>:5332: Event ButtonPress(4) button=left button(0x01) time=0x0008305c root=0x0000024e event=0x0180099c child=0x0180099d root-x=1010 root-y=351 event-x=40 event-y=12 state=0 same-screen=true(0x01)",
+      "000:>:5332: Event ButtonRelease(5) button=left button(0x01) time=0x0008305c root=0x0000024e event=0x0180099c child=0x0180099d root-x=1010 root-y=351 event-x=40 event-y=12 state=Button1 same-screen=true(0x01)",
+      "000:<:5333:  8: Request(27): UngrabPointer time=0x0008305c"
+    ],
+    "status": "mouse refusal"
+  },
+  "physical-xfe-retry-slow": {
+    "record": "55dfac6d371dd5492a9f598433b6ee9f267d18a65f8382c8daadd782bf65f25b",
+    "events": [
+      "0024:trace:ole:wce_physical_preview WCE transfer metadata flags=4008 physical=1",
+      "0024:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+      "0024:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=1800568",
+      "0024:trace:xdnd:X11DRV_XdndSourceDrop WCE drop target=1800568",
+      "0024:trace:xdnd:xdnd_source_selection_request WCE request drop=1",
+      "0024:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=1",
+      "0024:trace:xdnd:handle_xdnd_finished_event XdndFinished from 1800568 accepted=0 effect=0x0"
+    ],
+    "pointer": [
+      "000:<:6902: 24: Request(26): GrabPointer owner-events=false(0x00) grab-window=0x01800acf event-mask=ButtonPress,ButtonRelease,EnterWindow,LeaveWindow,PointerMotion,VisibilityChange,OwnerGrabButton pointer-mode=Asynchronous(0x01) keyboard-mode=Asynchronous(0x01) confine-to=None(0x00000000) cursor=0x018004f9 time=CurrentTime(0x00000000)",
+      "000:<:6904:  8: Request(27): UngrabPointer time=0x0008d156",
+      "000:>:69fa: Event ButtonPress(4) button=left button(0x01) time=0x0008d8f1 root=0x0000024e event=0x01800acf child=0x01800ad0 root-x=1010 root-y=351 event-x=40 event-y=12 state=0 same-screen=true(0x01)",
+      "000:<:69fb:  8: Request(27): UngrabPointer time=0x0008d8f1",
+      "000:>:6a28: Event ButtonRelease(5) button=left button(0x01) time=0x0008d9a9 root=0x0000024e event=0x018006cd child=None(0x00000000) root-x=1010 root-y=351 event-x=354 event-y=219 state=Button1 same-screen=true(0x01)",
+      "000:<:6a29:  8: Request(27): UngrabPointer time=0x0008d9a9"
+    ],
+    "status": "mouse refusal"
+  },
+  "virtual-xfe-slow": {
+    "record": "fd222839eb80d7725979073903c3243379931bcb82509afeccf40623c4bdd797",
+    "events": [
+      "0130:trace:ole:wce_physical_preview WCE transfer metadata flags=44d0 physical=0",
+      "0130:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+      "0130:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=1800568",
+      "0130:trace:xdnd:X11DRV_XdndSourceDrop WCE drop target=1800568",
+      "0130:trace:xdnd:xdnd_source_selection_request WCE request drop=1",
+      "0130:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=1",
+      "0130:trace:xdnd:handle_xdnd_finished_event XdndFinished from 1800568 accepted=0 effect=0x0"
+    ],
+    "pointer": [
+      "000:<:7170: 24: Request(26): GrabPointer owner-events=false(0x00) grab-window=0x01800b13 event-mask=ButtonPress,ButtonRelease,EnterWindow,LeaveWindow,PointerMotion,VisibilityChange,OwnerGrabButton pointer-mode=Asynchronous(0x01) keyboard-mode=Asynchronous(0x01) confine-to=None(0x00000000) cursor=0x018004f9 time=CurrentTime(0x00000000)",
+      "000:<:7172:  8: Request(27): UngrabPointer time=0x0008f421",
+      "000:>:7270: Event ButtonPress(4) button=left button(0x01) time=0x0008fb36 root=0x0000024e event=0x01800b13 child=0x01800b14 root-x=1010 root-y=351 event-x=40 event-y=12 state=0 same-screen=true(0x01)",
+      "000:<:7271:  8: Request(27): UngrabPointer time=0x0008fb36",
+      "000:>:729e: Event ButtonRelease(5) button=left button(0x01) time=0x0008fbee root=0x0000024e event=0x018006cd child=None(0x00000000) root-x=1010 root-y=351 event-x=354 event-y=219 state=Button1 same-screen=true(0x01)",
+      "000:<:729f:  8: Request(27): UngrabPointer time=0x0008fbee"
+    ],
+    "status": "mouse refusal"
+  },
+  "libfm": [
+    "WCE request on drop",
+    "WCE copy completed=1",
+    "WCE request on drop",
+    "WCE copy completed=1"
+  ]
+}

@@ -1,0 +1,30 @@
+--- a/dlls/winex11.drv/window.c
++++ b/dlls/winex11.drv/window.c
+@@ -3112,8 +3112,25 @@
+ 
+     root_pt = virtual_screen_to_root( pt->x, pt->y );
+     X11DRV_expect_error( data->display, is_verify_drop_error, NULL );
+-    ok = x11_window_matches_at_point( data->display, root_window, root_pt.x, root_pt.y,
+-                                      target_win, data->clip_window, data->selection_wnd );
++    /* Ask the server for the topmost mapped child at each level. */
++    {
++        Window parent = root_window, child = None;
++        int x, y, depth;
++        ok = FALSE;
++        for (depth = 0; depth < 16; ++depth)
++        {
++            if (!XTranslateCoordinates( data->display, root_window, parent, root_pt.x, root_pt.y,
++                                        &x, &y, &child ) || !child) break;
++            if (child == target_win) { ok = TRUE; break; }
++            if (child == data->clip_window || child == data->selection_wnd)
++            {
++                ok = x11_window_matches_at_point( data->display, root_window, root_pt.x, root_pt.y,
++                                                  target_win, data->clip_window, data->selection_wnd );
++                break;
++            }
++            parent = child;
++        }
++    }
+     if (X11DRV_check_error()) return FALSE;
+     return ok;
+ }

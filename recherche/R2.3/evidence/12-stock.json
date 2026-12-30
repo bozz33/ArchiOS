@@ -1,0 +1,183 @@
+{
+  "loaded": {
+    "win32u.so": "c7f7e75777854d4daa2856f18bd16cb14726c311c89d6c2ee0e759f360af4b78",
+    "winex11.so": "6e8f0b4c4c6b9dbe087fe670e595104281356e7fdf67a16c9553375e9da14458",
+    "ole32.dll": "3b422e55e3427cfba9f5f4de2aa128a0b846e29fd2e59480cbd02346725c5311"
+  },
+  "initial": {
+    "7z.dll": "69fd4df057985c40e510e2fac182881c7f85e90aa13ec703f763a8fdb2ce61f8",
+    "7z.exe": "83967f1b02b43c4efeda302795722c809e0e81b8307de73558d10484d5676a7d",
+    "7zFM.exe": "ebc4f14a05deb7443a2ca3c8c379b6ae1b0f1a3fe193e00f51e10da6bb3adf3a",
+    "7zG.exe": "307a306fd3c2e1beab674d0b60fc8b6a74f0d0d7cf9db02201f03328bf1a25f0",
+    "test.zip": "2f06f96c2f80c3c104c7e69d8c2bc005868496ab71a26e10005c41f9351c0c9d"
+  },
+  "scenarios": {
+    "archive-7z": {
+      "time": "2026-12-29T10:18:26Z",
+      "coords": [
+        35,
+        123,
+        933,
+        281
+      ],
+      "windows": [
+        "pc",
+        "Xfe - /tmp/wce23/12/stock/xfe",
+        "Z:\\tmp\\wce23\\12\\stock\\physical\\",
+        "Z:\\tmp\\wce23\\12\\stock\\wfm\\",
+        "Z:\\tmp\\wce23\\12\\stock\\archive\\test.zip\\",
+        "Add to Archive"
+      ],
+      "get_data": 4,
+      "trace": [
+        "012c:trace:ole:DoDragDrop 0000003F44332CA0, 0000003F45C0CD30, 0x3, 0000003F43D7F148.",
+        "00f4:trace:ole:IDataObject_GetData_Proxy (00000071600275F8)->(000000715FFFEA80, 000000715FFFEAE8)",
+        "00f4:trace:ole:IDataObject_GetData_Proxy (00000071600275F8)->(000000715FFFEAF0, 000000715FFFEAD8)",
+        "00f4:trace:ole:IDataObject_GetData_Proxy (00000071600275F8)->(000000715FFFEA70, 000000715FFFEA58)",
+        "00f4:trace:ole:IDataObject_GetData_Proxy (00000071600275F8)->(000000715FFFEA00, 000000715FFFEA68)"
+      ],
+      "follow": {
+        "member": "alpha.txt",
+        "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9",
+        "size": 13
+      },
+      "record_sha256": "2144bd7276f3bddd1a314c0efff122b620b52f6d69b36518dae84b09f166a305"
+    },
+    "pc-cancel": {
+      "time": "2026-12-29T10:18:39Z",
+      "coords": [
+        953,
+        117,
+        315,
+        230
+      ],
+      "windows": [
+        "pcmanfm",
+        "pcmanfm",
+        "Xfe - /tmp/wce23/12/stock/xfe",
+        "Z:\\tmp\\wce23\\12\\stock\\physical\\",
+        "Z:\\tmp\\wce23\\12\\stock\\wfm\\",
+        "Z:\\tmp\\wce23\\12\\stock\\archive\\test.zip\\",
+        "Confirm File Copy",
+        "pc"
+      ],
+      "get_data": 0,
+      "trace": [
+        "012c:trace:clipboard:drag_drop_drop hwnd 0000000000010136",
+        "000:<:1589: 44: Request(25): SendEvent propagate=false(0x00) destination=0x01600001 event-mask=0 ClientMessage(33) format=0x20 window=0x01600001 type=0x194(\"XdndDrop\") data=0xca,0x01,0x40,0x00,0x00,0x00,0x00,0x00,0x41,0xe8,0x05,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00;"
+      ],
+      "follow": {
+        "key": "Escape",
+        "dialog": [
+          "23068679"
+        ],
+        "files": {
+          "alpha.txt": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+        },
+        "archive": "2f06f96c2f80c3c104c7e69d8c2bc005868496ab71a26e10005c41f9351c0c9d",
+        "probe": "7zFM pid=296, dialog=000000000007021C, IDCANCEL=00000000000701BA\ndialog_exists=0\n",
+        "rc": 0,
+        "dismissed": true,
+        "wire.log": [
+          "000:<:0dd0: 44: Request(25): SendEvent propagate=false(0x00) destination=0x01000001 event-mask=0 ClientMessage(33) format=0x20 window=0x01000001 type=0x194(\"XdndDrop\") data=0xca,0x01,0x40,0x00,0x00,0x00,0x00,0x00,0x9e,0xd0,0x05,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00;",
+          "000:>:0def: Event (generated) ClientMessage(33) format=0x20 window=0x004001ca type=0x193(\"XdndFinished\") data=0x01,0x00,0x00,0x01,0x01,0x00,0x00,0x00,0x95,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00;",
+          "000:<:1589: 44: Request(25): SendEvent propagate=false(0x00) destination=0x01600001 event-mask=0 ClientMessage(33) format=0x20 window=0x01600001 type=0x194(\"XdndDrop\") data=0xca,0x01,0x40,0x00,0x00,0x00,0x00,0x00,0x41,0xe8,0x05,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00;",
+          "000:>:1680: Event (generated) ClientMessage(33) format=0x20 window=0x004001ca type=0x193(\"XdndFinished\") data=0x01,0x00,0x60,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00;"
+        ],
+        "arc.log": [
+          "012c:trace:clipboard:drag_drop_drop hwnd 0000000000010136",
+          "012c:trace:clipboard:drag_drop_drop the application refused the drop",
+          "012c:trace:clipboard:drag_drop_drop effectRequested(0x1) accept(0) performed(0x0) at x(315),y(230)"
+        ]
+      },
+      "record_sha256": "56e5252cbd5300c9f5c509ddbf6f4f6a7ff2863c4a7329fc25b5aa14971d8b7e"
+    },
+    "pc-physical": {
+      "time": "2026-12-29T10:18:32Z",
+      "coords": [
+        953,
+        117,
+        315,
+        229
+      ],
+      "windows": [
+        "pcmanfm",
+        "pcmanfm",
+        "Xfe - /tmp/wce23/12/stock/xfe",
+        "Z:\\tmp\\wce23\\12\\stock\\archive\\test.zip\\",
+        "Z:\\tmp\\wce23\\12\\stock\\wfm\\",
+        "Z:\\tmp\\wce23\\12\\stock\\physical\\",
+        "pc",
+        "Add to Archive"
+      ],
+      "get_data": 0,
+      "trace": [
+        "0024:trace:clipboard:drag_drop_drop hwnd 0000000000010076",
+        "0024:trace:clipboard:drag_drop_drop drop succeeded",
+        "0024:trace:clipboard:drag_drop_drop effectRequested(0x1) accept(1) performed(0x1) at x(315),y(229)",
+        "000:<:0dd0: 44: Request(25): SendEvent propagate=false(0x00) destination=0x01000001 event-mask=0 ClientMessage(33) format=0x20 window=0x01000001 type=0x194(\"XdndDrop\") data=0xca,0x01,0x40,0x00,0x00,0x00,0x00,0x00,0x9e,0xd0,0x05,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00;",
+        "000:>:0def: Event (generated) ClientMessage(33) format=0x20 window=0x004001ca type=0x193(\"XdndFinished\") data=0x01,0x00,0x00,0x01,0x01,0x00,0x00,0x00,0x95,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00;"
+      ],
+      "follow": {
+        "member": "input.txt",
+        "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9",
+        "size": 13
+      },
+      "record_sha256": "7350a21371a65aec61f02ed127b3c4ee1ef52120eef5a74314442774abcab736"
+    },
+    "physical-pc-overlay": {
+      "time": "2026-12-29T10:18:12Z",
+      "coords": [
+        35,
+        123,
+        970,
+        339
+      ],
+      "windows": [
+        "Z:\\tmp\\wce23\\12\\stock\\archive\\test.zip\\",
+        "Xfe - /tmp/wce23/12/stock/xfe",
+        "Z:\\tmp\\wce23\\12\\stock\\wfm\\",
+        "pc",
+        "Z:\\tmp\\wce23\\12\\stock\\physical\\",
+        "Add to Archive"
+      ],
+      "get_data": 4,
+      "trace": [
+        "0024:trace:ole:DoDragDrop 000000F2DABB3C30, 000000F2DABB3990, 0x3, 000000F2DA5FF148.",
+        "00f4:trace:ole:IDataObject_GetData_Proxy (00000071600275F8)->(000000715FFFEA80, 000000715FFFEAE8)",
+        "00f4:trace:ole:IDataObject_GetData_Proxy (00000071600275F8)->(000000715FFFEAF0, 000000715FFFEAD8)",
+        "00f4:trace:ole:IDataObject_GetData_Proxy (00000071600275F8)->(000000715FFFEA70, 000000715FFFEA58)",
+        "00f4:trace:ole:IDataObject_GetData_Proxy (00000071600275F8)->(000000715FFFEA00, 000000715FFFEA68)"
+      ],
+      "follow": {},
+      "record_sha256": "298b8ee03b59cb511db93292cdff54ad4e519233e6a73e6c46f9647661d13a3f"
+    },
+    "physical-xfe-overlay": {
+      "time": "2026-12-29T10:18:19Z",
+      "coords": [
+        35,
+        123,
+        970,
+        339
+      ],
+      "windows": [
+        "Z:\\tmp\\wce23\\12\\stock\\archive\\test.zip\\",
+        "pc",
+        "Z:\\tmp\\wce23\\12\\stock\\wfm\\",
+        "Xfe - /tmp/wce23/12/stock/xfe",
+        "Z:\\tmp\\wce23\\12\\stock\\physical\\",
+        "Add to Archive"
+      ],
+      "get_data": 4,
+      "trace": [
+        "0024:trace:ole:DoDragDrop 000000F2DABB3C30, 000000F2DABB3990, 0x3, 000000F2DA5FF148.",
+        "00f4:trace:ole:IDataObject_GetData_Proxy (00000071600275F8)->(000000715FFFEA80, 000000715FFFEAE8)",
+        "00f4:trace:ole:IDataObject_GetData_Proxy (00000071600275F8)->(000000715FFFEAF0, 000000715FFFEAD8)",
+        "00f4:trace:ole:IDataObject_GetData_Proxy (00000071600275F8)->(000000715FFFEA70, 000000715FFFEA58)",
+        "00f4:trace:ole:IDataObject_GetData_Proxy (00000071600275F8)->(000000715FFFEA00, 000000715FFFEA68)"
+      ],
+      "follow": {},
+      "record_sha256": "3e4906273c423225d68874ce551151d9bb4e109bb73470e9b4b8eb3b88663f6c"
+    }
+  }
+}

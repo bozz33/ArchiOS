@@ -1,0 +1,206 @@
+--- a/dlls/ole32/ole2.c
++++ b/dlls/ole32/ole2.c
+@@ -41,6 +41,7 @@
+ #include "ole2.h"
+ #include "ole2ver.h"
+ #include "shlobj.h"
++#include "commctrl.h"
+ 
+ #include "compobj_private.h"
+ #include "olestd.h"
+@@ -739,7 +740,28 @@
+  */
+ /* 7-Zip 26.02 PanelDrag.cpp: GetTransfer metadata, never the file list.
+  * Unknown providers and temporary items require an actual drop. */
+-static BOOL wce_physical_preview( IDataObject *obj )
++/* 7zFM laboratory adapter only. Never ask for CF_HDROP here. */
++static void lab_drag_title(WCHAR *title)
++{
++    HWND list=GetFocus();
++    WCHAR cls[64];
++    LVITEMW item={0};
++    int index, count;
++    if (!list || GetWindowThreadProcessId(list,NULL)!=GetCurrentThreadId() ||
++        !GetClassNameW(list,cls,ARRAY_SIZE(cls))) return;
++    TRACE("WCE focus %s\n",debugstr_w(cls));
++    if (lstrcmpiW(cls,L"SysListView32") || SendMessageW(list,LVM_GETSELECTEDCOUNT,0,0)!=1) return;
++    index=SendMessageW(list,LVM_GETNEXTITEM,-1,LVNI_SELECTED);
++    if (index<0) return;
++    item.pszText=title+4;
++    item.cchTextMax=256;
++    count=SendMessageW(list,LVM_GETITEMTEXTW,index,(LPARAM)&item);
++    if (count<=0 || count>240) return;
++    memcpy(title,L"WCE:",4*sizeof(WCHAR));
++    TRACE("WCE selected %s\n",debugstr_w(title));
++}
++
++static BOOL wce_physical_preview( IDataObject *obj, WCHAR *title )
+ {
+     FORMATETC fmt = { RegisterClipboardFormatW(L"7-Zip::GetTransfer"), NULL,
+                       DVASPECT_CONTENT, -1, TYMED_HGLOBAL };
+@@ -754,6 +776,8 @@
+         result = p[0] == 3 && p[1] == 112 && p[2] == 1 && !p[3] &&
+                  (p[16] & (8 | 16 | 64)) == 8;
+         TRACE("WCE transfer metadata flags=%lx physical=%d\n",p[16],result);
++        if (p[0]==3 && p[1]==112 && p[2]==1 && !p[3] && (p[16]&0x50)==0x50 &&
++            GetEnvironmentVariableW(L"WCE_LAB_XDS_DIR",NULL,0)) lab_drag_title(title);
+         GlobalUnlock(stg.hGlobal);
+     }
+     ReleaseStgMedium(&stg);
+@@ -766,6 +790,7 @@
+   DWORD       dwOKEffect,    /* [in] effects allowed by the source */
+   DWORD       *pdwEffect)    /* [out] ptr to effects of the source */
+ {
++  WCHAR lab_title[260]=L"TrackerWindow";
+   TrackerWindowInfo trackerInfo;
+   HWND            hwndTrackWindow;
+   MSG             msg;
+@@ -793,12 +818,12 @@
+   trackerInfo.xdndHasHDrop      = FALSE;
+   trackerInfo.xdndQueried       = FALSE;
+   trackerInfo.xdndEffect        = DROPEFFECT_NONE;
+-  trackerInfo.physicalPreview = wce_physical_preview( pDataObject );
++  trackerInfo.physicalPreview = wce_physical_preview( pDataObject, lab_title );
+   trackerInfo.waitingForDrop = FALSE;
+   trackerInfo.haveHDropMedium   = FALSE;
+   memset(&trackerInfo.hdropMedium, 0, sizeof(trackerInfo.hdropMedium));
+ 
+-  hwndTrackWindow = CreateWindowW(OLEDD_DRAGTRACKERCLASS, L"TrackerWindow",
++  hwndTrackWindow = CreateWindowW(OLEDD_DRAGTRACKERCLASS, lab_title,
+                                   WS_POPUP, CW_USEDEFAULT, CW_USEDEFAULT,
+                                   CW_USEDEFAULT, CW_USEDEFAULT, 0, 0, 0,
+                                   &trackerInfo);
+--- a/dlls/winex11.drv/event.c
++++ b/dlls/winex11.drv/event.c
+@@ -26,6 +26,10 @@
+ #include "config.h"
+ 
+ #include <poll.h>
++#include <sys/stat.h>
++#include <unistd.h>
++#include <fcntl.h>
++#include <stdio.h>
+ #include <X11/Xatom.h>
+ #include <X11/keysym.h>
+ #include <X11/Xlib.h>
+@@ -2000,6 +2004,96 @@
+ }
+ 
+ 
++/* Isolated XDS experiment. Accept only the private lab directory, never an
++ * arbitrary destination supplied by the X client. Single ASCII basename. */
++static BOOL lab_name( struct xdnd_source_state *src, char *name )
++{
++    WCHAR title[280];
++    int i, n = NtUserInternalGetWindowText( src->tracker_hwnd, title, ARRAY_SIZE(title) );
++    if (n <= 4 || n > 244 || title[0]!='W' || title[1]!='C' || title[2]!='E' || title[3]!=':') return FALSE;
++    for (i=4; i<n; i++)
++    {
++        WCHAR c=title[i];
++        if (!((c>='a' && c<='z') || (c>='A' && c<='Z') || (c>='0' && c<='9') ||
++              c=='_' || c=='-' || (c=='.' && i>4))) return FALSE;
++        name[i-4]=c;
++    }
++    name[n-4]=0;
++    return TRUE;
++}
++
++static Atom lab_offer( Display *d, struct xdnd_source_state *src )
++{
++    XClassHint cls={0};
++    char name[256];
++    BOOL pc;
++    Atom atom;
++    if (!getenv("WCE_LAB_XDS_DIR") || !lab_name(src,name)) return x11drv_atom(text_uri_list);
++    X11DRV_expect_error(d,is_bad_window_error,NULL);
++    pc = XGetClassHint(d,src->target_win,&cls) && cls.res_class && !strcmp(cls.res_class,"Pcmanfm");
++    if (cls.res_name) XFree(cls.res_name);
++    if (cls.res_class) XFree(cls.res_class);
++    if (X11DRV_check_error() || !pc) return x11drv_atom(text_uri_list);
++    atom=XInternAtom(d,"XdndDirectSave0",False);
++    XChangeProperty(d,src->src_win,atom,XInternAtom(d,"text/plain",False),8,PropModeReplace,
++                    (const unsigned char *)name,strlen(name));
++    TRACE_(xdnd)("WCE XDS offer %s\n",name);
++    return atom;
++}
++
++static BOOL lab_copy( struct xdnd_source_state *src, const char *dir, const char *name )
++{
++    const DROPFILES *drop=src->hdrop_data;
++    const WCHAR *dos;
++    char *path=NULL, tmp[768], dst[768], buf[8192];
++    int in=-1,out=-1;
++    struct stat st;
++    ssize_t n;
++    BOOL ok=FALSE;
++    if (!drop || !drop->fWide) return FALSE;
++    dos=(const WCHAR *)((const char *)drop+drop->pFiles);
++    while (*dos) dos++;
++    if (dos[1]) return FALSE;
++    dos=(const WCHAR *)((const char *)drop+drop->pFiles);
++    if (ntdll_get_unix_file_name(dos,&path,FILE_OPEN)) return FALSE;
++    if (!strrchr(path,'/') || strcmp(strrchr(path,'/')+1,name)) goto done;
++    in=open(path,O_RDONLY|O_NOFOLLOW|O_NONBLOCK);
++    if (in<0 || fstat(in,&st) || !S_ISREG(st.st_mode) || st.st_size>16*1024*1024) goto done;
++    snprintf(tmp,sizeof(tmp),"%s/.wce-XXXXXX",dir);
++    snprintf(dst,sizeof(dst),"%s/%s",dir,name);
++    out=mkstemp(tmp);
++    if (out<0) goto done;
++    while ((n=read(in,buf,sizeof(buf)))>0) if (write(out,buf,n)!=n) goto done;
++    if (!n && lseek(out,0,SEEK_CUR)==st.st_size && !fsync(out)) ok=!link(tmp,dst);
++done:
++    if (out>=0) { close(out); unlink(tmp); }
++    if (in>=0) close(in);
++    free(path);
++    return ok;
++}
++
++static BOOL lab_save( Display *d, struct xdnd_source_state *src, Atom atom )
++{
++    const char *dir=getenv("WCE_LAB_XDS_DIR");
++    char expected[768],name[256];
++    Atom type, plain=XInternAtom(d,"text/plain",False);
++    unsigned long count,rest;
++    int format;
++    unsigned char *bytes=NULL;
++    BOOL valid;
++    if (!src->awaiting_finished || src->hdrop_requested || !dir || strlen(dir)>400 ||
++        strncmp(dir,"/tmp/wce23/",11) || !lab_name(src,name)) return FALSE;
++    snprintf(expected,sizeof(expected),"file://%s/%s",dir,name);
++    valid=XGetWindowProperty(d,src->src_win,atom,0,256,False,plain,&type,&format,&count,&rest,&bytes)==Success &&
++          type==plain && format==8 && !rest && count==strlen(expected) && bytes && !memcmp(bytes,expected,count);
++    if (bytes) XFree(bytes);
++    if (!valid) return FALSE;
++    src->hdrop_requested=TRUE;
++    TRACE_(xdnd)("WCE XDS request drop=1\n");
++    send_message(src->tracker_hwnd,xdnd_get_hdrop_msg(),0,0);
++    return lab_copy(src,dir,name);
++}
++
+ static void xdnd_send_enter( Display *display, struct xdnd_source_state *src )
+ {
+     XClientMessageEvent e;
+@@ -2012,7 +2106,9 @@
+     e.format = 32;
+     e.data.l[0] = src->src_win;
+     e.data.l[1] = (long)src->version << 24;
+-    e.data.l[2] = x11drv_atom(text_uri_list);
++    e.data.l[2] = lab_offer(display,src);
++    XChangeProperty(display,src->src_win,x11drv_atom(XdndTypeList),XA_ATOM,32,PropModeReplace,
++                    (unsigned char *)&e.data.l[2],1);
+     X11DRV_expect_error( display, is_bad_window_error, NULL );
+     XSendEvent( display, src->proxy_win ? src->proxy_win : e.window, False, NoEventMask, (XEvent *)&e );
+     XSync( display, False );
+@@ -2113,6 +2209,12 @@
+         XChangeProperty( display, event->requestor, rprop, XA_ATOM, 32,
+                          PropModeReplace, (unsigned char *)targets, 2 );
+     }
++    else if (getenv("WCE_LAB_XDS_DIR") && event->target==XInternAtom(display,"XdndDirectSave0",False))
++    {
++        unsigned char status=lab_save(display,&data->xdnd_src,event->target) ? 'S' : 'E';
++        TRACE_(xdnd)("WCE XDS reply %c\n",status);
++        XChangeProperty(display,event->requestor,rprop,event->target,8,PropModeReplace,&status,1);
++    }
+     else if (event->target == x11drv_atom(text_uri_list))
+     {
+         struct xdnd_source_state *src = &data->xdnd_src;

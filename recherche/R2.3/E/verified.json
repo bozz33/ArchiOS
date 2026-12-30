@@ -1,0 +1,228 @@
+{
+  "11": {
+    "base": {
+      "fox": {
+        "libFOX-1.6.so.0": "071d51573e9beb20c67f967e50bfc4c792913b781be5dac7a72c8592d40e737d",
+        "xfe": "63d97114333184118ab42549ec12483b9ca0ce1b5b94d62085867cad38a7aecd"
+      },
+      "wine": {
+        "win32u.so": "ca5e59aacc08e8e9f8c59e7f68a6f074c783778c988473efb58d834b1664a2e0",
+        "winex11.so": "9cd2801006b2c8866a27f4675bf3164eb991e2c1a4b09caa6cc79de37cb0dcfe",
+        "ole32.dll": "5f9a8545e0a6f8dadf1328d48e5d19659e05c3c6d6775f0b88c1f1fcbc611909",
+        "user32.dll": "63296265b8071bbab861eabac4936fdcf2551635bfca6e351a381535df878fa1"
+      },
+      "cases": {
+        "physical-xfe-fast": {
+          "record": "1376cd73571121151430d11e37486545394446cab541107da15a4eb887d2554d",
+          "events": [
+            "000:<:3742:  8: Request(27): UngrabPointer time=0x000287ee",
+            "000:>:37dd: Event ButtonPress(4) button=left button(0x01) time=0x00028cab root=0x0000024e event=0x01800852 child=0x01800853 root-x=1010 root-y=351 event-x=40 event-y=12 state=0 same-screen=true(0x01)",
+            "000:>:37dd: Event ButtonRelease(5) button=left button(0x01) time=0x00028cab root=0x0000024e event=0x01800852 child=0x01800853 root-x=1010 root-y=351 event-x=40 event-y=12 state=Button1 same-screen=true(0x01)",
+            "000:<:37de:  8: Request(27): UngrabPointer time=0x00028cab"
+          ],
+          "status": "refused"
+        },
+        "physical-xfe-slow": {
+          "record": "8f0fc68300e02e9d572712c39f5dcfff7ce7d878d42a5123ff7a778e56194587",
+          "events": [
+            "000:<:41aa:  8: Request(27): UngrabPointer time=0x0002a6cc",
+            "000:>:42a8: Event ButtonPress(4) button=left button(0x01) time=0x0002ae6b root=0x0000024e event=0x018008d2 child=0x018008d3 root-x=1010 root-y=351 event-x=40 event-y=12 state=0 same-screen=true(0x01)",
+            "000:<:42a9:  8: Request(27): UngrabPointer time=0x0002ae6b",
+            "000:>:42d6: Event ButtonRelease(5) button=left button(0x01) time=0x0002af24 root=0x0000024e event=0x018006cd child=None(0x00000000) root-x=1010 root-y=351 event-x=354 event-y=219 state=Button1 same-screen=true(0x01)",
+            "000:<:42d7:  8: Request(27): UngrabPointer time=0x0002af24"
+          ],
+          "status": "refused"
+        },
+        "virtual-xfe-slow": {
+          "record": "3d6d667df9539ac2b5df79035acf1e3054571e7c4eddd9fa709d70a25b719fc4",
+          "events": [
+            "000:<:49b9:  8: Request(27): UngrabPointer time=0x0002c9e5",
+            "000:>:4ac2: Event ButtonPress(4) button=left button(0x01) time=0x0002d0fa root=0x0000024e event=0x01800913 child=0x01800914 root-x=1010 root-y=351 event-x=40 event-y=12 state=0 same-screen=true(0x01)",
+            "000:<:4ac3:  8: Request(27): UngrabPointer time=0x0002d0fa",
+            "000:>:4af0: Event ButtonRelease(5) button=left button(0x01) time=0x0002d1b9 root=0x0000024e event=0x018006cd child=None(0x00000000) root-x=1010 root-y=351 event-x=354 event-y=219 state=Button1 same-screen=true(0x01)",
+            "000:<:4af1:  8: Request(27): UngrabPointer time=0x0002d1b9"
+          ],
+          "status": "refused"
+        },
+        "physical-xfe-key": {
+          "record": "0e57c247115c0166e88799c79700d8e070cc0b85fcee7dd6d37c9eb8db9b6c1a",
+          "status": "copy",
+          "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+        },
+        "escape-xfe": {
+          "record": "7fbdc6bbb3d4bf584ce8df482878d9a08d2baf2e470ca2d19d4d301e366ad0da",
+          "status": "cancel"
+        }
+      }
+    },
+    "fix": {
+      "fox": {
+        "libFOX-1.6.so.0": "085e55b835923d32d85933c751ce2a49bf33b4e214908807c9cac1d63e309af2",
+        "xfe": "63d97114333184118ab42549ec12483b9ca0ce1b5b94d62085867cad38a7aecd"
+      },
+      "wine": {
+        "win32u.so": "ca5e59aacc08e8e9f8c59e7f68a6f074c783778c988473efb58d834b1664a2e0",
+        "winex11.so": "9cd2801006b2c8866a27f4675bf3164eb991e2c1a4b09caa6cc79de37cb0dcfe",
+        "ole32.dll": "5f9a8545e0a6f8dadf1328d48e5d19659e05c3c6d6775f0b88c1f1fcbc611909",
+        "user32.dll": "63296265b8071bbab861eabac4936fdcf2551635bfca6e351a381535df878fa1"
+      },
+      "cases": {
+        "physical-xfe-fast": {
+          "record": "a6672c4a04b90d82a724e15898b446945e1ea9fc24082b3cedda0e9dd73a0bcb",
+          "events": [
+            "000:<:357e:  8: Request(27): UngrabPointer time=CurrentTime(0x00000000)",
+            "000:>:3619: Event ButtonPress(4) button=left button(0x01) time=0x00038483 root=0x0000024e event=0x01800845 child=None(0x00000000) root-x=1010 root-y=351 event-x=39 event-y=11 state=0 same-screen=true(0x01)",
+            "000:>:3619: Event ButtonRelease(5) button=left button(0x01) time=0x00038483 root=0x0000024e event=0x01800845 child=None(0x00000000) root-x=1010 root-y=351 event-x=39 event-y=11 state=Button1 same-screen=true(0x01)",
+            "000:<:361c:  8: Request(27): UngrabPointer time=CurrentTime(0x00000000)"
+          ],
+          "status": "copy",
+          "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+        },
+        "physical-xfe-slow": {
+          "record": "824e1a33e6f76a5814f94e87520a0ea421b14702e901c9f0729a08d33de7fb23",
+          "events": [
+            "000:<:4047:  8: Request(27): UngrabPointer time=CurrentTime(0x00000000)",
+            "000:>:410e: Event ButtonPress(4) button=left button(0x01) time=0x0003a9b6 root=0x0000024e event=0x018008ab child=None(0x00000000) root-x=1010 root-y=351 event-x=39 event-y=11 state=0 same-screen=true(0x01)",
+            "000:>:4126: Event ButtonRelease(5) button=left button(0x01) time=0x0003aa75 root=0x0000024e event=0x018008ab child=None(0x00000000) root-x=1010 root-y=351 event-x=39 event-y=11 state=Button1 same-screen=true(0x01)",
+            "000:<:4127:  8: Request(27): UngrabPointer time=CurrentTime(0x00000000)"
+          ],
+          "status": "copy",
+          "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+        },
+        "virtual-xfe-slow": {
+          "record": "d109770a9a556785deb1e1835b9b937c05673ee85be4f6ccc4920a36d1928f79",
+          "events": [
+            "000:<:4ac8:  8: Request(27): UngrabPointer time=CurrentTime(0x00000000)",
+            "000:>:4d40: Event ButtonPress(4) button=left button(0x01) time=0x0003d25a root=0x0000024e event=0x0180091c child=None(0x00000000) root-x=1010 root-y=351 event-x=39 event-y=11 state=0 same-screen=true(0x01)",
+            "000:>:4d55: Event ButtonRelease(5) button=left button(0x01) time=0x0003d313 root=0x0000024e event=0x0180091c child=None(0x00000000) root-x=1010 root-y=351 event-x=39 event-y=11 state=Button1 same-screen=true(0x01)",
+            "000:<:4d56:  8: Request(27): UngrabPointer time=CurrentTime(0x00000000)"
+          ],
+          "status": "copy",
+          "sha256": "5cc95f3aca6772dd3fff588b5e0ede27225c53a70e1a377194f2a67dac0843c0"
+        },
+        "physical-xfe-key": {
+          "record": "f1be67a4dea09afa061dd02db40117258c2cf527acf32c4878124eae95da57ac",
+          "status": "copy",
+          "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+        },
+        "escape-xfe": {
+          "record": "e7ad498f9fa0197d110d1096631d64db88e4d454769d79f52fda24d6256458e2",
+          "status": "cancel"
+        }
+      }
+    }
+  },
+  "12": {
+    "base": {
+      "fox": {
+        "libFOX-1.6.so.0": "071d51573e9beb20c67f967e50bfc4c792913b781be5dac7a72c8592d40e737d",
+        "xfe": "63d97114333184118ab42549ec12483b9ca0ce1b5b94d62085867cad38a7aecd"
+      },
+      "wine": {
+        "win32u.so": "0ea0edfd9aa1728f0d4d21162a484f6472075d9184162dd7e74e15367e3308cf",
+        "winex11.so": "a948b6a8f46a0170752829a7b243742bfede87e6e88f06cd474529f76e4efb0c",
+        "ole32.dll": "bcb2b1f2109c31adfd039d1415aaea7cb7d53e82a862b7fd5a1fb0a9a60e7971",
+        "user32.dll": "c58b371e4d2bcb7615897b7265da05aee6a25de074473e29c8b930fcf0aae927"
+      },
+      "cases": {
+        "physical-xfe-fast": {
+          "record": "3dda45159a0dbbd7f3ce22794bcbc026bd897e02c12fa59d1f06f782f4b2182f",
+          "events": [
+            "000:<:3686:  8: Request(27): UngrabPointer time=0x000289ec",
+            "000:>:373a: Event ButtonPress(4) button=left button(0x01) time=0x00028ead root=0x0000024e event=0x0180084c child=0x0180084d root-x=1010 root-y=351 event-x=40 event-y=12 state=0 same-screen=true(0x01)",
+            "000:>:373a: Event ButtonRelease(5) button=left button(0x01) time=0x00028ead root=0x0000024e event=0x0180084c child=0x0180084d root-x=1010 root-y=351 event-x=40 event-y=12 state=Button1 same-screen=true(0x01)",
+            "000:<:373b:  8: Request(27): UngrabPointer time=0x00028ead"
+          ],
+          "status": "refused"
+        },
+        "physical-xfe-slow": {
+          "record": "91292a98a98d42834226eea7004ff00b4487d4341de313ab06d6f005e8b30e5e",
+          "events": [
+            "000:<:40f6:  8: Request(27): UngrabPointer time=0x0002a8c9",
+            "000:>:41f4: Event ButtonPress(4) button=left button(0x01) time=0x0002b07c root=0x0000024e event=0x018008cd child=0x018008ce root-x=1010 root-y=351 event-x=40 event-y=12 state=0 same-screen=true(0x01)",
+            "000:<:41f5:  8: Request(27): UngrabPointer time=0x0002b07c",
+            "000:>:4222: Event ButtonRelease(5) button=left button(0x01) time=0x0002b135 root=0x0000024e event=0x018006cd child=None(0x00000000) root-x=1010 root-y=351 event-x=354 event-y=219 state=Button1 same-screen=true(0x01)",
+            "000:<:4223:  8: Request(27): UngrabPointer time=0x0002b135"
+          ],
+          "status": "refused"
+        },
+        "virtual-xfe-slow": {
+          "record": "d8620025d45cec6b83e98ef10bb8c9d35fd32bc18f8d65f05b091a965c2be4f0",
+          "events": [
+            "000:<:4931:  8: Request(27): UngrabPointer time=0x0002cc0c",
+            "000:>:4a28: Event ButtonPress(4) button=left button(0x01) time=0x0002d2f9 root=0x0000024e event=0x0180090f child=0x01800910 root-x=1010 root-y=351 event-x=40 event-y=12 state=0 same-screen=true(0x01)",
+            "000:<:4a29:  8: Request(27): UngrabPointer time=0x0002d2f9",
+            "000:>:4a56: Event ButtonRelease(5) button=left button(0x01) time=0x0002d3b2 root=0x0000024e event=0x018006cd child=None(0x00000000) root-x=1010 root-y=351 event-x=354 event-y=219 state=Button1 same-screen=true(0x01)",
+            "000:<:4a57:  8: Request(27): UngrabPointer time=0x0002d3b2"
+          ],
+          "status": "refused"
+        },
+        "physical-xfe-key": {
+          "record": "4845881b9d0a7f38c188da196daba2cd347e947cee80fdc0a889326784fb334a",
+          "status": "copy",
+          "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+        },
+        "escape-xfe": {
+          "record": "c38cc9abd2015bdce2a576db0713234dc43fde5b4a6ba2f308e116993ee971d6",
+          "status": "cancel"
+        }
+      }
+    },
+    "fix": {
+      "fox": {
+        "libFOX-1.6.so.0": "085e55b835923d32d85933c751ce2a49bf33b4e214908807c9cac1d63e309af2",
+        "xfe": "63d97114333184118ab42549ec12483b9ca0ce1b5b94d62085867cad38a7aecd"
+      },
+      "wine": {
+        "win32u.so": "0ea0edfd9aa1728f0d4d21162a484f6472075d9184162dd7e74e15367e3308cf",
+        "winex11.so": "a948b6a8f46a0170752829a7b243742bfede87e6e88f06cd474529f76e4efb0c",
+        "ole32.dll": "bcb2b1f2109c31adfd039d1415aaea7cb7d53e82a862b7fd5a1fb0a9a60e7971",
+        "user32.dll": "c58b371e4d2bcb7615897b7265da05aee6a25de074473e29c8b930fcf0aae927"
+      },
+      "cases": {
+        "physical-xfe-fast": {
+          "record": "0e9ae5c2451cfd9ec5b74d7056f56920476c9898ead00bfd4508cb157078dab9",
+          "events": [
+            "000:<:36c1:  8: Request(27): UngrabPointer time=CurrentTime(0x00000000)",
+            "000:>:375c: Event ButtonPress(4) button=left button(0x01) time=0x000383ef root=0x0000024e event=0x01800847 child=None(0x00000000) root-x=1010 root-y=351 event-x=39 event-y=11 state=0 same-screen=true(0x01)",
+            "000:>:375c: Event ButtonRelease(5) button=left button(0x01) time=0x000383ef root=0x0000024e event=0x01800847 child=None(0x00000000) root-x=1010 root-y=351 event-x=39 event-y=11 state=Button1 same-screen=true(0x01)",
+            "000:<:375f:  8: Request(27): UngrabPointer time=CurrentTime(0x00000000)"
+          ],
+          "status": "copy",
+          "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+        },
+        "physical-xfe-slow": {
+          "record": "d3af3dfb6f43a6c17028ba404f9db988b58a4c63538fa06398372d268eefc600",
+          "events": [
+            "000:<:416f:  8: Request(27): UngrabPointer time=CurrentTime(0x00000000)",
+            "000:>:4247: Event ButtonPress(4) button=left button(0x01) time=0x0003a910 root=0x0000024e event=0x018008aa child=None(0x00000000) root-x=1010 root-y=351 event-x=39 event-y=11 state=0 same-screen=true(0x01)",
+            "000:>:4268: Event ButtonRelease(5) button=left button(0x01) time=0x0003a9c8 root=0x0000024e event=0x018008aa child=None(0x00000000) root-x=1010 root-y=351 event-x=39 event-y=11 state=Button1 same-screen=true(0x01)",
+            "000:<:426b:  8: Request(27): UngrabPointer time=CurrentTime(0x00000000)"
+          ],
+          "status": "copy",
+          "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+        },
+        "virtual-xfe-slow": {
+          "record": "91b4542dfceb23ad69c69c0bb0a6a5406f3b7fbde79e685e7383961f2d70ea01",
+          "events": [
+            "000:<:4c01:  8: Request(27): UngrabPointer time=CurrentTime(0x00000000)",
+            "000:>:4e67: Event ButtonPress(4) button=left button(0x01) time=0x0003d014 root=0x0000024e event=0x0180091b child=None(0x00000000) root-x=1010 root-y=351 event-x=39 event-y=11 state=0 same-screen=true(0x01)",
+            "000:>:4e8b: Event ButtonRelease(5) button=left button(0x01) time=0x0003d0cf root=0x0000024e event=0x0180091b child=None(0x00000000) root-x=1010 root-y=351 event-x=39 event-y=11 state=Button1 same-screen=true(0x01)",
+            "000:<:4e8e:  8: Request(27): UngrabPointer time=CurrentTime(0x00000000)"
+          ],
+          "status": "copy",
+          "sha256": "5cc95f3aca6772dd3fff588b5e0ede27225c53a70e1a377194f2a67dac0843c0"
+        },
+        "physical-xfe-key": {
+          "record": "fe007b0deae886b82c1580b547095a92ea4223f56a697f4c5e089a37791fbabb",
+          "status": "copy",
+          "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+        },
+        "escape-xfe": {
+          "record": "efd185938a28efa38177f0a7ebb874f7f27abea0874ed11435c4dac4aeda006f",
+          "status": "cancel"
+        }
+      }
+    }
+  }
+}

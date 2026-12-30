@@ -1,0 +1,220 @@
+{
+  "loaded": {
+    "win32u.so": "80f548a52aa036f21d5a6a4b9c5528950e6a1c1e399fc27dacd5e8917961bb11",
+    "winex11.so": "cfb34fa17b96032ba2e58cca0e8e2144b9ee557be83219382ef05798bcd74d95",
+    "ole32.dll": "739e4e87134db14ec95ebfba167dfa1afedd850b51653596bcfe2a894ad919ba"
+  },
+  "initial": {
+    "7z.dll": "69fd4df057985c40e510e2fac182881c7f85e90aa13ec703f763a8fdb2ce61f8",
+    "7z.exe": "83967f1b02b43c4efeda302795722c809e0e81b8307de73558d10484d5676a7d",
+    "7zFM.exe": "ebc4f14a05deb7443a2ca3c8c379b6ae1b0f1a3fe193e00f51e10da6bb3adf3a",
+    "7zG.exe": "307a306fd3c2e1beab674d0b60fc8b6a74f0d0d7cf9db02201f03328bf1a25f0",
+    "test.zip": "ecaf934cb245443f5b906ad2c65267b2d264758f497dc58cdbf6ec2a1e9116b8"
+  },
+  "scenarios": {
+    "archive-7z": {
+      "time": "2026-12-29T10:23:46Z",
+      "coords": [
+        35,
+        123,
+        933,
+        281
+      ],
+      "windows": [
+        "pc",
+        "Xfe - /tmp/wce23/12/both/xfe",
+        "Z:\\tmp\\wce23\\12\\both\\physical\\",
+        "Z:\\tmp\\wce23\\12\\both\\wfm\\",
+        "Z:\\tmp\\wce23\\12\\both\\archive\\test.zip\\",
+        "Add to Archive"
+      ],
+      "get_data": 4,
+      "trace": [
+        "0128:trace:ole:DoDragDrop 000000A5C7FD2D90, 000000A5C98ACD30, 0x3, 000000A5C7A1F148.",
+        "011c:trace:ole:IDataObject_GetData_Proxy (0000003B42CC7FC8)->(0000003B42C9EA80, 0000003B42C9EAE8)",
+        "011c:trace:ole:IDataObject_GetData_Proxy (0000003B42CC7FC8)->(0000003B42C9EAF0, 0000003B42C9EAD8)",
+        "011c:trace:ole:IDataObject_GetData_Proxy (0000003B42CC7FC8)->(0000003B42C9EA70, 0000003B42C9EA58)",
+        "011c:trace:ole:IDataObject_GetData_Proxy (0000003B42CC7FC8)->(0000003B42C9EA00, 0000003B42C9EA68)"
+      ],
+      "follow": {
+        "member": "alpha.txt",
+        "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9",
+        "size": 13
+      },
+      "record_sha256": "f3bfdca211da2fa90c7ee3d082346799b7e6b769447360aa3bc83bc9c524f778"
+    },
+    "pc-archive": {
+      "time": "2026-12-29T10:24:06Z",
+      "coords": [
+        953,
+        117,
+        315,
+        230
+      ],
+      "windows": [
+        "pcmanfm",
+        "pcmanfm",
+        "Xfe - /tmp/wce23/12/both/xfe",
+        "Z:\\tmp\\wce23\\12\\both\\physical\\",
+        "Z:\\tmp\\wce23\\12\\both\\wfm\\",
+        "Z:\\tmp\\wce23\\12\\both\\archive\\test.zip\\",
+        "pc",
+        "Confirm File Copy"
+      ],
+      "get_data": 0,
+      "trace": [
+        "0128:trace:clipboard:drag_drop_drop hwnd 0000000000010136",
+        "000:<:2267: 44: Request(25): SendEvent propagate=false(0x00) destination=0x01600001 event-mask=0 ClientMessage(33) format=0x20 window=0x01600001 type=0x194(\"XdndDrop\") data=0xde,0x01,0x40,0x00,0x00,0x00,0x00,0x00,0x79,0xe8,0x0a,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00;"
+      ],
+      "follow": {
+        "key": "Return",
+        "dialog": [],
+        "files": {
+          "alpha.txt": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9",
+          "input.txt": "e144f6c96970a827b4fad9c31f9913b2ef6d20f1d27700918e61a95e8698598c"
+        },
+        "archive": "edbfe567160c102d95f431a6d41b954e05912d1d981cc2d66520acaacc5eba10",
+        "dismissed": true,
+        "wire.log": [
+          "000:<:0e4f: 44: Request(25): SendEvent propagate=false(0x00) destination=0x00e00001 event-mask=0 ClientMessage(33) format=0x20 window=0x00e00001 type=0x194(\"XdndDrop\") data=0xde,0x01,0x40,0x00,0x00,0x00,0x00,0x00,0x24,0xaf,0x0a,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00;",
+          "000:>:0e6e: Event (generated) ClientMessage(33) format=0x20 window=0x004001de type=0x193(\"XdndFinished\") data=0x01,0x00,0xe0,0x00,0x01,0x00,0x00,0x00,0x95,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00;",
+          "000:<:1607: 44: Request(25): SendEvent propagate=false(0x00) destination=0x01600001 event-mask=0 ClientMessage(33) format=0x20 window=0x01600001 type=0x194(\"XdndDrop\") data=0xde,0x01,0x40,0x00,0x00,0x00,0x00,0x00,0x16,0xc7,0x0a,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00;",
+          "000:>:167e: Event (generated) ClientMessage(33) format=0x20 window=0x004001de type=0x193(\"XdndFinished\") data=0x01,0x00,0x60,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00;",
+          "000:<:2267: 44: Request(25): SendEvent propagate=false(0x00) destination=0x01600001 event-mask=0 ClientMessage(33) format=0x20 window=0x01600001 type=0x194(\"XdndDrop\") data=0xde,0x01,0x40,0x00,0x00,0x00,0x00,0x00,0x79,0xe8,0x0a,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00;",
+          "000:>:2305: Event (generated) ClientMessage(33) format=0x20 window=0x004001de type=0x193(\"XdndFinished\") data=0x01,0x00,0x60,0x01,0x01,0x00,0x00,0x00,0x95,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00;"
+        ],
+        "arc.log": [
+          "0128:trace:clipboard:drag_drop_drop hwnd 0000000000010136",
+          "0128:trace:clipboard:drag_drop_drop the application refused the drop",
+          "0128:trace:clipboard:drag_drop_drop effectRequested(0x1) accept(0) performed(0x0) at x(315),y(230)",
+          "0128:trace:clipboard:drag_drop_drop hwnd 0000000000010136",
+          "0128:trace:clipboard:drag_drop_drop drop succeeded",
+          "0128:trace:clipboard:drag_drop_drop effectRequested(0x1) accept(1) performed(0x1) at x(315),y(230)"
+        ]
+      },
+      "record_sha256": "ab4bd9bb6c92b7685467faa53e5b29d0b654ba3809d83108543f9cb324e88969"
+    },
+    "pc-cancel": {
+      "time": "2026-12-29T10:23:58Z",
+      "coords": [
+        953,
+        117,
+        315,
+        230
+      ],
+      "windows": [
+        "pcmanfm",
+        "pcmanfm",
+        "Xfe - /tmp/wce23/12/both/xfe",
+        "Z:\\tmp\\wce23\\12\\both\\physical\\",
+        "Z:\\tmp\\wce23\\12\\both\\wfm\\",
+        "Z:\\tmp\\wce23\\12\\both\\archive\\test.zip\\",
+        "pc",
+        "Confirm File Copy"
+      ],
+      "get_data": 0,
+      "trace": [
+        "0128:trace:clipboard:drag_drop_drop hwnd 0000000000010136",
+        "000:<:1607: 44: Request(25): SendEvent propagate=false(0x00) destination=0x01600001 event-mask=0 ClientMessage(33) format=0x20 window=0x01600001 type=0x194(\"XdndDrop\") data=0xde,0x01,0x40,0x00,0x00,0x00,0x00,0x00,0x16,0xc7,0x0a,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00;"
+      ],
+      "follow": {
+        "key": "Escape",
+        "dialog": [],
+        "files": {
+          "alpha.txt": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+        },
+        "archive": "ecaf934cb245443f5b906ad2c65267b2d264758f497dc58cdbf6ec2a1e9116b8",
+        "dismissed": true,
+        "wire.log": [
+          "000:<:0e4f: 44: Request(25): SendEvent propagate=false(0x00) destination=0x00e00001 event-mask=0 ClientMessage(33) format=0x20 window=0x00e00001 type=0x194(\"XdndDrop\") data=0xde,0x01,0x40,0x00,0x00,0x00,0x00,0x00,0x24,0xaf,0x0a,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00;",
+          "000:>:0e6e: Event (generated) ClientMessage(33) format=0x20 window=0x004001de type=0x193(\"XdndFinished\") data=0x01,0x00,0xe0,0x00,0x01,0x00,0x00,0x00,0x95,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00;",
+          "000:<:1607: 44: Request(25): SendEvent propagate=false(0x00) destination=0x01600001 event-mask=0 ClientMessage(33) format=0x20 window=0x01600001 type=0x194(\"XdndDrop\") data=0xde,0x01,0x40,0x00,0x00,0x00,0x00,0x00,0x16,0xc7,0x0a,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00;",
+          "000:>:167e: Event (generated) ClientMessage(33) format=0x20 window=0x004001de type=0x193(\"XdndFinished\") data=0x01,0x00,0x60,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00;"
+        ],
+        "arc.log": [
+          "0128:trace:clipboard:drag_drop_drop hwnd 0000000000010136",
+          "0128:trace:clipboard:drag_drop_drop the application refused the drop",
+          "0128:trace:clipboard:drag_drop_drop effectRequested(0x1) accept(0) performed(0x0) at x(315),y(230)"
+        ]
+      },
+      "record_sha256": "13a8052f76ff0a8e1352df84feb4a2605f7a4f5784cea38c64dd433bbb2f8c75"
+    },
+    "pc-physical": {
+      "time": "2026-12-29T10:23:52Z",
+      "coords": [
+        953,
+        117,
+        315,
+        229
+      ],
+      "windows": [
+        "pcmanfm",
+        "pcmanfm",
+        "Xfe - /tmp/wce23/12/both/xfe",
+        "Z:\\tmp\\wce23\\12\\both\\archive\\test.zip\\",
+        "Z:\\tmp\\wce23\\12\\both\\wfm\\",
+        "Z:\\tmp\\wce23\\12\\both\\physical\\",
+        "pc",
+        "Add to Archive"
+      ],
+      "get_data": 0,
+      "trace": [
+        "0024:trace:clipboard:drag_drop_drop hwnd 0000000000010072",
+        "0024:trace:clipboard:drag_drop_drop drop succeeded",
+        "0024:trace:clipboard:drag_drop_drop effectRequested(0x1) accept(1) performed(0x1) at x(315),y(229)",
+        "000:<:0e4f: 44: Request(25): SendEvent propagate=false(0x00) destination=0x00e00001 event-mask=0 ClientMessage(33) format=0x20 window=0x00e00001 type=0x194(\"XdndDrop\") data=0xde,0x01,0x40,0x00,0x00,0x00,0x00,0x00,0x24,0xaf,0x0a,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00;",
+        "000:>:0e6e: Event (generated) ClientMessage(33) format=0x20 window=0x004001de type=0x193(\"XdndFinished\") data=0x01,0x00,0xe0,0x00,0x01,0x00,0x00,0x00,0x95,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00;"
+      ],
+      "follow": {
+        "member": "input.txt",
+        "sha256": "e144f6c96970a827b4fad9c31f9913b2ef6d20f1d27700918e61a95e8698598c",
+        "size": 26
+      },
+      "record_sha256": "6ac5d3ecbb863d045ed58145e4ab99d031b3d1ff9ea38b845a0a63d4299684af"
+    },
+    "physical-pc-overlay": {
+      "time": "2026-12-29T10:23:34Z",
+      "coords": [
+        35,
+        123,
+        970,
+        339
+      ],
+      "windows": [
+        "Z:\\tmp\\wce23\\12\\both\\archive\\test.zip\\",
+        "Xfe - /tmp/wce23/12/both/xfe",
+        "Z:\\tmp\\wce23\\12\\both\\wfm\\",
+        "pc",
+        "Z:\\tmp\\wce23\\12\\both\\physical\\"
+      ],
+      "get_data": 0,
+      "trace": [
+        "0024:trace:ole:DoDragDrop 00000054F3943C30, 00000054F3943990, 0x3, 00000054F338F148."
+      ],
+      "follow": {},
+      "record_sha256": "6d315c8736b67fe5bda0c29783e1dd87aea7936dcc86d64c84e02cbe8b4ecdaa"
+    },
+    "physical-xfe-overlay": {
+      "time": "2026-12-29T10:23:40Z",
+      "coords": [
+        35,
+        123,
+        970,
+        339
+      ],
+      "windows": [
+        "Z:\\tmp\\wce23\\12\\both\\archive\\test.zip\\",
+        "pc",
+        "Z:\\tmp\\wce23\\12\\both\\wfm\\",
+        "Xfe - /tmp/wce23/12/both/xfe",
+        "Z:\\tmp\\wce23\\12\\both\\physical\\"
+      ],
+      "get_data": 0,
+      "trace": [
+        "0024:trace:ole:DoDragDrop 00000054F3943C30, 00000054F3943990, 0x3, 00000054F338F148."
+      ],
+      "follow": {},
+      "record_sha256": "2e77c2584870a5e9d20209a03ebfa8ac41748a565281b36b1984c055d7de0341"
+    }
+  }
+}

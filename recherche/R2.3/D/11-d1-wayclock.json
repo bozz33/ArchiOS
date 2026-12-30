@@ -1,0 +1,72 @@
+{
+  "modules": {
+    "win32u.so": "ca5e59aacc08e8e9f8c59e7f68a6f074c783778c988473efb58d834b1664a2e0",
+    "winex11.so": "9cd2801006b2c8866a27f4675bf3164eb991e2c1a4b09caa6cc79de37cb0dcfe",
+    "ole32.dll": "5f9a8545e0a6f8dadf1328d48e5d19659e05c3c6d6775f0b88c1f1fcbc611909",
+    "user32.dll": "63296265b8071bbab861eabac4936fdcf2551635bfca6e351a381535df878fa1"
+  },
+  "pe": "ebc4f14a05deb7443a2ca3c8c379b6ae1b0f1a3fe193e00f51e10da6bb3adf3a",
+  "physical-xfe-fast": {
+    "record": "22cb3c1af0da92c72578978511f92d93a5182614769fc22718c855630b400791",
+    "events": [
+      "0024:trace:ole:wce_physical_preview WCE transfer metadata flags=4008 physical=1",
+      "0024:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+      "0024:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=1800568",
+      "0024:trace:xdnd:X11DRV_XdndSourceDrop WCE drop target=1800568",
+      "0024:trace:xdnd:xdnd_source_selection_request WCE request drop=1",
+      "0024:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=1",
+      "0024:trace:xdnd:handle_xdnd_finished_event XdndFinished from 1800568 accepted=1 effect=0x1"
+    ],
+    "pointer": [
+      "000:<:3660: 24: Request(26): GrabPointer owner-events=false(0x00) grab-window=0x01800846 event-mask=ButtonPress,ButtonRelease,EnterWindow,LeaveWindow,PointerMotion,VisibilityChange,OwnerGrabButton pointer-mode=Asynchronous(0x01) keyboard-mode=Asynchronous(0x01) confine-to=None(0x00000000) cursor=0x018004f9 time=CurrentTime(0x00000000)",
+      "000:<:3662:  8: Request(27): UngrabPointer time=CurrentTime(0x00000000)",
+      "000:>:36fd: Event ButtonPress(4) button=left button(0x01) time=0x0009e8c2 root=0x0000024e event=0x01800847 child=None(0x00000000) root-x=1010 root-y=351 event-x=39 event-y=11 state=0 same-screen=true(0x01)",
+      "000:>:36fd: Event ButtonRelease(5) button=left button(0x01) time=0x0009e8c2 root=0x0000024e event=0x01800847 child=None(0x00000000) root-x=1010 root-y=351 event-x=39 event-y=11 state=Button1 same-screen=true(0x01)",
+      "000:<:3700:  8: Request(27): UngrabPointer time=CurrentTime(0x00000000)"
+    ],
+    "status": "copy",
+    "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+  },
+  "physical-xfe-retry-slow": {
+    "record": "910ed0597454049cf4fb44424e4d7fc48b73c408d73fd53d9e1950be963dccdb",
+    "events": [
+      "0024:trace:ole:wce_physical_preview WCE transfer metadata flags=4008 physical=1",
+      "0024:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+      "0024:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=1800568",
+      "0024:trace:xdnd:X11DRV_XdndSourceDrop WCE drop target=1800568",
+      "0024:trace:xdnd:xdnd_source_selection_request WCE request drop=1",
+      "0024:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=1",
+      "0024:trace:xdnd:handle_xdnd_finished_event XdndFinished from 1800568 accepted=1 effect=0x1"
+    ],
+    "pointer": [
+      "000:<:414b: 24: Request(26): GrabPointer owner-events=false(0x00) grab-window=0x018008ad event-mask=ButtonPress,ButtonRelease,EnterWindow,LeaveWindow,PointerMotion,VisibilityChange,OwnerGrabButton pointer-mode=Asynchronous(0x01) keyboard-mode=Asynchronous(0x01) confine-to=None(0x00000000) cursor=0x018004f9 time=CurrentTime(0x00000000)",
+      "000:<:414d:  8: Request(27): UngrabPointer time=CurrentTime(0x00000000)",
+      "000:>:4229: Event ButtonPress(4) button=left button(0x01) time=0x000a0e75 root=0x0000024e event=0x018008ae child=None(0x00000000) root-x=1010 root-y=351 event-x=39 event-y=11 state=0 same-screen=true(0x01)",
+      "000:>:423e: Event ButtonRelease(5) button=left button(0x01) time=0x000a0f3b root=0x0000024e event=0x018008ae child=None(0x00000000) root-x=1010 root-y=351 event-x=39 event-y=11 state=Button1 same-screen=true(0x01)",
+      "000:<:423f:  8: Request(27): UngrabPointer time=CurrentTime(0x00000000)"
+    ],
+    "status": "copy",
+    "sha256": "dccbd8f384de400e3384c6e48e557ed958ec592b41946a729c477fb26dd801d9"
+  },
+  "virtual-xfe-slow": {
+    "record": "788e80e8c33e5a102d02f7f6077983c05ba438cec39dbe8fdbe59277d993061d",
+    "events": [
+      "0130:trace:ole:wce_physical_preview WCE transfer metadata flags=44d0 physical=0",
+      "0130:trace:ole:OLEDD_TrackStateChange WCE QueryGetData 1",
+      "0130:trace:xdnd:X11DRV_XdndSourceUpdate WCE enter target=1800568",
+      "0130:trace:xdnd:X11DRV_XdndSourceDrop WCE drop target=1800568",
+      "0130:trace:xdnd:xdnd_source_selection_request WCE request drop=1",
+      "0130:trace:ole:OLEDD_DragTrackerWindowProc WCE GetData request drop=1",
+      "0130:trace:xdnd:handle_xdnd_finished_event XdndFinished from 1800568 accepted=1 effect=0x1"
+    ],
+    "pointer": [
+      "000:<:4bd6: 24: Request(26): GrabPointer owner-events=false(0x00) grab-window=0x0180091e event-mask=ButtonPress,ButtonRelease,EnterWindow,LeaveWindow,PointerMotion,VisibilityChange,OwnerGrabButton pointer-mode=Asynchronous(0x01) keyboard-mode=Asynchronous(0x01) confine-to=None(0x00000000) cursor=0x018004f9 time=CurrentTime(0x00000000)",
+      "000:<:4bda:  8: Request(27): UngrabPointer time=CurrentTime(0x00000000)",
+      "000:>:4e38: Event ButtonPress(4) button=left button(0x01) time=0x000a3446 root=0x0000024e event=0x0180091f child=None(0x00000000) root-x=1010 root-y=351 event-x=39 event-y=11 state=0 same-screen=true(0x01)",
+      "000:>:4e50: Event ButtonRelease(5) button=left button(0x01) time=0x000a34fe root=0x0000024e event=0x0180091f child=None(0x00000000) root-x=1010 root-y=351 event-x=39 event-y=11 state=Button1 same-screen=true(0x01)",
+      "000:<:4e52:  8: Request(27): UngrabPointer time=CurrentTime(0x00000000)"
+    ],
+    "status": "copy",
+    "sha256": "5cc95f3aca6772dd3fff588b5e0ede27225c53a70e1a377194f2a67dac0843c0"
+  }
+}

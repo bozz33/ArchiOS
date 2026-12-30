@@ -1,0 +1,65 @@
+--- a/src/gtk/fm-dnd-dest.c
++++ b/src/gtk/fm-dnd-dest.c
+@@ -117,6 +117,8 @@
+     FmFileInfo* dest_file;
+ 
+     gboolean waiting_data;
++    gboolean left;
++    gboolean discard_reply;
+     gboolean has_handlers;
+     gboolean can_copy;
+ };
+@@ -647,6 +649,12 @@
+     gint length, format;
+     const gchar* data;
+ 
++    if (dd->discard_reply && info == FM_DND_DEST_TARGET_URI_LIST)
++    {
++        dd->discard_reply = FALSE;
++        dd->waiting_data = FALSE;
++        return FALSE;
++    }
+     data = (const gchar*)gtk_selection_data_get_data_with_length(sel_data, &length);
+     format = gtk_selection_data_get_format(sel_data);
+ 
+@@ -943,6 +951,24 @@
+     FmFileInfo* dest = dd->dest_file;
+     FmPath* dest_path;
+     int can_drop;
++
++    /* GTK Wayland reuses the seat's destination context. Leave can also
++     * precede drag-drop, so only invalidate on the next motion. */
++    if (dd->left)
++    {
++        dd->left = FALSE;
++        if (dd->context) g_clear_object(&dd->context);
++        if (dd->src_files)
++        {
++            fm_path_list_unref(dd->src_files);
++            dd->src_files = NULL;
++        }
++        dd->can_copy = FALSE;
++        dd->src_dev = 0;
++        dd->src_fs_id = NULL;
++        dd->info_type = 0;
++    }
++    if (dd->discard_reply) return 0;
+ 
+     /* this is XDirectSave */
+     if(target == dest_target_atom[FM_DND_DEST_TARGET_XDS])
+@@ -1094,9 +1120,14 @@
+  */
+ void fm_dnd_dest_drag_leave(FmDndDest* dd, GdkDragContext* drag_context, guint time)
+ {
++    dd->left = TRUE;
++    if (dd->waiting_data && fm_dnd_dest_find_target(dd, drag_context) ==
++        dest_target_atom[FM_DND_DEST_TARGET_URI_LIST])
++        dd->discard_reply = TRUE;
+ }
+ 
+ static void on_drag_leave(GtkWidget *widget, GdkDragContext *drag_context,
+                           guint time, FmDndDest* dd)
+ {
+-}
++    fm_dnd_dest_drag_leave(dd, drag_context, time);
++}
