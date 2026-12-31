@@ -11,6 +11,7 @@
 - [G — Mutter, clients Wayland et protection contre la substitution](G/README.md)
 - [H — reprise après annulation et isolation des offres](H/README.md)
 - [I — transfert différé des membres ZIP sous Mutter](I/README.md)
+- [J — reprise rapide, Échap et nettoyage des offres](J/README.md)
 
 Les résultats sont propres aux configurations indiquées. Les correctifs sont expérimentaux. Les mentions de publication dans les journaux précédents décrivent leur état lors des essais.
 

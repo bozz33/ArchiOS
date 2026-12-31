@@ -1,0 +1,58 @@
+--- a/dlls/ole32/ole2.c
++++ b/dlls/ole32/ole2.c
+@@ -877,7 +877,8 @@
+ 	if ( (msg.message==WM_KEYDOWN) &&
+ 	     (msg.wParam==VK_ESCAPE) )
+ 	{
+-	  trackerInfo.escPressed = TRUE;
++	  TRACE("WCE Escape previous=%d time=%lu\n",!!(msg.lParam & (1u<<30)),msg.time);
++          trackerInfo.escPressed = TRUE;
+ 	}
+ 
+ 	/*
+@@ -2240,6 +2241,7 @@
+     {
+       TrackerWindowInfo *trackerInfo = (TrackerWindowInfo*)GetWindowLongPtrA(hwnd, 0);
+       if (trackerInfo->trackingDone) break;
++      TRACE("WCE dispatch msg=%x wp=%Ix\n",uMsg,wParam);
+       OLEDD_TrackStateChange(trackerInfo);
+       break;
+     }
+@@ -2433,6 +2435,9 @@
+                                                            trackerInfo->escPressed,
+                                                            trackerInfo->dwKeyState);
+ 
++  TRACE("WCE continue hr=%lx keys=%lx esc=%d pos=%ld,%ld active=%d hwnd=%p\n",
++        trackerInfo->returnValue, trackerInfo->dwKeyState, trackerInfo->escPressed, pt.x, pt.y,
++        trackerInfo->xdndActive, hwndNewTarget);
+   /* A different desktop window may have been exposed when the native
+    * destination vanished. Never retarget a stationary drag to OLE. */
+   if (trackerInfo->xdndActive && hwndNewTarget && hwndNewTarget != GetDesktopWindow() &&
+--- a/dlls/winex11.drv/event.c
++++ b/dlls/winex11.drv/event.c
+@@ -2272,12 +2272,23 @@
+     else if (event->target == x11drv_atom(text_uri_list) && data->xdnd_src.target_win)
+     {
+         struct xdnd_source_state *src = &data->xdnd_src;
+-        if (getenv("WCE_LAB_STAGE") && lab_name(src,gesture.name))
++        /* Bind the first advertised name to this offer for repeated requests. */
++        if (gesture.dir[0] || (getenv("WCE_LAB_STAGE") && lab_name(src,gesture.name)))
+         {
+             char uri[384];
+             if (!gesture.dir[0])
+             {
+-                strcpy(gesture.dir,"/tmp/wce-zip-XXXXXX");
++                const char *root = getenv("WCE_LAB_ROOT");
++                struct stat st;
++                if (!root || strncmp(root,"/tmp/wce-j-",11) || strlen(root)!=19 ||
++                    strspn(root+11,"abcdefghijklmnopqrstuvwxyz0123456789_")!=8 ||
++                    lstat(root,&st) || !S_ISDIR(st.st_mode) || st.st_uid!=geteuid() ||
++                    (st.st_mode & 0777)!=0700)
++                {
++                    rprop=None;
++                    goto reply;
++                }
++                snprintf(gesture.dir,sizeof(gesture.dir),"%s/wce-zip-XXXXXX",root);
+                 if (!mkdtemp(gesture.dir))
+                 {
+                     gesture.dir[0]=0;

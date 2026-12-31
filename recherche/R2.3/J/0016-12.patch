@@ -1,0 +1,44 @@
+--- a/dlls/ole32/ole2.c
++++ b/dlls/ole32/ole2.c
+@@ -801,6 +801,8 @@
+   DWORD       dwOKEffect,    /* [in] effects allowed by the source */
+   DWORD       *pdwEffect)    /* [out] ptr to effects of the source */
+ {
++  BOOL inherited_escape = GetEnvironmentVariableW(L"WCE_LAB_ESCAPE_EDGE",NULL,0) &&
++                          (GetKeyState(VK_ESCAPE) & 0x8000);
+   BOOL lab_early = GetEnvironmentVariableW(L"WCE_EARLY_SELECTION", NULL, 0) != 0;
+   WCHAR lab_title[260]=L"TrackerWindow";
+   TrackerWindowInfo trackerInfo;
+@@ -876,6 +878,7 @@
+       trackerInfo.curMousePos.x = msg.pt.x;
+       trackerInfo.curMousePos.y = msg.pt.y;
+       trackerInfo.dwKeyState = OLEDD_GetButtonState();
++      if (msg.message == WM_KEYUP && msg.wParam == VK_ESCAPE) inherited_escape = FALSE;
+ 	    
+       if ( (msg.message >= WM_KEYFIRST) &&
+ 	   (msg.message <= WM_KEYLAST) )
+@@ -890,7 +893,10 @@
+ 	     (msg.wParam==VK_ESCAPE) )
+ 	{
+ 	  TRACE("WCE Escape previous=%d time=%lu\n",!!(msg.lParam & (1u<<30)),msg.time);
+-          trackerInfo.escPressed = TRUE;
++          if (inherited_escape && (msg.lParam & (1u<<30)))
++              TRACE("WCE inherited Escape repeat\n");
++          else
++              trackerInfo.escPressed = TRUE;
+ 	}
+ 
+ 	/*
+@@ -2447,6 +2453,12 @@
+                                                            trackerInfo->escPressed,
+                                                            trackerInfo->dwKeyState);
+ 
++  if (trackerInfo->returnValue == DRAGDROP_S_DROP &&
++      GetEnvironmentVariableW(L"WCE_LAB_ESCAPE_EDGE",NULL,0) && (GetKeyState(VK_ESCAPE) & 0x8000))
++  {
++      TRACE("WCE Escape held at release, cancel\n");
++      trackerInfo->returnValue = DRAGDROP_S_CANCEL;
++  }
+   TRACE("WCE continue hr=%lx keys=%lx esc=%d pos=%ld,%ld active=%d hwnd=%p\n",
+         trackerInfo->returnValue, trackerInfo->dwKeyState, trackerInfo->escPressed, pt.x, pt.y,
+         trackerInfo->xdndActive, hwndNewTarget);
