@@ -251,7 +251,10 @@ pub fn import(
                 file.path, file.sha256, digest
             )));
         }
-        let handle = fs::File::open(&destination)
+        // Windows exige un accès en écriture pour FlushFileBuffers (sync_all).
+        let handle = fs::OpenOptions::new()
+            .write(true)
+            .open(&destination)
             .map_err(|error| Error::io(format!("ouverture de '{}'", file.path), error))?;
         handle
             .sync_all()
