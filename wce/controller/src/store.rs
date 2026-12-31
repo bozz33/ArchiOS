@@ -4,6 +4,7 @@
 use crate::error::{Error, Result};
 use crate::ids::valid_id;
 use crate::json::Json;
+use crate::lock::{LockGuard, LockMode};
 use crate::manifest::{RuntimeKind, RuntimeSpec};
 use crate::util::atomic_write;
 use std::collections::BTreeMap;
@@ -17,6 +18,7 @@ pub const PREFIXES_DIR: &str = "prefixes";
 pub const RUNTIMES_DIR: &str = "runtimes";
 pub const APPS_DIR: &str = "apps";
 pub const LOGS_DIR: &str = "logs";
+pub const LOCKS_DIR: &str = "locks";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct InitReport {
@@ -99,6 +101,10 @@ impl Store {
         self.root.join(LOGS_DIR)
     }
 
+    pub fn locks_dir(&self) -> PathBuf {
+        self.root.join(LOCKS_DIR)
+    }
+
     pub fn runtime_dir(&self, id: &str) -> PathBuf {
         self.runtimes_dir().join(id)
     }
@@ -119,6 +125,76 @@ impl Store {
         self.apps_dir().join(format!("{id}.json"))
     }
 
+    fn try_lock_named(&self, name: &str, mode: LockMode) -> Result<Option<LockGuard>> {
+        let directory = self.locks_dir();
+        match fs::symlink_metadata(&directory) {
+            Ok(metadata) => {
+                if metadata.file_type().is_symlink() || !metadata.file_type().is_dir() {
+                    return Err(Error::new(format!(
+                        "{} : répertoire de verrous invalide",
+                        directory.display()
+                    )));
+                }
+            }
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+                fs::create_dir_all(&directory).map_err(|error| {
+                    Error::io(format!("création de {}", directory.display()), error)
+                })?;
+            }
+            Err(error) => {
+                return Err(Error::io(
+                    format!("inspection de {}", directory.display()),
+                    error,
+                ))
+            }
+        }
+        LockGuard::try_acquire(&directory.join(format!("{name}.lock")), mode)
+    }
+
+    pub fn try_lock_state(&self, mode: LockMode) -> Result<Option<LockGuard>> {
+        self.try_lock_named("state", mode)
+    }
+
+    pub fn lock_state(&self, mode: LockMode) -> Result<LockGuard> {
+        self.try_lock_state(mode)?.ok_or_else(|| {
+            Error::new("une autre opération WCE est en cours (verrou d'état occupé)")
+        })
+    }
+
+    pub fn try_lock_app(&self, id: &str, mode: LockMode) -> Result<Option<LockGuard>> {
+        if !valid_id(id) {
+            return Err(Error::new(format!(
+                "identifiant d'application invalide '{id}'"
+            )));
+        }
+        self.try_lock_named(&format!("app-{id}"), mode)
+    }
+
+    pub fn lock_app(&self, id: &str, mode: LockMode) -> Result<LockGuard> {
+        self.try_lock_app(id, mode)?.ok_or_else(|| {
+            Error::new(format!(
+                "application '{id}' utilisée par une autre opération WCE"
+            ))
+        })
+    }
+
+    pub fn try_lock_runtime(&self, id: &str, mode: LockMode) -> Result<Option<LockGuard>> {
+        if !valid_id(id) {
+            return Err(Error::new(format!(
+                "identifiant de runtime invalide '{id}'"
+            )));
+        }
+        self.try_lock_named(&format!("runtime-{id}"), mode)
+    }
+
+    pub fn lock_runtime(&self, id: &str, mode: LockMode) -> Result<LockGuard> {
+        self.try_lock_runtime(id, mode)?.ok_or_else(|| {
+            Error::new(format!(
+                "runtime '{id}' utilisé par une autre opération WCE"
+            ))
+        })
+    }
+
     pub fn init(&self) -> Result<InitReport> {
         fs::create_dir_all(&self.root).map_err(|error| {
             Error::io(
@@ -134,7 +210,7 @@ impl Store {
                 self.root.display()
             )));
         }
-        for name in [RUNTIMES_DIR, PREFIXES_DIR, APPS_DIR, LOGS_DIR] {
+        for name in [RUNTIMES_DIR, PREFIXES_DIR, APPS_DIR, LOGS_DIR, LOCKS_DIR] {
             let path = self.root.join(name);
             match fs::symlink_metadata(&path) {
                 Ok(metadata) => {
@@ -158,6 +234,7 @@ impl Store {
                 }
             }
         }
+        let _state_lock = self.lock_state(LockMode::Exclusive)?;
         let config_path = self.config_path();
         let created_config = match fs::symlink_metadata(&config_path) {
             Ok(metadata) => {
@@ -353,12 +430,10 @@ impl Store {
                     name
                 )));
             }
-            let record = self.load_app(id)?.ok_or_else(|| {
-                Error::new(format!(
-                    "enregistrement d'application introuvable : {}",
-                    name
-                ))
-            })?;
+            let Some(record) = self.load_app(id)? else {
+                // Enregistrement supprimé concurremment entre le parcours et la lecture.
+                continue;
+            };
             records.push(record);
         }
         records.sort_by(|left, right| left.id.cmp(&right.id));
