@@ -1,12 +1,12 @@
 # S0 — Qualification de la base du premier ArchiOS
 
-**Date :** 31 décembre 2026. **Statut :** protocole préparatoire ; aucun essai Fedora/KWin ni ISO ArchiOS réalisé dans cette PR.
+**Date :** 31 décembre 2026. **Statut :** protocole préparatoire ; **préqualification S0-11/S0-12 partielle en conteneur Fedora 45** réalisée (espace utilisateur + Xvfb, voir [S0-fedora45-runtime-container.md](S0-fedora45-runtime-container.md)) ; aucun boot UEFI, KWin/Wayland, rpm-ostree ni ISO ArchiOS construit dans cette PR.
 
 ## But
 
 Construire d'abord un système de laboratoire **x86-64 UEFI** à partir de **Fedora Kinoite 45 + KDE Plasma/KWin/Wayland**, sans fork de noyau. openKylin 3.0 SP1 est la base concurrente, Ubuntu 26.04 LTS la référence matérielle de repli. ARM64 est reporté. La décision finale dépend de mesures, non de la seule recherche documentaire.
 
-Sources projet : [ADR-0001](../architecture/ADR-0001-architecture-systeme.md), [R0.7](https://github.com/bozz33/ArchiOS/blob/recherche/recherche/R0.7/WCE_Recherche_R0.7_Socle_Linux_Securite_Mises_a_jour_2026-12-28.md), [WCE W1.2](../wce/ETAT_AVANCEMENT_2026-12-31.md).
+Sources projet : [ADR-0001](ADR-0001-architecture-systeme.md), [R0.7](https://github.com/bozz33/ArchiOS/blob/recherche/recherche/R0.7/WCE_Recherche_R0.7_Socle_Linux_Securite_Mises_a_jour_2026-12-28.md), [WCE W1.2](../wce/ETAT_AVANCEMENT_2026-12-31.md), [Preuve W1.1 Wine 11.0](../wce/W1.1-WINE-11.0.md).
 
 ## Préparation des images
 
@@ -14,6 +14,22 @@ Sources projet : [ADR-0001](../architecture/ADR-0001-architecture-systeme.md), [
 2. Enregistrer URL d'origine, nom, version, date de build, taille, SHA-256 et, si disponible, signature GPG vérifiée avec clé récupérée indépendamment. Un SHA téléchargé du même serveur n'est **pas** une authentification.
 3. N'ajouter ni ISO Fedora modifiée ni binaire tiers ni identifiants/secrets au dépôt. Conserver les artefacts volumineux dans le laboratoire et ne publier que les manifestes et traces expurgés.
 4. Épingler QEMU/OVMF, CPU, RAM, disque, contrôleur graphique virtuel, réseau, firmware, kernel, Mesa, KWin, rpm-ostree ; ne pas comparer deux systèmes avec des configurations différentes.
+
+### Référence d'image Fedora Kinoite 45 pour le laboratoire (S0-01 en préparation)
+
+| Élément | Valeur relevée le 2026-12-31 |
+|---|---|
+| Image | `Fedora-Kinoite-Installer-45-1.4.x86_64.iso` |
+| Compose | `Fedora-45-20261028.1` |
+| URL | `https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Kinoite/x86_64/iso/Fedora-Kinoite-Installer-45-1.4.x86_64.iso` |
+| Taille | 3 671 287 808 octets |
+| SHA-256 officiel | `85a5fb08291c79d33b074126e9f7f2a8e79730a0782903bb590e8f8b4cf881e5` |
+| Somme signée | `Fedora-Kinoite-45-1.4-x86_64-CHECKSUM` (PGP, même serveur) |
+
+La présence de l'image et la somme SHA-256 officielle sont établies à partir du fichier `CHECKSUM` du
+dépôt Fedora. **La signature PGP de ce fichier n'a pas encore été vérifiée avec une clé Fedora
+récupérée indépendamment, et l'ISO n'a pas encore été bootée en VM UEFI** : S0-01/S0-02 restent à
+clore avec ces preuves.
 
 ## Matrice d'admission S0 (état initial : non testé)
 
@@ -34,6 +50,12 @@ Sources projet : [ADR-0001](../architecture/ADR-0001-architecture-systeme.md), [
 
 **Admission S0 :** S0-01 à S0-08 documentés sans échec bloquant. **S1 / WCE :** S0-09 à S0-12 qualifiés ensuite. Échec = rapport FAIL et blocage, pas affirmation de succès.
 
+**Préqualification conteneur du 2026-12-31 :** dans `fedora:45` (conteneur, pas Kinoite/Plasma),
+les 17 `system_dependencies` du runtime Wine 11 sont résolues en `/lib64`, le contrôleur WCE
+importe/vérifie le runtime et 7-Zip 26.02 y est installé, exercé et retiré avec succès. S0-11 et
+S0-12 restent **partiels** tant qu'ils ne sont pas rejoués en VM UEFI sous KDE Plasma/KWin/Wayland
+et depuis le menu Plasma. Détails : [S0-fedora45-runtime-container.md](S0-fedora45-runtime-container.md).
+
 ## Prévention des dommages
 
 - Utiliser uniquement une VM et un disque virtuel de test ; ne jamais installer sur un disque de l'hôte.
@@ -42,9 +64,14 @@ Sources projet : [ADR-0001](../architecture/ADR-0001-architecture-systeme.md), [
 - Ne pas mélanger un Wine compilé pour Debian avec les bibliothèques système Fedora sans réévaluation de l'ABI et des dépendances.
 - Ne pas installer le runtime WCE dans `/usr` sans contrat d'upgrade/réversibilité ; préférer store de runtimes versionnés.
 
-## W1.1 — Dépendance externe à cette PR
+## W1.1 — prérequis déjà fusionné
 
-Les commits locaux déclarés `279d409` (manifeste v2) et `99ac247` (Wine 11 réel / 7-Zip) **n'ont pas encore été poussés** lors de la préparation S0. Cette PR **ne prétend pas les fusionner**. Leur branche doit être poussée depuis l'ordinateur local, puis revue, testée et fusionnée indépendamment.
+W1.1 (manifeste v2, runtime Wine 11.0 réel et qualification 7-Zip 26.02) a été poussé, validé par la CI
+Linux/Windows et **fusionné sur `main` via la PR #3** (commit `3eeff21`). La
+[preuve W1.1](../wce/W1.1-WINE-11.0.md) reste circonscrite à un conteneur Debian trixie/Xvfb et ne
+qualifie **pas** Fedora : les 17 dépendances système déclarées dans le manifeste doivent être
+vérifiées sous Fedora 45 (présence, ABI, chargement effectif), ce qui relève des gates S0-09,
+S0-11 et S0-12.
 
 ## Livrable suivant
 
