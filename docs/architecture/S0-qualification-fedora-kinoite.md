@@ -1,0 +1,51 @@
+# S0 — Qualification de la base du premier ArchiOS
+
+**Date :** 31 décembre 2026. **Statut :** protocole préparatoire ; aucun essai Fedora/KWin ni ISO ArchiOS réalisé dans cette PR.
+
+## But
+
+Construire d'abord un système de laboratoire **x86-64 UEFI** à partir de **Fedora Kinoite 45 + KDE Plasma/KWin/Wayland**, sans fork de noyau. openKylin 3.0 SP1 est la base concurrente, Ubuntu 26.04 LTS la référence matérielle de repli. ARM64 est reporté. La décision finale dépend de mesures, non de la seule recherche documentaire.
+
+Sources projet : [ADR-0001](../architecture/ADR-0001-architecture-systeme.md), [R0.7](https://github.com/bozz33/ArchiOS/blob/recherche/recherche/R0.7/WCE_Recherche_R0.7_Socle_Linux_Securite_Mises_a_jour_2026-12-28.md), [WCE W1.2](../wce/ETAT_AVANCEMENT_2026-12-31.md).
+
+## Préparation des images
+
+1. Choisir les images **x86-64** officielles et leurs éditions exactes. Télécharger depuis le distributeur, sans miroir inconnu.
+2. Enregistrer URL d'origine, nom, version, date de build, taille, SHA-256 et, si disponible, signature GPG vérifiée avec clé récupérée indépendamment. Un SHA téléchargé du même serveur n'est **pas** une authentification.
+3. N'ajouter ni ISO Fedora modifiée ni binaire tiers ni identifiants/secrets au dépôt. Conserver les artefacts volumineux dans le laboratoire et ne publier que les manifestes et traces expurgés.
+4. Épingler QEMU/OVMF, CPU, RAM, disque, contrôleur graphique virtuel, réseau, firmware, kernel, Mesa, KWin, rpm-ostree ; ne pas comparer deux systèmes avec des configurations différentes.
+
+## Matrice d'admission S0 (état initial : non testé)
+
+| ID | Vérification | Preuve exigée |
+|---|---|---|
+| S0-01 | Provenance de l'image x86-64 et empreinte | Image, signature / limites, version, SHA-256 |
+| S0-02 | Boot UEFI en VM vierge | Journal, capture et version OVMF |
+| S0-03 | Installation sur disque virtuel vierge | Logs, partitions et redémarrage |
+| S0-04 | Session KDE Plasma / KWin Wayland | Variables de session, versions et capture |
+| S0-05 | Audio, réseau, fichiers, clavier AZERTY, HiDPI | Scénarios et résultats PASS/FAIL |
+| S0-06 | Mise à jour OSTree/rpm-ostree puis redémarrage | Déploiements avant/après et logs |
+| S0-07 | Retour au déploiement précédent | Version, sauvegarde des fichiers et contrôle de rollback |
+| S0-08 | Persistance /home, /var et préfixes WCE simulés | Fichiers SHA-256 inchangés |
+| S0-09 | Exposition de NTSYNC / GPU / Vulkan | Inventaire réel, sans déduire fonctionnement de la présence |
+| S0-10 | Contrôle droits, confinement et journaux | Tests négatifs pour chemins, sockets, permissions |
+| S0-11 | Wine 11 x64 en environnement Fedora | Lancement `wine cmd /c echo` et intégrité |
+| S0-12 | 7-Zip 26.02 via WCE, CLI, puis depuis Plasma | Installer, créer/extraire, hash, fermeture, relance |
+
+**Admission S0 :** S0-01 à S0-08 documentés sans échec bloquant. **S1 / WCE :** S0-09 à S0-12 qualifiés ensuite. Échec = rapport FAIL et blocage, pas affirmation de succès.
+
+## Prévention des dommages
+
+- Utiliser uniquement une VM et un disque virtuel de test ; ne jamais installer sur un disque de l'hôte.
+- Vérifier snapshots et sauvegardes avant tests destructifs ; ne pas supposer qu'un rollback système restaure `/home` ou le firmware.
+- Ne désactiver ni Secure Boot ni protections LSM pour forcer un test ; déclarer le profil non qualifié et rechercher la cause.
+- Ne pas mélanger un Wine compilé pour Debian avec les bibliothèques système Fedora sans réévaluation de l'ABI et des dépendances.
+- Ne pas installer le runtime WCE dans `/usr` sans contrat d'upgrade/réversibilité ; préférer store de runtimes versionnés.
+
+## W1.1 — Dépendance externe à cette PR
+
+Les commits locaux déclarés `279d409` (manifeste v2) et `99ac247` (Wine 11 réel / 7-Zip) **n'ont pas encore été poussés** lors de la préparation S0. Cette PR **ne prétend pas les fusionner**. Leur branche doit être poussée depuis l'ordinateur local, puis revue, testée et fusionnée indépendamment.
+
+## Livrable suivant
+
+Après qualification S0, produire un script de construction de l'image S1, un manifeste de dépendances figées, une vérification SHA-256 et un protocole de démarrage/rollback en VM. Une documentation seule ne constitue pas une image ArchiOS.
