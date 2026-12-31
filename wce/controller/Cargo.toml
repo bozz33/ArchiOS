@@ -1,0 +1,17 @@
+[package]
+name = "wce-controller"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "WCE Controller — gestion des runtimes, préfixes et applications Windows pour ArchiOS"
+publish = false
+
+[lib]
+name = "wce_controller"
+path = "src/lib.rs"
+
+[[bin]]
+name = "wce"
+path = "src/main.rs"
+
+[dependencies]
