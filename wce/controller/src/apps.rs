@@ -129,6 +129,7 @@ pub struct InstallOptions {
     pub wine_runtime: Option<String>,
     pub allow_experimental: bool,
     pub reuse_prefix: bool,
+    pub installer_args: Vec<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -232,6 +233,11 @@ pub fn install(store: &Store, installer: &Path, options: &InstallOptions) -> Res
     };
     if let Some(executable) = &options.executable {
         validate_executable(executable)?;
+    }
+    for argument in &options.installer_args {
+        if argument.contains('\0') {
+            return Err(Error::new("argument d'installateur invalide"));
+        }
     }
     let config = store.load_config()?;
     let runtime_id = match &options.wine_runtime {
@@ -337,12 +343,17 @@ pub fn install(store: &Store, installer: &Path, options: &InstallOptions) -> Res
             ("installer_sha256", Json::Str(probe.sha256.clone())),
             ("runtime", Json::Str(runtime_id.clone())),
             ("reuse_prefix", Json::Bool(options.reuse_prefix)),
+            (
+                "installer_argc",
+                Json::Int(options.installer_args.len() as i64),
+            ),
         ]),
     )?;
     store.save_app(&record)?;
 
     let status = Command::new(&entrypoint)
         .arg(&probe.path)
+        .args(&options.installer_args)
         .env("WINEPREFIX", &prefix)
         .env("WINEARCH", "win64")
         .status();

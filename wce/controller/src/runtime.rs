@@ -5,7 +5,9 @@ use crate::error::{Error, Result};
 use crate::ids::valid_id;
 use crate::json::Json;
 use crate::lock::LockMode;
-use crate::manifest::{load_manifest, Qualification, RuntimeKind, RuntimeSpec};
+use crate::manifest::{
+    load_manifest, resolve_link_target, EntryKind, Qualification, RuntimeKind, RuntimeSpec,
+};
 use crate::sha256::sha256_file;
 use crate::store::{RuntimeRecord, Store};
 use crate::util::{atomic_write, now_unix, sync_dir, unique_nonce};
@@ -18,6 +20,7 @@ pub struct ImportOutcome {
     pub id: String,
     pub kind: RuntimeKind,
     pub files: usize,
+    pub symlinks: usize,
     pub bytes: u64,
 }
 
@@ -25,6 +28,7 @@ pub struct ImportOutcome {
 pub struct VerifyReport {
     pub id: String,
     pub files: usize,
+    pub symlinks: usize,
     pub bytes: u64,
 }
 
@@ -204,8 +208,22 @@ pub fn import(
         .map_err(|error| Error::io(format!("création de {}", tree.display()), error))?;
 
     let mut total_bytes = 0u64;
-    let mut count = 0usize;
-    for file in &spec.files {
+    let mut file_count = 0usize;
+    #[cfg(unix)]
+    let mut symlink_count = 0usize;
+    #[cfg(not(unix))]
+    let symlink_count = 0usize;
+    for file in spec
+        .files
+        .iter()
+        .filter(|file| file.kind == EntryKind::File)
+    {
+        let expected_sha = file.sha256.as_deref().ok_or_else(|| {
+            Error::new(format!(
+                "runtime '{}' : empreinte absente pour '{}'",
+                spec.id, file.path
+            ))
+        })?;
         let source = resolve_source_file(&canonical_root, &file.path)?;
         let source_metadata = fs::metadata(&source)
             .map_err(|error| Error::io(format!("inspection de '{}'", file.path), error))?;
@@ -234,6 +252,13 @@ pub fn import(
                 error,
             )
         })?;
+        #[cfg(unix)]
+        if let Some(mode) = file.mode {
+            use std::os::unix::fs::PermissionsExt;
+            fs::set_permissions(&destination, fs::Permissions::from_mode(mode)).map_err(
+                |error| Error::io(format!("application du mode de '{}'", file.path), error),
+            )?;
+        }
         let copied_metadata = fs::metadata(&destination)
             .map_err(|error| Error::io(format!("inspection de '{}'", file.path), error))?;
         if let Some(expected) = file.size {
@@ -248,10 +273,10 @@ pub fn import(
         }
         let digest = sha256_file(&destination)
             .map_err(|error| Error::io(format!("empreinte de la copie '{}'", file.path), error))?;
-        if digest != file.sha256 {
+        if digest != expected_sha {
             return Err(Error::new(format!(
                 "source '{}' : empreinte SHA-256 divergente (attendu {}, obtenu {})",
-                file.path, file.sha256, digest
+                file.path, expected_sha, digest
             )));
         }
         // Windows exige un accès en écriture pour FlushFileBuffers (sync_all).
@@ -263,7 +288,66 @@ pub fn import(
             .sync_all()
             .map_err(|error| Error::io(format!("synchronisation de '{}'", file.path), error))?;
         total_bytes += copied_metadata.len();
-        count += 1;
+        file_count += 1;
+    }
+
+    #[cfg(unix)]
+    {
+        let canonical_tree = fs::canonicalize(&tree)
+            .map_err(|error| Error::io(format!("résolution de {}", tree.display()), error))?;
+        for file in spec
+            .files
+            .iter()
+            .filter(|file| file.kind == EntryKind::Symlink)
+        {
+            let target = file.target.as_deref().ok_or_else(|| {
+                Error::new(format!(
+                    "runtime '{}' : cible absente pour le lien '{}'",
+                    spec.id, file.path
+                ))
+            })?;
+            let destination = join_relative(&tree, &file.path);
+            if let Some(parent) = destination.parent() {
+                fs::create_dir_all(parent).map_err(|error| {
+                    Error::io(
+                        format!("création du répertoire {}", parent.display()),
+                        error,
+                    )
+                })?;
+            }
+            std::os::unix::fs::symlink(target, &destination)
+                .map_err(|error| Error::io(format!("création du lien '{}'", file.path), error))?;
+            let resolved_relative = resolve_link_target(&file.path, target)?;
+            let resolved_path = join_relative(&tree, &resolved_relative);
+            fs::metadata(&resolved_path).map_err(|error| {
+                Error::io(format!("cible du lien '{}' invalide", file.path), error)
+            })?;
+            let canonical_target = fs::canonicalize(&resolved_path).map_err(|error| {
+                Error::io(
+                    format!("résolution de la cible du lien '{}'", file.path),
+                    error,
+                )
+            })?;
+            if !canonical_target.starts_with(&canonical_tree) {
+                return Err(Error::new(format!(
+                    "lien symbolique '{}' : cible hors du runtime",
+                    file.path
+                )));
+            }
+            symlink_count += 1;
+        }
+    }
+    #[cfg(not(unix))]
+    {
+        if spec
+            .files
+            .iter()
+            .any(|file| file.kind == EntryKind::Symlink)
+        {
+            return Err(Error::new(
+                "runtime avec liens symboliques : import non pris en charge sur cet hôte",
+            ));
+        }
     }
 
     let record = RuntimeRecord {
@@ -288,12 +372,45 @@ pub fn import(
     Ok(ImportOutcome {
         id: spec.id,
         kind: spec.kind,
-        files: count,
+        files: file_count,
+        symlinks: symlink_count,
         bytes: total_bytes,
     })
 }
 
-fn collect_tree(root: &Path, current: &Path, output: &mut BTreeMap<String, PathBuf>) -> Result<()> {
+fn relative_path(root: &Path, path: &Path) -> Result<String> {
+    let relative = path
+        .strip_prefix(root)
+        .map_err(|_| Error::new(format!("chemin hors du runtime : {}", path.display())))?;
+    let mut segments = Vec::new();
+    for component in relative.components() {
+        match component {
+            Component::Normal(segment) => {
+                let segment = segment.to_str().ok_or_else(|| {
+                    Error::new(format!(
+                        "nom de fichier non UTF-8 dans le runtime : {}",
+                        path.display()
+                    ))
+                })?;
+                segments.push(segment.to_string());
+            }
+            _ => {
+                return Err(Error::new(format!(
+                    "composante de chemin inattendue : {}",
+                    path.display()
+                )))
+            }
+        }
+    }
+    Ok(segments.join("/"))
+}
+
+fn collect_tree(
+    root: &Path,
+    current: &Path,
+    files: &mut BTreeMap<String, PathBuf>,
+    symlinks: &mut BTreeMap<String, PathBuf>,
+) -> Result<()> {
     let mut entries = Vec::new();
     let directory = fs::read_dir(current)
         .map_err(|error| Error::io(format!("lecture de {}", current.display()), error))?;
@@ -307,38 +424,13 @@ fn collect_tree(root: &Path, current: &Path, output: &mut BTreeMap<String, PathB
             .map_err(|error| Error::io(format!("inspection de {}", path.display()), error))?;
         let file_type = metadata.file_type();
         if file_type.is_symlink() {
-            return Err(Error::new(format!(
-                "lien symbolique refusé dans le runtime : {}",
-                path.display()
-            )));
-        }
-        if file_type.is_dir() {
-            collect_tree(root, &path, output)?;
+            let relative = relative_path(root, &path)?;
+            symlinks.insert(relative, path);
+        } else if file_type.is_dir() {
+            collect_tree(root, &path, files, symlinks)?;
         } else if file_type.is_file() {
-            let relative = path
-                .strip_prefix(root)
-                .map_err(|_| Error::new(format!("chemin hors du runtime : {}", path.display())))?;
-            let mut segments = Vec::new();
-            for component in relative.components() {
-                match component {
-                    Component::Normal(segment) => {
-                        let segment = segment.to_str().ok_or_else(|| {
-                            Error::new(format!(
-                                "nom de fichier non UTF-8 dans le runtime : {}",
-                                path.display()
-                            ))
-                        })?;
-                        segments.push(segment.to_string());
-                    }
-                    _ => {
-                        return Err(Error::new(format!(
-                            "composante de chemin inattendue : {}",
-                            path.display()
-                        )))
-                    }
-                }
-            }
-            output.insert(segments.join("/"), path);
+            let relative = relative_path(root, &path)?;
+            files.insert(relative, path);
         } else {
             return Err(Error::new(format!(
                 "type de fichier non pris en charge dans le runtime : {}",
@@ -375,18 +467,39 @@ pub(crate) fn verify_locked(store: &Store, id: &str) -> Result<VerifyReport> {
             tree.display()
         )));
     }
-    let mut actual = BTreeMap::new();
-    collect_tree(&tree, &tree, &mut actual)?;
-    let expected: BTreeSet<&str> = record
+    let mut actual_files = BTreeMap::new();
+    let mut actual_symlinks = BTreeMap::new();
+    collect_tree(&tree, &tree, &mut actual_files, &mut actual_symlinks)?;
+    let expected_files: BTreeSet<&str> = record
         .spec
         .files
         .iter()
+        .filter(|file| file.kind == EntryKind::File)
+        .map(|file| file.path.as_str())
+        .collect();
+    let expected_symlinks: BTreeSet<&str> = record
+        .spec
+        .files
+        .iter()
+        .filter(|file| file.kind == EntryKind::Symlink)
         .map(|file| file.path.as_str())
         .collect();
     let mut verified_bytes = 0u64;
-    for file in &record.spec.files {
-        let path = actual.get(&file.path).ok_or_else(|| {
+    let mut verified_files = 0usize;
+    for file in record
+        .spec
+        .files
+        .iter()
+        .filter(|file| file.kind == EntryKind::File)
+    {
+        let path = actual_files.get(&file.path).ok_or_else(|| {
             Error::new(format!("runtime '{id}' : fichier manquant '{}'", file.path))
+        })?;
+        let expected_sha = file.sha256.as_deref().ok_or_else(|| {
+            Error::new(format!(
+                "runtime '{id}' : empreinte absente pour '{}'",
+                file.path
+            ))
         })?;
         let metadata = fs::symlink_metadata(path)
             .map_err(|error| Error::io(format!("inspection de '{}'", file.path), error))?;
@@ -400,20 +513,92 @@ pub(crate) fn verify_locked(store: &Store, id: &str) -> Result<VerifyReport> {
                 )));
             }
         }
+        #[cfg(unix)]
+        if let Some(mode) = file.mode {
+            use std::os::unix::fs::PermissionsExt;
+            if metadata.permissions().mode() & 0o777 != mode & 0o777 {
+                return Err(Error::new(format!(
+                    "runtime '{id}' : mode de '{}' divergent",
+                    file.path
+                )));
+            }
+        }
         let digest = sha256_file(path)
             .map_err(|error| Error::io(format!("empreinte de '{}'", file.path), error))?;
-        if digest != file.sha256 {
+        if digest != expected_sha {
             return Err(Error::new(format!(
                 "runtime '{id}' : empreinte de '{}' divergente",
                 file.path
             )));
         }
         verified_bytes += metadata.len();
+        verified_files += 1;
     }
-    for extra in actual.keys() {
-        if !expected.contains(extra.as_str()) {
+    let canonical_tree = fs::canonicalize(&tree)
+        .map_err(|error| Error::io(format!("résolution de {}", tree.display()), error))?;
+    let mut verified_symlinks = 0usize;
+    for file in record
+        .spec
+        .files
+        .iter()
+        .filter(|file| file.kind == EntryKind::Symlink)
+    {
+        let path = actual_symlinks.get(&file.path).ok_or_else(|| {
+            Error::new(format!(
+                "runtime '{id}' : lien symbolique manquant '{}'",
+                file.path
+            ))
+        })?;
+        let target = fs::read_link(path)
+            .map_err(|error| Error::io(format!("lecture du lien '{}'", file.path), error))?;
+        let target = target.to_str().ok_or_else(|| {
+            Error::new(format!(
+                "runtime '{id}' : cible de lien non UTF-8 '{}'",
+                file.path
+            ))
+        })?;
+        if Some(target) != file.target.as_deref() {
+            return Err(Error::new(format!(
+                "runtime '{id}' : cible du lien '{}' divergente",
+                file.path
+            )));
+        }
+        let resolved_relative = resolve_link_target(&file.path, target)?;
+        let resolved_path = join_relative(&tree, &resolved_relative);
+        let metadata = fs::metadata(&resolved_path)
+            .map_err(|error| Error::io(format!("cible du lien '{}' invalide", file.path), error))?;
+        if !metadata.is_file() && !metadata.is_dir() {
+            return Err(Error::new(format!(
+                "runtime '{id}' : cible du lien '{}' invalide",
+                file.path
+            )));
+        }
+        let canonical_target = fs::canonicalize(&resolved_path).map_err(|error| {
+            Error::io(
+                format!("résolution de la cible du lien '{}'", file.path),
+                error,
+            )
+        })?;
+        if !canonical_target.starts_with(&canonical_tree) {
+            return Err(Error::new(format!(
+                "runtime '{id}' : cible du lien '{}' hors du runtime",
+                file.path
+            )));
+        }
+        verified_symlinks += 1;
+    }
+    for extra in actual_files.keys() {
+        if !expected_files.contains(extra.as_str()) {
             return Err(Error::new(format!(
                 "runtime '{id}' : fichier inattendu '{}'",
+                extra
+            )));
+        }
+    }
+    for extra in actual_symlinks.keys() {
+        if !expected_symlinks.contains(extra.as_str()) {
+            return Err(Error::new(format!(
+                "runtime '{id}' : lien symbolique inattendu '{}'",
                 extra
             )));
         }
@@ -423,7 +608,8 @@ pub(crate) fn verify_locked(store: &Store, id: &str) -> Result<VerifyReport> {
     }
     Ok(VerifyReport {
         id: id.to_string(),
-        files: record.spec.files.len(),
+        files: verified_files,
+        symlinks: verified_symlinks,
         bytes: verified_bytes,
     })
 }
@@ -531,7 +717,13 @@ pub fn verify_entrypoint(store: &Store, record: &RuntimeRecord) -> Result<()> {
             error,
         )
     })?;
-    if digest != spec.sha256 {
+    let expected_sha = spec.sha256.as_deref().ok_or_else(|| {
+        Error::new(format!(
+            "runtime '{}' : empreinte absente pour l'entrypoint",
+            record.spec.id
+        ))
+    })?;
+    if digest != expected_sha {
         return Err(Error::new(format!(
             "runtime '{}' : empreinte de l'entrypoint divergente",
             record.spec.id

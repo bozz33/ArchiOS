@@ -612,6 +612,8 @@ fn install_run_list_remove_end_to_end() {
             "--executable",
             r"C:\Program Files\7-Zip\7zFM.exe",
             "--json",
+            "--",
+            "/S",
         ],
         &[("WCE_FAKE_TRACE", trace.to_str().unwrap())],
     );
@@ -630,6 +632,7 @@ fn install_run_list_remove_end_to_end() {
     assert!(trace_text.contains(&format!("WINEPREFIX={}", prefix.display())));
     assert!(trace_text.contains("WINEARCH=win64"));
     assert!(trace_text.contains(&format!("ARG={}", installer.display())));
+    assert!(trace_text.contains("ARG=/S"));
 
     let output = sandbox.wce_env(
         &["install", installer.to_str().unwrap(), "--id", "7zip"],
@@ -941,6 +944,145 @@ fn recover_cleans_staging_and_reports_prefix_anomalies() {
         let event = Json::parse(line).unwrap();
         event.get("event").and_then(Json::as_str) == Some("recover")
     }));
+}
+
+#[test]
+fn runtime_manifest_generates_imports_and_verifies_tree() {
+    let sandbox = Sandbox::new("manifest-gen");
+    init(&sandbox);
+    let tree = sandbox.fixtures.join("wine-runtime-tree");
+    fs::create_dir_all(tree.join("bin")).unwrap();
+    fs::create_dir_all(tree.join("lib").join("wine")).unwrap();
+    let entrypoint = tree.join("bin").join("wine");
+    fs::write(&entrypoint, FAKE_WINE).unwrap();
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        fs::set_permissions(&entrypoint, fs::Permissions::from_mode(0o755)).unwrap();
+        std::os::unix::fs::symlink("data.bin", tree.join("lib").join("wine").join("link.bin"))
+            .unwrap();
+    }
+    fs::write(tree.join("lib").join("wine").join("data.bin"), b"donnees").unwrap();
+
+    let manifest = sandbox.fixtures.join("generated-manifest.json");
+    let source_sha = "a".repeat(64);
+    let output = sandbox.wce(&[
+        "runtime",
+        "manifest",
+        tree.to_str().unwrap(),
+        "--id",
+        "wine-tree-test",
+        "--kind",
+        "wine",
+        "--version",
+        "11.0",
+        "--license",
+        "LGPL-2.1-or-later",
+        "--source",
+        "https://example.invalid/wine-11.0.tar.xz",
+        "--source-sha256",
+        &source_sha,
+        "--qualification",
+        "qualified",
+        "--entrypoint",
+        "bin/wine",
+        "--architecture",
+        "x86_64",
+        "--system-lib",
+        "libc.so.6",
+        "--system-lib",
+        "libX11.so.6",
+        "--output",
+        manifest.to_str().unwrap(),
+    ]);
+    assert!(output.status.success(), "{}", stderr(&output));
+    let parsed = Json::parse(&fs::read_to_string(&manifest).unwrap()).unwrap();
+    assert_eq!(parsed.get("schema_version").and_then(Json::as_i64), Some(2));
+    let spec = &parsed.get("runtimes").and_then(Json::as_array).unwrap()[0];
+    assert_eq!(
+        spec.get("architecture").and_then(Json::as_str),
+        Some("x86_64")
+    );
+    assert_eq!(
+        spec.get("source_sha256").and_then(Json::as_str),
+        Some(source_sha.as_str())
+    );
+    assert_eq!(
+        spec.get("system_dependencies")
+            .and_then(Json::as_array)
+            .unwrap()
+            .len(),
+        2
+    );
+
+    let output = sandbox.wce(&[
+        "runtime",
+        "import",
+        manifest.to_str().unwrap(),
+        "--files-root",
+        tree.to_str().unwrap(),
+        "--json",
+    ]);
+    assert!(output.status.success(), "{}", stderr(&output));
+    let imported = json_stdout(&output);
+    assert_eq!(imported.get("files").and_then(Json::as_i64), Some(2));
+    #[cfg(unix)]
+    assert_eq!(imported.get("symlinks").and_then(Json::as_i64), Some(1));
+
+    #[cfg(unix)]
+    let installed_tree = sandbox
+        .data
+        .join("runtimes")
+        .join("wine-tree-test")
+        .join("tree");
+    #[cfg(unix)]
+    let installed_entrypoint = installed_tree.join("bin").join("wine");
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let mode = fs::metadata(&installed_entrypoint)
+            .unwrap()
+            .permissions()
+            .mode()
+            & 0o777;
+        assert_eq!(mode, 0o755);
+    }
+
+    let output = sandbox.wce(&["runtime", "verify", "wine-tree-test", "--json"]);
+    assert!(output.status.success(), "{}", stderr(&output));
+    let verified = json_stdout(&output);
+    assert_eq!(verified.get("files").and_then(Json::as_i64), Some(2));
+    #[cfg(unix)]
+    assert_eq!(verified.get("symlinks").and_then(Json::as_i64), Some(1));
+
+    let output = sandbox.wce(&["runtime", "select", "wine", "wine-tree-test"]);
+    assert!(output.status.success(), "{}", stderr(&output));
+    let output = sandbox.wce(&["doctor", "--json"]);
+    assert!(output.status.success(), "{}", stderr(&output));
+    assert_eq!(
+        check_status(&json_stdout(&output), "runtime.wine").as_deref(),
+        Some("pass")
+    );
+
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        fs::set_permissions(&installed_entrypoint, fs::Permissions::from_mode(0o644)).unwrap();
+        let output = sandbox.wce(&["runtime", "verify", "wine-tree-test"]);
+        assert!(!output.status.success());
+        assert!(stderr(&output).contains("mode"), "{}", stderr(&output));
+        fs::set_permissions(&installed_entrypoint, fs::Permissions::from_mode(0o755)).unwrap();
+        let link = installed_tree.join("lib").join("wine").join("link.bin");
+        fs::remove_file(&link).unwrap();
+        std::os::unix::fs::symlink("../../bin/wine", &link).unwrap();
+        let output = sandbox.wce(&["runtime", "verify", "wine-tree-test"]);
+        assert!(!output.status.success());
+        assert!(
+            stderr(&output).contains("cible du lien"),
+            "{}",
+            stderr(&output)
+        );
+    }
 }
 
 #[cfg(unix)]

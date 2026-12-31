@@ -11,6 +11,7 @@ pub mod json;
 pub mod lock;
 pub mod log;
 pub mod manifest;
+pub mod manifest_gen;
 pub mod recover;
 pub mod runtime;
 pub mod sha256;

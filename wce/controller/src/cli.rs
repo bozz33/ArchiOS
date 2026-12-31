@@ -5,11 +5,13 @@ use crate::doctor::{self, HostProbe};
 use crate::error::{Error, Result};
 use crate::json::Json;
 use crate::log::Logger;
-use crate::manifest::RuntimeKind;
+use crate::manifest::{Manifest, Qualification, RuntimeKind};
+use crate::manifest_gen;
 use crate::recover;
 use crate::runtime;
 use crate::store::Store;
-use std::path::PathBuf;
+use crate::util::atomic_write;
+use std::path::{Path, PathBuf};
 
 pub const USAGE: &str = "\
 wce — contrôleur WCE pour ArchiOS
@@ -24,12 +26,18 @@ Commandes :
   runtime import <manifeste> [--id <id>] [--files-root <répertoire>] [--json]
                                Importe et vérifie un runtime local
   runtime verify <id> [--json] Vérifie toutes les empreintes d'un runtime
+  runtime manifest <répertoire> --id <id> --kind <type> --version <v>
+          --license <licence> --source <url> [--source-sha256 <hex>]
+          [--qualification <q>] [--entrypoint <chemin>] [--architecture <arch>]
+          [--system-lib <nom>]... [--output <manifeste>]
+                               Génère un manifeste depuis une arborescence locale
   runtime select <type> <id> [--allow-experimental]
                                Sélectionne wine, dxvk ou vkd3d-proton
   runtime remove <id> [--force]
                                Supprime un runtime installé
   install <installateur.exe> [--id <id>] [--name <nom>] [--executable <chemin Windows>]
           [--wine-runtime <id>] [--allow-experimental] [--reuse-prefix] [--json]
+          [-- <arguments de l'installateur>]
   run <application> [--exe <chemin Windows>] [--allow-experimental] [-- <arguments>]
   list [--json]                Liste les applications enregistrées
   remove <application> [--purge] [--json]
@@ -224,13 +232,16 @@ fn cmd_doctor(store: &Store, args: &[String]) -> Result<i32> {
 
 fn cmd_runtime(store: &Store, args: &[String]) -> Result<i32> {
     let subcommand = args.first().ok_or_else(|| {
-        Error::usage("sous-commande runtime requise (list, import, verify, select, remove)")
+        Error::usage(
+            "sous-commande runtime requise (list, import, verify, manifest, select, remove)",
+        )
     })?;
     let rest = &args[1..];
     match subcommand.as_str() {
         "list" => runtime_list(store, rest),
         "import" => runtime_import(store, rest),
         "verify" => runtime_verify(store, rest),
+        "manifest" => runtime_manifest(store, rest),
         "select" => runtime_select(store, rest),
         "remove" => runtime_remove(store, rest),
         other => Err(Error::usage(format!(
@@ -316,6 +327,7 @@ fn runtime_import(store: &Store, args: &[String]) -> Result<i32> {
             ("id", Json::Str(outcome.id.clone())),
             ("kind", Json::Str(outcome.kind.as_str().to_string())),
             ("files", Json::Int(outcome.files as i64)),
+            ("symlinks", Json::Int(outcome.symlinks as i64)),
             ("bytes", Json::Int(outcome.bytes as i64)),
         ]),
     )?;
@@ -326,6 +338,7 @@ fn runtime_import(store: &Store, args: &[String]) -> Result<i32> {
                 ("id", Json::Str(outcome.id.clone())),
                 ("kind", Json::Str(outcome.kind.as_str().to_string())),
                 ("files", Json::Int(outcome.files as i64)),
+                ("symlinks", Json::Int(outcome.symlinks as i64)),
                 ("bytes", Json::Int(outcome.bytes as i64)),
                 ("verified", Json::Bool(true)),
             ])
@@ -333,9 +346,113 @@ fn runtime_import(store: &Store, args: &[String]) -> Result<i32> {
         );
     } else {
         println!(
-            "Runtime '{}' importé et vérifié : {} fichiers, {} octets.",
-            outcome.id, outcome.files, outcome.bytes
+            "Runtime '{}' importé et vérifié : {} fichiers, {} liens symboliques, {} octets.",
+            outcome.id, outcome.files, outcome.symlinks, outcome.bytes
         );
+    }
+    Ok(0)
+}
+
+fn runtime_manifest(store: &Store, args: &[String]) -> Result<i32> {
+    let _ = store;
+    let mut id: Option<String> = None;
+    let mut kind: Option<String> = None;
+    let mut version: Option<String> = None;
+    let mut license: Option<String> = None;
+    let mut source: Option<String> = None;
+    let mut source_sha256: Option<String> = None;
+    let mut qualification: Option<String> = None;
+    let mut entrypoint: Option<String> = None;
+    let mut architecture: Option<String> = None;
+    let mut system_dependencies: Vec<String> = Vec::new();
+    let mut output: Option<PathBuf> = None;
+    let mut json = false;
+    let mut positional: Vec<String> = Vec::new();
+    let mut index = 0;
+    while index < args.len() {
+        match args[index].as_str() {
+            "--id" => id = Some(take_value(args, &mut index, "--id")?),
+            "--kind" => kind = Some(take_value(args, &mut index, "--kind")?),
+            "--version" => version = Some(take_value(args, &mut index, "--version")?),
+            "--license" => license = Some(take_value(args, &mut index, "--license")?),
+            "--source" => source = Some(take_value(args, &mut index, "--source")?),
+            "--source-sha256" => {
+                source_sha256 = Some(take_value(args, &mut index, "--source-sha256")?)
+            }
+            "--qualification" => {
+                qualification = Some(take_value(args, &mut index, "--qualification")?)
+            }
+            "--entrypoint" => entrypoint = Some(take_value(args, &mut index, "--entrypoint")?),
+            "--architecture" => {
+                architecture = Some(take_value(args, &mut index, "--architecture")?)
+            }
+            "--system-lib" => {
+                system_dependencies.push(take_value(args, &mut index, "--system-lib")?)
+            }
+            "--output" => output = Some(PathBuf::from(take_value(args, &mut index, "--output")?)),
+            "--json" => json = true,
+            other if other.starts_with('-') => {
+                return Err(reject_unknown_option(other, "runtime manifest"))
+            }
+            other => positional.push(other.to_string()),
+        }
+        index += 1;
+    }
+    let _ = json;
+    let required = |value: Option<String>, flag: &str| -> Result<String> {
+        value.ok_or_else(|| Error::usage(format!("option requise pour runtime manifest : {flag}")))
+    };
+    let id = required(id, "--id")?;
+    let kind = RuntimeKind::parse(&required(kind, "--kind")?)?;
+    let version = required(version, "--version")?;
+    let license = required(license, "--license")?;
+    let source = required(source, "--source")?;
+    let qualification = match qualification {
+        Some(value) => Qualification::parse(&value)?,
+        None => Qualification::Experimental,
+    };
+    if positional.len() != 1 {
+        return Err(Error::usage(
+            "runtime manifest attend exactement un répertoire",
+        ));
+    }
+    let options = manifest_gen::GenerateOptions {
+        id,
+        kind,
+        version,
+        license,
+        source,
+        source_sha256,
+        qualification,
+        entrypoint,
+        architecture,
+        system_dependencies,
+    };
+    let spec = manifest_gen::generate_runtime(Path::new(&positional[0]), &options)?;
+    let file_count = spec.files.len();
+    let manifest = Manifest {
+        runtimes: vec![spec],
+    };
+    let mut text = manifest.to_json().to_string_pretty();
+    text.push('\n');
+    if let Some(output) = output {
+        let parent = output
+            .parent()
+            .filter(|parent| !parent.as_os_str().is_empty())
+            .unwrap_or_else(|| Path::new("."));
+        if !parent.is_dir() {
+            return Err(Error::new(format!(
+                "{} : répertoire parent inexistant",
+                parent.display()
+            )));
+        }
+        atomic_write(&output, text.as_bytes())?;
+        println!(
+            "Manifeste écrit : {} ({file_count} entrées).",
+            output.display()
+        );
+    } else {
+        print!("{text}");
     }
     Ok(0)
 }
@@ -365,6 +482,7 @@ fn runtime_verify(store: &Store, args: &[String]) -> Result<i32> {
         Json::obj([
             ("id", Json::Str(report.id.clone())),
             ("files", Json::Int(report.files as i64)),
+            ("symlinks", Json::Int(report.symlinks as i64)),
             ("bytes", Json::Int(report.bytes as i64)),
         ]),
     )?;
@@ -375,14 +493,15 @@ fn runtime_verify(store: &Store, args: &[String]) -> Result<i32> {
                 ("id", Json::Str(report.id.clone())),
                 ("ok", Json::Bool(true)),
                 ("files", Json::Int(report.files as i64)),
+                ("symlinks", Json::Int(report.symlinks as i64)),
                 ("bytes", Json::Int(report.bytes as i64)),
             ])
             .to_string_pretty()
         );
     } else {
         println!(
-            "OK : runtime '{}' vérifié ({} fichiers, {} octets).",
-            report.id, report.files, report.bytes
+            "OK : runtime '{}' vérifié ({} fichiers, {} liens symboliques, {} octets).",
+            report.id, report.files, report.symlinks, report.bytes
         );
     }
     Ok(0)
@@ -472,19 +591,27 @@ fn runtime_remove(store: &Store, args: &[String]) -> Result<i32> {
 }
 
 fn cmd_install(store: &Store, args: &[String]) -> Result<i32> {
-    let mut options = InstallOptions::default();
+    let split = args.iter().position(|argument| argument == "--");
+    let (head, tail): (&[String], &[String]) = match split {
+        Some(position) => (&args[..position], &args[position + 1..]),
+        None => (args, &[]),
+    };
+    let mut options = InstallOptions {
+        installer_args: tail.to_vec(),
+        ..InstallOptions::default()
+    };
     let mut json = false;
     let mut positional: Vec<String> = Vec::new();
     let mut index = 0;
-    while index < args.len() {
-        match args[index].as_str() {
-            "--id" => options.id = Some(take_value(args, &mut index, "--id")?),
-            "--name" => options.name = Some(take_value(args, &mut index, "--name")?),
+    while index < head.len() {
+        match head[index].as_str() {
+            "--id" => options.id = Some(take_value(head, &mut index, "--id")?),
+            "--name" => options.name = Some(take_value(head, &mut index, "--name")?),
             "--executable" => {
-                options.executable = Some(take_value(args, &mut index, "--executable")?)
+                options.executable = Some(take_value(head, &mut index, "--executable")?)
             }
             "--wine-runtime" => {
-                options.wine_runtime = Some(take_value(args, &mut index, "--wine-runtime")?)
+                options.wine_runtime = Some(take_value(head, &mut index, "--wine-runtime")?)
             }
             "--allow-experimental" => options.allow_experimental = true,
             "--reuse-prefix" => options.reuse_prefix = true,
