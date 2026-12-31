@@ -1,0 +1,89 @@
+--- a/dlls/ole32/ole2.c
++++ b/dlls/ole32/ole2.c
+@@ -778,7 +778,8 @@
+                  (p[16] & (8 | 16 | 64)) == 8;
+         TRACE("WCE transfer metadata flags=%lx physical=%d\n",p[16],result);
+         if (p[0]==3 && p[1]==112 && p[2]==1 && !p[3] && (p[16]&0x50)==0x50 &&
+-            GetEnvironmentVariableW(L"WCE_LAB_XDS_DIR",NULL,0)) lab_drag_title(title);
++            (GetEnvironmentVariableW(L"WCE_LAB_XDS_DIR",NULL,0) ||
++             GetEnvironmentVariableW(L"WCE_LAB_STAGE",NULL,0))) lab_drag_title(title);
+         GlobalUnlock(stg.hGlobal);
+     }
+     ReleaseStgMedium(&stg);
+@@ -838,7 +839,8 @@
+      */
+     SetCapture(hwndTrackWindow);
+     /* The compositor observes owner changes while the source has pointer focus. */
+-    if (lab_early && trackerInfo.physicalPreview && (dwOKEffect & DROPEFFECT_COPY))
++    if (lab_early && (trackerInfo.physicalPreview ||
++        (GetEnvironmentVariableW(L"WCE_LAB_STAGE",NULL,0) && !wcsncmp(lab_title,L"WCE:",4))) && (dwOKEffect & DROPEFFECT_COPY))
+     {
+         FORMATETC fmt = {CF_HDROP, NULL, DVASPECT_CONTENT, -1, TYMED_HGLOBAL};
+         trackerInfo.xdndQueried = TRUE;
+--- a/dlls/winex11.drv/event.c
++++ b/dlls/winex11.drv/event.c
+@@ -1944,10 +1944,15 @@
+ {
+     unsigned long serial, current, pending;
+     Atom offered;
++    char dir[64], name[256];
+ } gesture;
+ 
+ static void invalidate_offer( struct xdnd_source_state *src )
+ {
++    /* Only empty offers are removed here. A receiver may still be reading
++     * a published copy after Finished. The lab reaps it after verification. */
++    if (gesture.dir[0]) rmdir(gesture.dir);
++    gesture.dir[0] = gesture.name[0] = 0;
+     gesture.current = 0;
+     gesture.offered = None;
+     free( src->hdrop_data );
+@@ -2267,6 +2272,26 @@
+     else if (event->target == x11drv_atom(text_uri_list) && data->xdnd_src.target_win)
+     {
+         struct xdnd_source_state *src = &data->xdnd_src;
++        if (getenv("WCE_LAB_STAGE") && lab_name(src,gesture.name))
++        {
++            char uri[384];
++            if (!gesture.dir[0])
++            {
++                strcpy(gesture.dir,"/tmp/wce-zip-XXXXXX");
++                if (!mkdtemp(gesture.dir))
++                {
++                    gesture.dir[0]=0;
++                    rprop=None;
++                    goto reply;
++                }
++            }
++            snprintf(uri,sizeof(uri),"file://%s/%s\r\n",gesture.dir,gesture.name);
++            TRACE_(xdnd)("WCE staged URI generation=%lu dir=%s\n",gesture.current,gesture.dir);
++            XChangeProperty(display,event->requestor,rprop,event->target,8,PropModeReplace,
++                            (unsigned char *)uri,strlen(uri));
++            src->hdrop_requested=TRUE;
++            goto reply;
++        }
+         if (!src->hdrop_data && (!src->hdrop_requested || src->awaiting_finished) && src->tracker_hwnd)
+         {
+             TRACE_(xdnd)( "WCE request drop=%d\n", src->awaiting_finished );
+@@ -2469,6 +2494,21 @@
+         return DROPEFFECT_NONE;
+     }
+ 
++    /* OLE has returned DRAGDROP_S_DROP. Never query CF_HDROP for a
++     * virtual item while hovering, nor without a fresh preview. */
++    if (gesture.dir[0])
++    {
++        unsigned long generation = gesture.current;
++        TRACE_(xdnd)("WCE release generation=%lu\n",generation);
++        if (!src->hdrop_requested || !fetch_offer(data->display,src) ||
++            !lab_copy(src,gesture.dir,gesture.name))
++        {
++            if (gesture.current == generation) xdnd_source_reset(data->display,src,TRUE);
++            return DROPEFFECT_NONE;
++        }
++        TRACE_(xdnd)("WCE staged ready generation=%lu\n",generation);
++    }
++
+     if (getenv("WCE_INPUT_RELAY"))
+     {
+         XWindowAttributes attrs;
