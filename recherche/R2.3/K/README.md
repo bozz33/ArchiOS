@@ -40,3 +40,19 @@ Le modèle utilise une chaîne `content_id` arbitraire : le banc réel devra la 
 **R2.3-K / préparation : oracle testé ; aucune qualification graphique nouvelle ; patchs Wine 0015/0016 inchangés.**
 
 Références : [rapport J](../J/README.md), [tests de contrôle sur main](../../../../wce/tests/dnd/README.md).
+
+## Extension K1 — Garde des réponses tardives (31 décembre 2026)
+
+- `selection_gate.py` : modèle séparé de l'unicité du propriétaire XDND par affichage et d'une génération de propriété (`epoch`) qui augmente à chaque remplacement ou invalidation.
+- `test_selection_gate.py` : **13 tests additionnels**, dont six permutations exhaustives de l'ordre de livraison de trois réponses asynchrones (deux anciennes et une nouvelle).
+- **25 tests de référence réussis localement** : 12 tests du premier oracle et 13 tests additionnels.
+
+Exécution :
+
+```sh
+python -B -m unittest discover -s . -p 'test_*.py' -v
+```
+
+**Invariants supplémentaires** : aucune lecture de contenu pendant le survol ; une réponse n'est acceptée qu'une seule fois et uniquement si son jeton appartient à l'offre/génération/époque courante ; l'annulation ou le remplacement invalide les requêtes en attente ; les deux affichages restent isolés ; les réponses de contenu déjà sollicitées peuvent être validées après l'état FINISHED tant que la sélection n'a pas été libérée (modèle, pas garantie générale de X11).
+
+**Limites critiques :** Ce sont des tests déterministes de logique, sans threads physiques, sans interleavings noyau, sans trafic X11 réel, sans Wine et sans validation Mutter/KWin/wlroots. Le `content_id` est un identifiant symbolique, pas une preuve cryptographique. Le contrôleur du vrai pilote devra définir des propriétés de synchronisation explicites, les règles de possession par écran X11, les références sur `IDataObject` et la gestion des réponses réellement asynchrones. Aucune promotion dans `main` ni modification Wine n'est impliquée.
