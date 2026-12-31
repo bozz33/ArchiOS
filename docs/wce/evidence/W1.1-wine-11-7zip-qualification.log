@@ -1,0 +1,203 @@
+Environnement WCE initialisé : /tmp/wce-w11-data
+{
+  "bytes": 888302480,
+  "files": 1430,
+  "id": "wine-11.0-x86_64",
+  "kind": "wine",
+  "symlinks": 12,
+  "verified": true
+}
+{
+  "bytes": 888302480,
+  "files": 1430,
+  "id": "wine-11.0-x86_64",
+  "ok": true,
+  "symlinks": 12
+}
+Runtime 'wine-11.0-x86_64' sélectionné pour 'wine'.
+{
+  "checks": [
+    {
+      "detail": "x86_64 (cible principale x86-64 ; ARM64 est expérimental)",
+      "id": "host.arch",
+      "status": "pass"
+    },
+    {
+      "detail": "Debian GNU/Linux 13 (trixie) (id=debian) : base non qualifiée pour S0/S1 (référence : Fedora Kinoite 45)",
+      "id": "host.os",
+      "status": "warn"
+    },
+    {
+      "detail": "noyau Linux 6.6.114.1-microsoft-standard-WSL2",
+      "id": "host.kernel",
+      "status": "pass"
+    },
+    {
+      "detail": "aucune session graphique Wayland détectée (variables XDG_SESSION_TYPE/WAYLAND_DISPLAY absentes)",
+      "id": "host.session",
+      "status": "warn"
+    },
+    {
+      "detail": "/dev/ntsync absent (optionnel ; repli WineServer)",
+      "id": "host.ntsync",
+      "status": "warn"
+    },
+    {
+      "detail": "/tmp/wce-w11-data (configuration valide)",
+      "id": "home.layout",
+      "status": "pass"
+    },
+    {
+      "detail": "runtime 'wine-11.0-x86_64' expérimental (1430 fichiers vérifiés)",
+      "id": "runtime.wine",
+      "status": "warn"
+    },
+    {
+      "detail": "non sélectionné (optionnel pour W1)",
+      "id": "runtime.dxvk",
+      "status": "warn"
+    },
+    {
+      "detail": "non sélectionné (optionnel pour W1)",
+      "id": "runtime.vkd3d-proton",
+      "status": "warn"
+    },
+    {
+      "detail": "0 application(s), préfixes cohérents",
+      "id": "apps.profiles",
+      "status": "pass"
+    }
+  ],
+  "ok": true,
+  "summary": {
+    "fail": 0,
+    "pass": 4,
+    "warn": 6
+  }
+}
+wine: failed to start L"C:\\windows\\syswow64\\rundll32.exe": c0000135
+Application '7zip' (7-Zip 26.02) installée.
+Préfixe : /tmp/wce-w11-data/prefixes/7zip
+Runtime : wine-11.0-x86_64
+X connection to :100 broken (explicit kill or server shutdown).
+
+7-Zip 26.02 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-06-25
+
+Scanning the drive:
+1 file, 33 bytes (1 KiB)
+
+Creating archive: Z:\tmp\wce-w11-work\archive.7z
+
+Add new data to archive: 1 file, 33 bytes (1 KiB)
+
+
+Files read from disk: 1
+Archive size: 159 bytes (1 KiB)
+Everything is Ok
+
+7-Zip 26.02 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-06-25
+
+Scanning the drive for archives:
+1 file, 159 bytes (1 KiB)
+
+Extracting archive: Z:\tmp\wce-w11-work\archive.7z
+--
+Path = Z:\tmp\wce-w11-work\archive.7z
+Type = 7z
+Physical Size = 159
+Headers Size = 122
+Method = LZMA2:12
+Solid = -
+Blocks = 1
+
+Everything is Ok
+
+Size:       33
+Compressed: 159
+fa0337072dd546331880da1c973191663ec8114e3eb5f7a9bfe2423563f6a152  /tmp/wce-w11-work/hello.reference
+fa0337072dd546331880da1c973191663ec8114e3eb5f7a9bfe2423563f6a152  /tmp/wce-w11-work/extract/hello.txt
+
+7-Zip 26.02 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-06-25
+
+Scanning the drive for archives:
+1 file, 159 bytes (1 KiB)
+
+Testing archive: Z:\tmp\wce-w11-work\archive.7z
+--
+Path = Z:\tmp\wce-w11-work\archive.7z
+Type = 7z
+Physical Size = 159
+Headers Size = 122
+Method = LZMA2:12
+Solid = -
+Blocks = 1
+
+Everything is Ok
+
+Size:       33
+Compressed: 159
+{
+  "apps": [
+    {
+      "allow_experimental": true,
+      "created_unix": 1798725845,
+      "executable": "C:\\Program Files\\7-Zip\\7z.exe",
+      "id": "7zip",
+      "installer": {
+        "path": "/artifacts/7zip/7z2602-x64.exe",
+        "sha256": "6745fa76dc2ea031596d8678f6f6b99c3c1b435b4164a63485adbbc7b8d82ef0",
+        "size": 1657896
+      },
+      "last_install_exit_code": 0,
+      "name": "7-Zip 26.02",
+      "prefix": "prefixes/7zip",
+      "schema_version": 1,
+      "state": "installed",
+      "updated_unix": 1798725856,
+      "wine_runtime": "wine-11.0-x86_64"
+    }
+  ]
+}
+{
+  "id": "7zip",
+  "prefix": "/tmp/wce-w11-data/prefixes/7zip",
+  "purged": false
+}
+Application '7zip' (7-Zip 26.02) installée.
+Préfixe : /tmp/wce-w11-data/prefixes/7zip
+Runtime : wine-11.0-x86_64
+X connection to :100 broken (explicit kill or server shutdown).
+X connection to :100 broken (explicit kill or server shutdown).
+
+7-Zip 26.02 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-06-25
+
+Scanning the drive for archives:
+1 file, 159 bytes (1 KiB)
+
+Testing archive: Z:\tmp\wce-w11-work\archive.7z
+--
+Path = Z:\tmp\wce-w11-work\archive.7z
+Type = 7z
+Physical Size = 159
+Headers Size = 122
+Method = LZMA2:12
+Solid = -
+Blocks = 1
+
+Everything is Ok
+
+Size:       33
+Compressed: 159
+{
+  "id": "7zip",
+  "prefix": "/tmp/wce-w11-data/prefixes/7zip",
+  "purged": true
+}
+{
+  "cleaned_staging": [],
+  "invalid_prefixes": [],
+  "marked_failed": [],
+  "missing_prefixes": [],
+  "orphan_prefixes": [],
+  "skipped_active": []
+}
