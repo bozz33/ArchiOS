@@ -10,7 +10,7 @@ La première version cible **x86-64 (Intel/AMD)**, avec **Fedora Kinoite 45** co
 
 ## Développement de WCE
 
-Le [contrôleur WCE](wce/controller/) (Rust, sans dépendance externe) constitue la première tranche W1 : initialisation du magasin, manifeste de runtimes versionnés et digestés, import local vérifié, sélection de versions, diagnostic `wce doctor`, profils d’applications, préfixes isolés et commandes `install`, `run`, `list` et `remove`. Il est testé en CI (Linux et Windows) mais n’est pas encore intégré à une image S1 et aucun runtime Wine réel n’est empaqueté.
+Le [contrôleur WCE](wce/controller/) (Rust, sans dépendance externe) constitue les tranches W1 et W1.2 : initialisation du magasin, manifeste de runtimes versionnés et digestés, import local vérifié, sélection de versions, diagnostic `wce doctor`, profils d’applications, préfixes isolés, commandes `install`, `run`, `list`, `remove` et `recover`, verrouillage multi-instance et protection des préfixes en cours d’utilisation. Il est testé en CI (Linux et Windows) mais n’est pas encore intégré à une image S1 et aucun runtime Wine réel n’est empaqueté.
 
 Le premier outil de [contrôle des transferts de fichiers](wce/tests/dnd/) vérifie le nom et le SHA-256 après un glisser-déposer. Les tests couvrent notamment une annulation suivie du dépôt d’un autre fichier.
 
