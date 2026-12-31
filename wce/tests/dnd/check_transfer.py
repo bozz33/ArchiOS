@@ -1,34 +1,18 @@
 """Check an isolated drag destination against a pre-recorded source digest."""
 import argparse
-import hashlib
+from snapshot import inspect_directory
 import re
 from pathlib import Path
 
 
 def check_transfer(directory, name=None, sha256=None):
     """Require an empty destination on cancel or exactly one specified file."""
-    directory = Path(directory)
-    if directory.is_symlink() or not directory.is_dir():
-        raise ValueError("expected a real destination directory")
     if (name is None) != (sha256 is None):
         raise ValueError("name and digest must be supplied together")
-    actual = list(directory.iterdir())
-    if name is None:
-        if actual:
-            raise ValueError("unexpected content after cancellation or refusal")
-        return
-    if not re.fullmatch(r"[0-9a-fA-F]{64}", sha256):
+    if sha256 is not None and not re.fullmatch(r"[0-9a-fA-F]{64}", sha256):
         raise ValueError("invalid SHA-256")
-    if len(actual) != 1 or actual[0].name != name:
-        raise ValueError("missing, substituted or extra file")
-    file = actual[0]
-    if file.is_symlink() or not file.is_file():
-        raise ValueError("expected a regular file")
-    digest = hashlib.sha256()
-    with file.open("rb") as stream:
-        for block in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(block)
-    if digest.hexdigest() != sha256.lower():
+    actual = inspect_directory(directory, name)
+    if name is not None and actual != sha256.lower():
         raise ValueError("wrong content")
 
 

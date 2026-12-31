@@ -1,0 +1,16 @@
+[
+  {"generation":1,"event":"enter","virtual":true},
+  {"generation":1,"event":"position"},
+  {"generation":1,"event":"request"},
+  {"generation":1,"event":"cancel"},
+  {"generation":1,"event":"clear"},
+  {"generation":2,"event":"enter","virtual":true},
+  {"generation":2,"event":"position"},
+  {"generation":2,"event":"request"},
+  {"generation":2,"event":"status","accepted":true},
+  {"generation":2,"event":"release"},
+  {"generation":2,"event":"data","source_generation":2},
+  {"generation":2,"event":"drop"},
+  {"generation":2,"event":"finished","success":true},
+  {"generation":2,"event":"clear"}
+]
