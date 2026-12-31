@@ -1,6 +1,6 @@
 # S0 — Qualification de la base du premier ArchiOS
 
-**Date :** 31 décembre 2026. **Statut :** protocole préparatoire ; **préqualification S0-11/S0-12 partielle en conteneur Fedora 45** réalisée (espace utilisateur + Xvfb, voir [S0-fedora45-runtime-container.md](S0-fedora45-runtime-container.md)) ; aucun boot UEFI, KWin/Wayland, rpm-ostree ni ISO ArchiOS construit dans cette PR.
+**Date :** 31 décembre 2026. **Statut :** protocole préparatoire ; **S0-01 validé sur l'empreinte** (ISO Fedora Kinoite 45 téléchargée dans le laboratoire, taille et SHA-256 conformes au CHECKSUM officiel ; signature PGP du CHECKSUM non encore vérifiée avec clé indépendante) ; **préqualification S0-11/S0-12 partielle en conteneur Fedora 45** réalisée (espace utilisateur + Xvfb, voir [S0-fedora45-runtime-container.md](S0-fedora45-runtime-container.md)) ; aucun boot UEFI, KWin/Wayland, rpm-ostree ni ISO ArchiOS construit.
 
 ## But
 
@@ -15,7 +15,7 @@ Sources projet : [ADR-0001](ADR-0001-architecture-systeme.md), [R0.7](https://gi
 3. N'ajouter ni ISO Fedora modifiée ni binaire tiers ni identifiants/secrets au dépôt. Conserver les artefacts volumineux dans le laboratoire et ne publier que les manifestes et traces expurgés.
 4. Épingler QEMU/OVMF, CPU, RAM, disque, contrôleur graphique virtuel, réseau, firmware, kernel, Mesa, KWin, rpm-ostree ; ne pas comparer deux systèmes avec des configurations différentes.
 
-### Référence d'image Fedora Kinoite 45 pour le laboratoire (S0-01 en préparation)
+### Référence d'image Fedora Kinoite 45 pour le laboratoire (S0-01 validé sur l'empreinte)
 
 | Élément | Valeur relevée le 2026-12-31 |
 |---|---|
@@ -26,12 +26,15 @@ Sources projet : [ADR-0001](ADR-0001-architecture-systeme.md), [R0.7](https://gi
 | SHA-256 officiel | `85a5fb08291c79d33b074126e9f7f2a8e79730a0782903bb590e8f8b4cf881e5` |
 | Somme signée | `Fedora-Kinoite-45-1.4-x86_64-CHECKSUM` (PGP, même serveur) |
 
-La présence de l'image et la somme SHA-256 officielle sont établies à partir du fichier `CHECKSUM` du
-dépôt Fedora. **La signature PGP de ce fichier n'a pas encore été vérifiée avec une clé Fedora
-récupérée indépendamment, et l'ISO n'a pas encore été bootée en VM UEFI** : S0-01/S0-02 restent à
-clore avec ces preuves.
+L'ISO a été téléchargée dans le laboratoire (hors dépôt Git) ; sa taille (3 671 287 808 octets) et
+son SHA-256 calculé localement (`85a5fb08…881e5`) correspondent à la ligne du CHECKSUM officiel.
+Le fichier CHECKSUM d'origine est archivé dans
+[`Fedora-Kinoite-45-1.4-x86_64-CHECKSUM`](Fedora-Kinoite-45-1.4-x86_64-CHECKSUM). **La signature
+PGP de ce fichier n'a pas encore été vérifiée avec une clé Fedora récupérée indépendamment** ; S0-01
+est donc validé sur l'empreinte mais conserve cette limite. **Aucun boot UEFI n'a été réalisé**
+(S0-02 et suivants restent ouverts).
 
-## Matrice d'admission S0 (état initial : non testé)
+## Matrice d'admission S0 (état au 31 décembre 2026)
 
 | ID | Vérification | Preuve exigée |
 |---|---|---|
