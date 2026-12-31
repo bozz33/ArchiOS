@@ -156,6 +156,10 @@ const FAKE_WINE: &str = r#"#!/bin/sh
   printf 'WINEARCH=%s\n' "$WINEARCH"
   for arg in "$@"; do printf 'ARG=%s\n' "$arg"; done
 } > "$WCE_FAKE_TRACE"
+if [ -n "$WCE_FAKE_STARTED" ]; then printf 'started\n' > "$WCE_FAKE_STARTED"; fi
+if [ -n "$WCE_FAKE_RELEASE" ]; then
+  while [ ! -f "$WCE_FAKE_RELEASE" ]; do sleep 0.05; done
+fi
 exit "${WCE_FAKE_EXIT:-0}"
 "#;
 
@@ -199,6 +203,35 @@ fn setup_wine(sandbox: &Sandbox, qualification: &str) -> RuntimeFixture {
         stderr(&output)
     );
     fixture
+}
+
+fn write_app_record(sandbox: &Sandbox, id: &str, state: &str) {
+    let record = Json::obj([
+        ("schema_version", Json::Int(1)),
+        ("id", Json::Str(id.to_string())),
+        ("name", Json::Str(format!("Application {id}"))),
+        ("state", Json::Str(state.to_string())),
+        (
+            "installer",
+            Json::obj([
+                ("path", Json::Str("/tmp/setup.exe".to_string())),
+                ("sha256", Json::Str("a".repeat(64))),
+                ("size", Json::Int(1)),
+            ]),
+        ),
+        ("executable", Json::Null),
+        ("wine_runtime", Json::Str("wine-11.0-test".to_string())),
+        ("prefix", Json::Str(format!("prefixes/{id}"))),
+        ("allow_experimental", Json::Bool(false)),
+        ("created_unix", Json::Int(1)),
+        ("updated_unix", Json::Int(1)),
+        ("last_install_exit_code", Json::Null),
+    ]);
+    fs::write(
+        sandbox.data.join("apps").join(format!("{id}.json")),
+        record.to_string_pretty(),
+    )
+    .unwrap();
 }
 
 fn check_status(report: &Json, id: &str) -> Option<String> {
@@ -813,4 +846,220 @@ fn run_refuses_tampered_entrypoint() {
         !tampered_trace.exists(),
         "le runtime altéré ne doit pas être exécuté"
     );
+}
+
+#[test]
+fn recover_cleans_staging_and_reports_prefix_anomalies() {
+    let sandbox = Sandbox::new("recover");
+    init(&sandbox);
+
+    let staging = sandbox.data.join("runtimes").join(".staging-wine-stale");
+    fs::create_dir_all(staging.join("tree").join("bin")).unwrap();
+    fs::write(staging.join("tree").join("bin").join("wine"), b"partiel").unwrap();
+
+    let interrupted_prefix = sandbox.data.join("prefixes").join("interrupted");
+    fs::create_dir_all(&interrupted_prefix).unwrap();
+    fs::write(interrupted_prefix.join("donnees.txt"), b"a conserver").unwrap();
+    write_app_record(&sandbox, "interrupted", "installing");
+    write_app_record(&sandbox, "missing", "installed");
+
+    let orphan_prefix = sandbox.data.join("prefixes").join("orphan");
+    fs::create_dir_all(&orphan_prefix).unwrap();
+    fs::write(orphan_prefix.join("donnees.txt"), b"inconnu").unwrap();
+
+    let output = sandbox.wce(&["recover", "--json"]);
+    assert!(output.status.success(), "{}", stderr(&output));
+    let report = json_stdout(&output);
+    let list = |key: &str| -> Vec<String> {
+        report
+            .get(key)
+            .and_then(Json::as_array)
+            .unwrap()
+            .iter()
+            .map(|value| value.as_str().unwrap().to_string())
+            .collect()
+    };
+    assert_eq!(list("cleaned_staging"), vec![".staging-wine-stale"]);
+    assert_eq!(list("marked_failed"), vec!["interrupted"]);
+    assert!(list("skipped_active").is_empty());
+    assert_eq!(list("missing_prefixes"), vec!["missing"]);
+    assert_eq!(list("orphan_prefixes"), vec!["orphan"]);
+    assert!(list("invalid_prefixes").is_empty());
+
+    assert!(!staging.exists());
+    assert!(interrupted_prefix.is_dir());
+    assert!(orphan_prefix.is_dir());
+    assert_eq!(
+        fs::read(orphan_prefix.join("donnees.txt")).unwrap(),
+        b"inconnu"
+    );
+
+    let output = sandbox.wce(&["list", "--json"]);
+    let listed = json_stdout(&output);
+    let apps = listed.get("apps").and_then(Json::as_array).unwrap();
+    let interrupted = apps
+        .iter()
+        .find(|app| app.get("id").and_then(Json::as_str) == Some("interrupted"))
+        .unwrap();
+    assert_eq!(
+        interrupted.get("state").and_then(Json::as_str),
+        Some("failed")
+    );
+
+    let output = sandbox.wce(&["doctor", "--json"]);
+    assert!(!output.status.success());
+    let report = json_stdout(&output);
+    assert_eq!(
+        check_status(&report, "apps.profiles").as_deref(),
+        Some("fail")
+    );
+
+    let output = sandbox.wce(&["recover", "--json"]);
+    assert!(output.status.success(), "{}", stderr(&output));
+    let report = json_stdout(&output);
+    assert!(report
+        .get("cleaned_staging")
+        .and_then(Json::as_array)
+        .unwrap()
+        .is_empty());
+    assert!(report
+        .get("marked_failed")
+        .and_then(Json::as_array)
+        .unwrap()
+        .is_empty());
+    assert_eq!(
+        report
+            .get("orphan_prefixes")
+            .and_then(Json::as_array)
+            .unwrap()
+            .len(),
+        1
+    );
+
+    let log_text = fs::read_to_string(sandbox.data.join("logs").join("wce.jsonl")).unwrap();
+    assert!(log_text.lines().any(|line| {
+        let event = Json::parse(line).unwrap();
+        event.get("event").and_then(Json::as_str) == Some("recover")
+    }));
+}
+
+#[cfg(unix)]
+struct RunningWine {
+    child: std::process::Child,
+    release: PathBuf,
+}
+
+#[cfg(unix)]
+impl RunningWine {
+    fn spawn(sandbox: &Sandbox, tag: &str) -> Self {
+        let started = sandbox.root.join(format!("started-{tag}.txt"));
+        let release = sandbox.root.join(format!("release-{tag}.txt"));
+        let trace = sandbox.root.join(format!("trace-run-{tag}.txt"));
+        let _ = fs::remove_file(&started);
+        let _ = fs::remove_file(&release);
+        let mut child = Command::new(env!("CARGO_BIN_EXE_wce"))
+            .arg("--data-dir")
+            .arg(&sandbox.data)
+            .args(["run", "demo", "--exe", r"C:\Program Files\Demo\demo.exe"])
+            .env("WCE_FAKE_TRACE", &trace)
+            .env("WCE_FAKE_STARTED", &started)
+            .env("WCE_FAKE_RELEASE", &release)
+            .spawn()
+            .expect("lancement de wce run");
+        let mut attempts = 0;
+        while !started.exists() {
+            attempts += 1;
+            assert!(
+                attempts < 200,
+                "le faux Wine n'a pas démarré (code {:?})",
+                child.try_wait()
+            );
+            std::thread::sleep(std::time::Duration::from_millis(25));
+        }
+        Self { child, release }
+    }
+
+    fn release(&mut self) -> std::process::ExitStatus {
+        let _ = fs::write(&self.release, b"go");
+        self.child.wait().expect("attente de wce run")
+    }
+}
+
+#[cfg(unix)]
+impl Drop for RunningWine {
+    fn drop(&mut self) {
+        let _ = fs::write(&self.release, b"go");
+        let _ = self.child.wait();
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn active_run_blocks_remove_purge_and_runtime_removal() {
+    let sandbox = Sandbox::new("active-run");
+    init(&sandbox);
+    let _fixture = setup_wine(&sandbox, "qualified");
+    let installer = write_installer(&sandbox, "demo.exe");
+    let trace = sandbox.root.join("trace-install.txt");
+    let output = sandbox.wce_env(
+        &["install", installer.to_str().unwrap(), "--id", "demo"],
+        &[("WCE_FAKE_TRACE", trace.to_str().unwrap())],
+    );
+    assert!(output.status.success(), "{}", stderr(&output));
+    let prefix = sandbox.data.join("prefixes").join("demo");
+
+    let mut first = RunningWine::spawn(&sandbox, "first");
+    let mut second = RunningWine::spawn(&sandbox, "second");
+
+    let output = sandbox.wce(&["remove", "demo", "--purge"]);
+    assert!(!output.status.success());
+    assert!(
+        stderr(&output).contains("utilisée") || stderr(&output).contains("verrou"),
+        "{}",
+        stderr(&output)
+    );
+    assert!(prefix.is_dir());
+
+    let output = sandbox.wce(&["remove", "demo"]);
+    assert!(!output.status.success());
+    assert!(stderr(&output).contains("utilisée"), "{}", stderr(&output));
+
+    let output = sandbox.wce(&["runtime", "remove", "wine-11.0-test", "--force"]);
+    assert!(!output.status.success());
+    assert!(stderr(&output).contains("utilisé"), "{}", stderr(&output));
+    assert!(sandbox
+        .data
+        .join("runtimes")
+        .join("wine-11.0-test")
+        .is_dir());
+
+    let output = sandbox.wce(&["recover", "--json"]);
+    assert!(output.status.success(), "{}", stderr(&output));
+    let report = json_stdout(&output);
+    let skipped = report
+        .get("skipped_active")
+        .and_then(Json::as_array)
+        .unwrap();
+    assert_eq!(skipped.len(), 1);
+    assert_eq!(skipped[0].as_str(), Some("demo"));
+    assert!(report
+        .get("marked_failed")
+        .and_then(Json::as_array)
+        .unwrap()
+        .is_empty());
+
+    assert!(first.release().success());
+    assert!(second.release().success());
+
+    let output = sandbox.wce(&["remove", "demo", "--purge"]);
+    assert!(output.status.success(), "{}", stderr(&output));
+    assert!(!prefix.exists());
+
+    let output = sandbox.wce(&["runtime", "remove", "wine-11.0-test", "--force"]);
+    assert!(output.status.success(), "{}", stderr(&output));
+    assert!(!sandbox
+        .data
+        .join("runtimes")
+        .join("wine-11.0-test")
+        .exists());
 }

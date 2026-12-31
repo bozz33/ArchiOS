@@ -4,6 +4,7 @@
 use crate::error::{Error, Result};
 use crate::ids::valid_id;
 use crate::json::Json;
+use crate::lock::LockMode;
 use crate::manifest::{load_manifest, Qualification, RuntimeKind, RuntimeSpec};
 use crate::sha256::sha256_file;
 use crate::store::{RuntimeRecord, Store};
@@ -147,6 +148,8 @@ pub fn import(
         }
     };
 
+    let _state_lock = store.lock_state(LockMode::Shared)?;
+    let _runtime_lock = store.lock_runtime(&spec.id, LockMode::Exclusive)?;
     let final_dir = store.runtime_dir(&spec.id);
     match fs::symlink_metadata(&final_dir) {
         Ok(_) => {
@@ -353,6 +356,13 @@ pub fn verify(store: &Store, id: &str) -> Result<VerifyReport> {
             "identifiant de runtime invalide '{id}'"
         )));
     }
+    let _runtime_lock = store.lock_runtime(id, LockMode::Shared)?;
+    verify_locked(store, id)
+}
+
+/// Variante de `verify` pour les appelants qui détiennent déjà le verrou
+/// partagé du runtime (évite un second verrou sur le même fichier).
+pub(crate) fn verify_locked(store: &Store, id: &str) -> Result<VerifyReport> {
     let record = store
         .load_runtime(id)?
         .ok_or_else(|| Error::new(format!("runtime '{id}' non installé")))?;
@@ -537,6 +547,8 @@ pub fn select(store: &Store, kind: RuntimeKind, id: &str, allow_experimental: bo
             "identifiant de runtime invalide '{id}'"
         )));
     }
+    let _state_lock = store.lock_state(LockMode::Exclusive)?;
+    let _runtime_lock = store.lock_runtime(id, LockMode::Shared)?;
     let record = store
         .load_runtime(id)?
         .ok_or_else(|| Error::new(format!("runtime '{id}' non installé")))?;
@@ -566,6 +578,8 @@ pub fn remove(store: &Store, id: &str, force: bool) -> Result<Vec<String>> {
             "identifiant de runtime invalide '{id}'"
         )));
     }
+    let _state_lock = store.lock_state(LockMode::Exclusive)?;
+    let _runtime_lock = store.lock_runtime(id, LockMode::Exclusive)?;
     store
         .load_runtime(id)?
         .ok_or_else(|| Error::new(format!("runtime '{id}' non installé")))?;
@@ -632,9 +646,10 @@ pub fn list(store: &Store) -> Result<Vec<RuntimeSummary>> {
     names.sort();
     let mut summaries = Vec::new();
     for id in names {
-        let record = store
-            .load_runtime(&id)?
-            .ok_or_else(|| Error::new(format!("runtime '{id}' introuvable")))?;
+        let Some(record) = store.load_runtime(&id)? else {
+            // Runtime supprimé concurremment entre le parcours et la lecture.
+            continue;
+        };
         let selected_for = config
             .selected
             .iter()

@@ -5,6 +5,7 @@
 use crate::error::{Error, Result};
 use crate::ids::{suggest_app_id, valid_id};
 use crate::json::Json;
+use crate::lock::LockMode;
 use crate::log::Logger;
 use crate::manifest::{Qualification, RuntimeKind};
 use crate::runtime;
@@ -159,6 +160,19 @@ fn validate_executable(executable: &str) -> Result<()> {
     Ok(())
 }
 
+fn check_prefix_parent(store: &Store) -> Result<()> {
+    let directory = store.prefixes_dir();
+    let metadata = fs::symlink_metadata(&directory)
+        .map_err(|error| Error::io(format!("inspection de {}", directory.display()), error))?;
+    if metadata.file_type().is_symlink() || !metadata.file_type().is_dir() {
+        return Err(Error::new(format!(
+            "{} : répertoire de préfixes invalide",
+            directory.display()
+        )));
+    }
+    Ok(())
+}
+
 fn validate_name(name: &str) -> Result<()> {
     if name.trim().is_empty()
         || name.len() > 128
@@ -197,6 +211,7 @@ pub fn install(store: &Store, installer: &Path, options: &InstallOptions) -> Res
         }
         None => suggest_app_id(installer),
     };
+    let _app_lock = store.lock_app(&id, LockMode::Exclusive)?;
     if let Some(existing) = store.load_app(&id)? {
         return Err(Error::new(format!(
             "application '{id}' déjà enregistrée (état '{}') ; la supprimer d'abord avec 'wce remove {id}'",
@@ -236,6 +251,7 @@ pub fn install(store: &Store, installer: &Path, options: &InstallOptions) -> Res
             "identifiant de runtime Wine invalide '{runtime_id}'"
         )));
     }
+    let _runtime_lock = store.lock_runtime(&runtime_id, LockMode::Shared)?;
     let runtime_record = store
         .load_runtime(&runtime_id)?
         .ok_or_else(|| Error::new(format!("runtime Wine '{runtime_id}' non installé")))?;
@@ -251,7 +267,7 @@ pub fn install(store: &Store, installer: &Path, options: &InstallOptions) -> Res
             "runtime '{runtime_id}' expérimental : installation refusée sans --allow-experimental"
         )));
     }
-    runtime::verify(store, &runtime_id).map_err(|error| {
+    runtime::verify_locked(store, &runtime_id).map_err(|error| {
         Error::new(format!(
             "runtime '{runtime_id}' invalide : {}",
             error.message()
@@ -259,6 +275,7 @@ pub fn install(store: &Store, installer: &Path, options: &InstallOptions) -> Res
     })?;
     let entrypoint = runtime::entrypoint_path(store, &runtime_record)?;
 
+    check_prefix_parent(store)?;
     let prefix = store.prefix_dir(&id);
     match fs::symlink_metadata(&prefix) {
         Ok(metadata) => {
@@ -399,6 +416,7 @@ pub fn run_app(store: &Store, app: &str, options: &RunOptions) -> Result<RunOutc
             "identifiant d'application invalide '{app}'"
         )));
     }
+    let _app_lock = store.lock_app(app, LockMode::Shared)?;
     let record = store
         .load_app(app)?
         .ok_or_else(|| Error::new(format!("application '{app}' introuvable")))?;
@@ -431,6 +449,7 @@ pub fn run_app(store: &Store, app: &str, options: &RunOptions) -> Result<RunOutc
             return Err(Error::new("argument de lancement invalide"));
         }
     }
+    let _runtime_lock = store.lock_runtime(&record.wine_runtime, LockMode::Shared)?;
     let runtime_record = store.load_runtime(&record.wine_runtime)?.ok_or_else(|| {
         Error::new(format!(
             "runtime Wine '{}' introuvable pour l'application '{app}'",
@@ -453,6 +472,7 @@ pub fn run_app(store: &Store, app: &str, options: &RunOptions) -> Result<RunOutc
     }
     runtime::verify_entrypoint(store, &runtime_record)?;
     let entrypoint = runtime::entrypoint_path(store, &runtime_record)?;
+    check_prefix_parent(store)?;
     let prefix = store.prefix_dir(app);
     let prefix_metadata = fs::symlink_metadata(&prefix)
         .map_err(|error| Error::io(format!("préfixe {} inaccessible", prefix.display()), error))?;
@@ -514,9 +534,11 @@ pub fn remove_app(store: &Store, app: &str, purge: bool) -> Result<RemoveOutcome
             "identifiant d'application invalide '{app}'"
         )));
     }
+    let _app_lock = store.lock_app(app, LockMode::Exclusive)?;
     let _record = store
         .load_app(app)?
         .ok_or_else(|| Error::new(format!("application '{app}' introuvable")))?;
+    check_prefix_parent(store)?;
     let prefix = store.prefix_dir(app);
     if purge {
         match fs::symlink_metadata(&prefix) {

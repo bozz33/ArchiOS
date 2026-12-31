@@ -6,6 +6,7 @@ use crate::error::{Error, Result};
 use crate::json::Json;
 use crate::log::Logger;
 use crate::manifest::RuntimeKind;
+use crate::recover;
 use crate::runtime;
 use crate::store::Store;
 use std::path::PathBuf;
@@ -32,6 +33,8 @@ Commandes :
   run <application> [--exe <chemin Windows>] [--allow-experimental] [-- <arguments>]
   list [--json]                Liste les applications enregistrées
   remove <application> [--purge] [--json]
+  recover [--json]             Nettoie les staging abandonnés, marque les
+                               installations interrompues, signale les anomalies
   version                      Affiche la version du contrôleur
   help                         Affiche cette aide
 
@@ -147,6 +150,7 @@ pub fn run(args: &[String]) -> Result<i32> {
         "run" => cmd_run(&store, rest),
         "list" => cmd_list(&store, rest),
         "remove" => cmd_remove(&store, rest),
+        "recover" => cmd_recover(&store, rest),
         other => Err(Error::usage(format!(
             "commande inconnue '{other}' (voir 'wce help')"
         ))),
@@ -625,6 +629,30 @@ fn cmd_remove(store: &Store, args: &[String]) -> Result<i32> {
             outcome.id,
             outcome.prefix.display()
         );
+    }
+    Ok(0)
+}
+
+fn cmd_recover(store: &Store, args: &[String]) -> Result<i32> {
+    let mut json = false;
+    for argument in args {
+        match argument.as_str() {
+            "--json" => json = true,
+            other if other.starts_with('-') => return Err(reject_unknown_option(other, "recover")),
+            other => {
+                return Err(Error::usage(format!(
+                    "argument inattendu pour recover : '{other}'"
+                )))
+            }
+        }
+    }
+    let report = recover::recover(store)?;
+    let logger = Logger::new(store);
+    logger.record("info", "recover", report.to_json())?;
+    if json {
+        println!("{}", report.to_json().to_string_pretty());
+    } else {
+        println!("{}", report.render());
     }
     Ok(0)
 }

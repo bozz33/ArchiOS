@@ -4,8 +4,9 @@
 use crate::error::{Error, Result};
 use crate::json::Json;
 use crate::manifest::{Qualification, RuntimeKind};
+use crate::recover::prefix_anomalies;
 use crate::runtime;
-use crate::store::{Config, Store};
+use crate::store::{AppState, Config, Store};
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
@@ -338,6 +339,7 @@ pub fn diagnose(store: &Store, probe: &HostProbe) -> Report {
                 ("prefixes", store.prefixes_dir()),
                 ("apps", store.apps_dir()),
                 ("logs", store.logs_dir()),
+                ("locks", store.locks_dir()),
             ]
             .into_iter()
             .filter_map(|(name, path)| if path.is_dir() { None } else { Some(name) })
@@ -360,6 +362,7 @@ pub fn diagnose(store: &Store, probe: &HostProbe) -> Report {
                 ));
             }
             runtime_checks(store, &config, &mut checks);
+            app_checks(store, &mut checks);
         }
         Err(error) => {
             checks.push(check("home.layout", CheckStatus::Fail, error.message()));
@@ -367,6 +370,69 @@ pub fn diagnose(store: &Store, probe: &HostProbe) -> Report {
     }
 
     Report::new(checks)
+}
+
+fn app_checks(store: &Store, checks: &mut Vec<Check>) {
+    let apps = match store.list_apps() {
+        Ok(apps) => apps,
+        Err(error) => {
+            checks.push(check("apps.profiles", CheckStatus::Fail, error.message()));
+            return;
+        }
+    };
+    let anomalies = match prefix_anomalies(store, &apps) {
+        Ok(anomalies) => anomalies,
+        Err(error) => {
+            checks.push(check("apps.profiles", CheckStatus::Fail, error.message()));
+            return;
+        }
+    };
+    let mut warnings: Vec<String> = Vec::new();
+    let mut failures: Vec<String> = Vec::new();
+    for app in &apps {
+        match app.state {
+            AppState::Installed => {}
+            AppState::Installing => warnings.push(format!(
+                "{} : installation interrompue (wce recover)",
+                app.id
+            )),
+            AppState::Failed => warnings.push(format!("{} : installation en échec", app.id)),
+        }
+        if anomalies.missing.contains(&app.id) {
+            let message = format!("{} : préfixe manquant", app.id);
+            if app.state == AppState::Installed {
+                failures.push(message);
+            } else {
+                warnings.push(message);
+            }
+        }
+        if anomalies.invalid.contains(&app.id) {
+            failures.push(format!("{} : préfixe invalide", app.id));
+        }
+    }
+    for orphan in &anomalies.orphans {
+        warnings.push(format!("{orphan} : préfixe orphelin"));
+    }
+    if !failures.is_empty() {
+        failures.extend(warnings);
+        checks.push(check(
+            "apps.profiles",
+            CheckStatus::Fail,
+            failures.join("; "),
+        ));
+    } else if !warnings.is_empty() {
+        checks.push(check(
+            "apps.profiles",
+            CheckStatus::Warn,
+            warnings.join("; "),
+        ));
+    } else {
+        checks.push(check(
+            "apps.profiles",
+            CheckStatus::Pass,
+            format!("{} application(s), préfixes cohérents", apps.len()),
+        ));
+    }
 }
 
 fn runtime_checks(store: &Store, config: &Config, checks: &mut Vec<Check>) {
