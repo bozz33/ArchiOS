@@ -10,3 +10,6 @@ wine-evidence/
 comparison/
 .native-build/
 *.local.json
+
+# Rust build output
+target/

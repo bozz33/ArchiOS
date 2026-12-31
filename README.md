@@ -10,6 +10,8 @@ La première version cible **x86-64 (Intel/AMD)**, avec **Fedora Kinoite 45** co
 
 ## Développement de WCE
 
+Le [contrôleur WCE](wce/controller/) (Rust, sans dépendance externe) constitue la première tranche W1 : initialisation du magasin, manifeste de runtimes versionnés et digestés, import local vérifié, sélection de versions, diagnostic `wce doctor`, profils d’applications, préfixes isolés et commandes `install`, `run`, `list` et `remove`. Il est testé en CI (Linux et Windows) mais n’est pas encore intégré à une image S1 et aucun runtime Wine réel n’est empaqueté.
+
 Le premier outil de [contrôle des transferts de fichiers](wce/tests/dnd/) vérifie le nom et le SHA-256 après un glisser-déposer. Les tests couvrent notamment une annulation suivie du dépôt d’un autre fichier.
 
 Les [prototypes Wine et essais X11 / Wayland](https://github.com/bozz33/ArchiOS/tree/recherche/recherche/R2.3) et les [résultats de reprise après annulation](https://github.com/bozz33/ArchiOS/tree/recherche/recherche/R2.3/H) sont disponibles dans le laboratoire. Les correctifs expérimentaux ne sont pas intégrés à une image système.

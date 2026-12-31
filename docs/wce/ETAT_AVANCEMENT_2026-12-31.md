@@ -38,6 +38,8 @@ WCE (Windows Compatibility Engine) orchestre les technologies de compatibilité 
 - Commandes initiales : `wce init`, `wce install <installer>`, `wce run <app>`, `wce list`, `wce remove <app>` ; implémenter progressivement avec tests.
 - Aucune acquisition de DLL inconnue, aucun contournement des protections systèmes.
 
+**Première tranche réalisée sur `main`** : le [contrôleur WCE](../../wce/controller/README.md) en Rust (sans dépendance externe) implémente `init`, `doctor`, `runtime import/verify/select/list/remove`, `install`, `run`, `list` et `remove`. Les manifestes de runtime imposent provenance, licence, chemins relatifs contrôlés et empreintes SHA-256 vérifiées à l'import et au diagnostic ; les profils d'application utilisent des préfixes isolés, un état persistant et un journal JSONL. 40 tests automatisés (27 unitaires, 13 d'intégration) passent sous Linux ; les scénarios lançant un faux Wine sont réservés à Unix. Limites explicites : aucun runtime Wine réel empaqueté, pas encore d'image S1, pas de sandbox ni de restriction des accès aux documents, MSI/PE32/WoW64 non pris en charge, pas d'interface graphique ni d'intégration Plasma. Ces tests valident le contrôleur, pas la compatibilité Windows.
+
 ### W2 — Intégration Fedora/Plasma
 - Packager Wine et WCE pour l'image x86-64, conserver `/home` et les préfixes sur les mises à jour.
 - Associ­ations `.exe` et raccourcis, centre d'applications, interface Qt/QML WCE ; mode de repli non-XDND.
