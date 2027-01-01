@@ -1,0 +1,35 @@
+{
+  "apps": [
+    {
+      "allow_experimental": true,
+      "created_unix": 1798769837,
+      "executable": "C:|Program Files|7-Zip|7z.exe",
+      "id": "7zip",
+      "installer": {
+        "path": "/var/tmp/wce11/7z2602-x64.exe",
+        "sha256": "6745fa76dc2ea031596d8678f6f6b99c3c1b435b4164a63485adbbc7b8d82ef0",
+        "size": 1657896
+      },
+      "last_install_exit_code": 0,
+      "name": "7-Zip",
+      "prefix": "prefixes/7zip",
+      "schema_version": 1,
+      "state": "installed",
+      "updated_unix": 1798769926,
+      "wine_runtime": "wine-11.0-x86_64"
+    }
+  ]
+}
+
+---END---
+68cdefd6a53c4868a67c3a6ad94fee0d3c6004c9a88d38700a1ebe10ae17e794  /var/tmp/work7/archive.7z
+8c16e0361e5c4ddd40eeaa88d41f26ea94b10d4bd96e6c63b107cc0d29d16fe2  /var/tmp/work7/extract/hello.txt
+
+---END---
+Desktop=KDE
+Type=wayland
+
+---END---
+REBOOT_PERSISTENCE_OK
+
+---END---

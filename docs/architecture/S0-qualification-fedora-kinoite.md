@@ -1,6 +1,6 @@
 # S0 — Qualification de la base du premier ArchiOS
 
-**Date :** 31 décembre 2026. **Statut :** protocole préparatoire ; **S0-01 validé sur l'empreinte** (ISO Fedora Kinoite 45 téléchargée dans le laboratoire, taille et SHA-256 conformes au CHECKSUM officiel ; signature PGP du CHECKSUM non encore vérifiée avec clé indépendante) ; **préqualification S0-11/S0-12 partielle en conteneur Fedora 45** réalisée (espace utilisateur + Xvfb, voir [S0-fedora45-runtime-container.md](S0-fedora45-runtime-container.md)) ; aucun boot UEFI, KWin/Wayland, rpm-ostree ni ISO ArchiOS construit.
+**Date :** 31 décembre 2026, bilan VM au 1er janvier 2027. **Statut :** **S0-01 à S0-04, S0-11 et S0-12 PASS en VM UEFI QEMU/OVMF** avec Fedora Kinoite 45.1.4 installée, session KDE Plasma/KWin Wayland et WCE + Wine 11 + 7-Zip sous XWayland (voir [S0-02-uefi-vm-kinoite.md](S0-02-uefi-vm-kinoite.md)) ; S0-05 et S0-08 partiels ; S0-06, S0-07, S0-09 et S0-10 ouverts ; **aucune ISO ArchiOS S1 construite**.
 
 ## But
 
@@ -15,7 +15,7 @@ Sources projet : [ADR-0001](ADR-0001-architecture-systeme.md), [R0.7](https://gi
 3. N'ajouter ni ISO Fedora modifiée ni binaire tiers ni identifiants/secrets au dépôt. Conserver les artefacts volumineux dans le laboratoire et ne publier que les manifestes et traces expurgés.
 4. Épingler QEMU/OVMF, CPU, RAM, disque, contrôleur graphique virtuel, réseau, firmware, kernel, Mesa, KWin, rpm-ostree ; ne pas comparer deux systèmes avec des configurations différentes.
 
-### Référence d'image Fedora Kinoite 45 pour le laboratoire (S0-01 validé sur l'empreinte)
+### Référence d'image Fedora Kinoite 45 pour le laboratoire (S0-01 validé)
 
 | Élément | Valeur relevée le 2026-12-31 |
 |---|---|
@@ -30,11 +30,12 @@ L'ISO a été téléchargée dans le laboratoire (hors dépôt Git) ; sa taille 
 son SHA-256 calculé localement (`85a5fb08…881e5`) correspondent à la ligne du CHECKSUM officiel.
 Le fichier CHECKSUM d'origine est archivé dans
 [`Fedora-Kinoite-45-1.4-x86_64-CHECKSUM`](Fedora-Kinoite-45-1.4-x86_64-CHECKSUM). **La signature
-PGP de ce fichier n'a pas encore été vérifiée avec une clé Fedora récupérée indépendamment** ; S0-01
-est donc validé sur l'empreinte mais conserve cette limite. **Aucun boot UEFI n'a été réalisé**
-(S0-02 et suivants restent ouverts).
+PGP a été vérifiée** (`Good signature`, clé `4F50A6114CD5C6976A7F1179655A4B02F577861E`, empreinte
+retrouvée sur l'image `fedora:45` et deux keyservers indépendants) ; transcription :
+[`S0-pgp-checksum-verification.txt`](evidence/S0/S0-pgp-checksum-verification.txt). L'ISO a été
+démarrée en VM UEFI et installée sur disque virtuel (S0-02/S0-03).
 
-## Matrice d'admission S0 (état au 31 décembre 2026)
+## Matrice d'admission S0 (état au 1er janvier 2027)
 
 | ID | Vérification | Preuve exigée |
 |---|---|---|
@@ -53,11 +54,26 @@ est donc validé sur l'empreinte mais conserve cette limite. **Aucun boot UEFI n
 
 **Admission S0 :** S0-01 à S0-08 documentés sans échec bloquant. **S1 / WCE :** S0-09 à S0-12 qualifiés ensuite. Échec = rapport FAIL et blocage, pas affirmation de succès.
 
-**Préqualification conteneur du 2026-12-31 :** dans `fedora:45` (conteneur, pas Kinoite/Plasma),
-les 17 `system_dependencies` du runtime Wine 11 sont résolues en `/lib64`, le contrôleur WCE
-importe/vérifie le runtime et 7-Zip 26.02 y est installé, exercé et retiré avec succès. S0-11 et
-S0-12 restent **partiels** tant qu'ils ne sont pas rejoués en VM UEFI sous KDE Plasma/KWin/Wayland
-et depuis le menu Plasma. Détails : [S0-fedora45-runtime-container.md](S0-fedora45-runtime-container.md).
+**État par gate au 1er janvier 2027 :**
+
+| Gate | État | Preuve principale |
+|---|---|---|
+| S0-01 | PASS | SHA-256 ISO + signature PGP Fedora 45 vérifiée |
+| S0-02 | PASS | Boot UEFI OVMF/QEMU, GRUB 2.12, `fw_platform_size=64` |
+| S0-03 | PASS | Kickstart OEMDRV, installation OSTree, redémarrage sur `vda` |
+| S0-04 | PASS | `Desktop=KDE`, `Type=wayland`, `kwin_wayland` 6.8.1, `plasmashell`, capture Plasma |
+| S0-05 | PARTIEL | Réseau DHCP/HTTP et btrfs vérifiés ; audio/AZERTY/HiDPI non testés |
+| S0-06 | OUVERT | Mise à jour `rpm-ostree` non exécutée |
+| S0-07 | OUVERT | Rollback non exécuté |
+| S0-08 | PARTIEL | Persistance WCE/fichiers après reboot vérifiée ; pas après update/rollback |
+| S0-09 | OUVERT | `/dev/ntsync` absent ; pas de GPU/Vulkan (VGA QEMU, TCG) |
+| S0-10 | OUVERT | Aucun test négatif de confinement |
+| S0-11 | PASS | Wine 11 x64 importé/vérifié, `wce doctor` `ok:true`, `7z.exe` exécuté |
+| S0-12 | PASS (CLI) | 7-Zip installé, archive/extraction/test, SHA-256 identique ; `7zFM.exe` lancé sous XWayland ; menu Plasma non testé |
+
+Détails VM : [S0-02-uefi-vm-kinoite.md](S0-02-uefi-vm-kinoite.md). Préqualification conteneur
+Fedora 45 (17 dépendances système résolues en `/lib64`, même scénario WCE/7-Zip) :
+[S0-fedora45-runtime-container.md](S0-fedora45-runtime-container.md).
 
 ## Prévention des dommages
 

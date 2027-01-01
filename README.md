@@ -6,7 +6,7 @@ Projet de recherche et développement d’un système d’exploitation basé sur
 
 La première version cible **x86-64 (Intel/AMD)**, avec **Fedora Kinoite 45** comme base provisoire, **KDE Plasma 6 / KWin Wayland** pour le bureau, et **WCE (Wine + DXVK + VKD3D-Proton)** pour les applications Windows. Le contrôleur WCE sera développé progressivement en Rust ; l'interface ArchiOS Desktop utilisera Qt/QML et les possibilités de personnalisation Plasma. **ARM64 est un objectif ultérieur non qualifié.**
 
-[Lire la décision d'architecture ADR-0001](docs/architecture/ADR-0001-architecture-systeme.md). Aucune ISO ArchiOS démarrable n'a encore été validée.
+[Lire la décision d'architecture ADR-0001](docs/architecture/ADR-0001-architecture-systeme.md). Aucune ISO ArchiOS démarrable n'a encore été validée. La base **Fedora Kinoite 45** a été qualifiée en VM UEFI (boot, installation, Plasma/KWin Wayland, WCE + Wine 11 + 7-Zip) : [rapport S0 VM](docs/architecture/S0-02-uefi-vm-kinoite.md).
 
 ## Développement de WCE
 
