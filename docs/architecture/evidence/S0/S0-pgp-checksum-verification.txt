@@ -1,0 +1,25 @@
+=== cles importees ===
+--- RPM-GPG-KEY-45-fedora
+846912c73a910dab32da8ef0c0d68cb89d11ff514f598d2d1dd96d04d58b2425  /work/RPM-GPG-KEY-45-fedora
+gpg: key 655A4B02F577861E: public key "Fedora (45) <fedora-45-primary@fedoraproject.org>" imported
+gpg:               imported: 1
+--- key-openpgp.asc
+9b445287c0ba68e5c6aa9f40d9e45bfcd72ed578a6ede5a60261c38f25b6cd70  /work/key-openpgp.asc
+gpg: key 655A4B02F577861E: "Fedora (45) <fedora-45-primary@fedoraproject.org>" not changed
+gpg:              unchanged: 1
+--- key-ubuntu.asc
+07fe8dc1e19498d2dd308402b0e116720994628ce86b8c7f49f4a74dbc9af33d  /work/key-ubuntu.asc
+gpg: key 655A4B02F577861E: 1 signature not checked due to a missing key
+gpg: key 655A4B02F577861E: "Fedora (45) <fedora-45-primary@fedoraproject.org>" 1 new signature
+=== verification CHECKSUM ===
+gpg: Signature made Sat Oct 31 07:07:53 2026 UTC
+gpg:                using RSA key 4F50A6114CD5C6976A7F1179655A4B02F577861E
+gpg: Good signature from "Fedora (45) <fedora-45-primary@fedoraproject.org>" [unknown]
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: 4F50 A611 4CD5 C697 6A7F  1179 655A 4B02 F577 861E
+verify_exit=0
+=== empreintes ===
+pub:-:4096:1:655A4B02F577861E:1753791640:::-:::escESC::::::23::0:
+fpr:::::::::4F50A6114CD5C6976A7F1179655A4B02F577861E:
+uid:-::::1753791640::465FA7B06214E88A4AE97B41F5F459D13E4E2DEA::Fedora (45) <fedora-45-primary@fedoraproject.org>::::::::::0:
