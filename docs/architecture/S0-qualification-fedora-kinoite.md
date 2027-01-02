@@ -1,6 +1,6 @@
 # S0 — Qualification de la base du premier ArchiOS
 
-**Date :** 31 décembre 2026, bilan VM au 1er janvier 2027. **Statut :** **S0-01 à S0-04, S0-11 et S0-12 PASS en VM UEFI QEMU/OVMF** avec Fedora Kinoite 45.1.4 installée, session KDE Plasma/KWin Wayland et WCE + Wine 11 + 7-Zip sous XWayland (voir [S0-02-uefi-vm-kinoite.md](S0-02-uefi-vm-kinoite.md)) ; S0-05 et S0-08 partiels ; S0-06, S0-07, S0-09 et S0-10 ouverts ; **aucune ISO ArchiOS S1 construite**.
+**Date :** 31 décembre 2026, bilan VM au 2 janvier 2027. **Statut :** **S0-01 à S0-08, S0-11 et S0-12 PASS en VM UEFI QEMU/OVMF** avec Fedora Kinoite 45, session KDE Plasma/KWin Wayland, WCE + Wine 11 + 7-Zip sous XWayland, puis mise à jour `rpm-ostree`, rollback et persistance `/home`/`/var`/préfixe WCE vérifiés (voir [S0-02-uefi-vm-kinoite.md](S0-02-uefi-vm-kinoite.md) et [S0-06-07-08-update-rollback.md](S0-06-07-08-update-rollback.md)) ; S0-05 partiel ; S0-09 et S0-10 ouverts ; **aucune ISO ArchiOS S1 construite**.
 
 ## But
 
@@ -35,7 +35,7 @@ retrouvée sur l'image `fedora:45` et deux keyservers indépendants) ; transcrip
 [`S0-pgp-checksum-verification.txt`](evidence/S0/S0-pgp-checksum-verification.txt). L'ISO a été
 démarrée en VM UEFI et installée sur disque virtuel (S0-02/S0-03).
 
-## Matrice d'admission S0 (état au 1er janvier 2027)
+## Matrice d'admission S0 (état au 2 janvier 2027)
 
 | ID | Vérification | Preuve exigée |
 |---|---|---|
@@ -54,7 +54,7 @@ démarrée en VM UEFI et installée sur disque virtuel (S0-02/S0-03).
 
 **Admission S0 :** S0-01 à S0-08 documentés sans échec bloquant. **S1 / WCE :** S0-09 à S0-12 qualifiés ensuite. Échec = rapport FAIL et blocage, pas affirmation de succès.
 
-**État par gate au 1er janvier 2027 :**
+**État par gate au 2 janvier 2027 :**
 
 | Gate | État | Preuve principale |
 |---|---|---|
@@ -63,15 +63,16 @@ démarrée en VM UEFI et installée sur disque virtuel (S0-02/S0-03).
 | S0-03 | PASS | Kickstart OEMDRV, installation OSTree, redémarrage sur `vda` |
 | S0-04 | PASS | `Desktop=KDE`, `Type=wayland`, `kwin_wayland` 6.8.1, `plasmashell`, capture Plasma |
 | S0-05 | PARTIEL | Réseau DHCP/HTTP et btrfs vérifiés ; audio/AZERTY/HiDPI non testés |
-| S0-06 | OUVERT | Mise à jour `rpm-ostree` non exécutée |
-| S0-07 | OUVERT | Rollback non exécuté |
-| S0-08 | PARTIEL | Persistance WCE/fichiers après reboot vérifiée ; pas après update/rollback |
+| S0-06 | PASS avec réserve | `45.1.4` → `45.20270102.0` (`e59da33e…`, noyau 7.3.11, GPG valide), session Wayland ; réserve : disque agrandi et ligne racine fstab retirée pour composefs |
+| S0-07 | PASS | `rpm-ostree rollback` → `45.1.4` (`e1cf7c36…`, noyau 7.2.11), session Wayland, données intactes |
+| S0-08 | PASS | `/home/archios/s0-home.txt`, préfixe WCE `7z.exe`, archive et extraction SHA-256 inchangés après upgrade, rollback et retour |
 | S0-09 | OUVERT | `/dev/ntsync` absent ; pas de GPU/Vulkan (VGA QEMU, TCG) |
 | S0-10 | OUVERT | Aucun test négatif de confinement |
 | S0-11 | PASS | Wine 11 x64 importé/vérifié, `wce doctor` `ok:true`, `7z.exe` exécuté |
 | S0-12 | PASS (CLI) | 7-Zip installé, archive/extraction/test, SHA-256 identique ; `7zFM.exe` lancé sous XWayland ; menu Plasma non testé |
 
-Détails VM : [S0-02-uefi-vm-kinoite.md](S0-02-uefi-vm-kinoite.md). Préqualification conteneur
+Détails VM : [S0-02-uefi-vm-kinoite.md](S0-02-uefi-vm-kinoite.md) et
+[S0-06-07-08-update-rollback.md](S0-06-07-08-update-rollback.md). Préqualification conteneur
 Fedora 45 (17 dépendances système résolues en `/lib64`, même scénario WCE/7-Zip) :
 [S0-fedora45-runtime-container.md](S0-fedora45-runtime-container.md).
 

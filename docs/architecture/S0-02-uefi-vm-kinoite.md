@@ -3,8 +3,8 @@
 **Date :** 2027-01-01  
 **Statut :** **PASS en VM UEFI QEMU/OVMF (TCG)** pour S0-01 (provenance), S0-02 (boot UEFI), S0-03
 (installation sur disque virtuel), S0-04 (session KDE Plasma/KWin Wayland), S0-11 et S0-12 (WCE +
-Wine 11 + 7-Zip sous KWin/XWayland). S0-05 et S0-08 sont **partiels** ; S0-06, S0-07, S0-09 et
-S0-10 restent ouverts. Aucune image ArchiOS S1 propre n'est encore construite ; il s'agit de
+Wine 11 + 7-Zip sous KWin/XWayland), et **S0-06 à S0-08** (mise à jour `rpm-ostree`, rollback,
+persistance `/home`/`/var`/préfixe WCE). S0-05 est **partiel** ; S0-09 et S0-10 restent ouverts. Aucune image ArchiOS S1 propre n'est encore construite ; il s'agit de
 l'image **Fedora Kinoite 45 d'origine** installée en laboratoire.
 
 ## 1. Environnement de la VM
@@ -111,9 +111,10 @@ Journaux et scripts :
 
 - **S0-05 partiel** : réseau DHCP + HTTP et système de fichiers btrfs vérifiés ; audio, clavier
   AZERTY, HiDPI et périphériques non testés.
-- **S0-06/S0-07** : aucune mise à jour `rpm-ostree` ni rollback de déploiement exécuté.
-- **S0-08 partiel** : persistance vérifiée pour l'installation, l'état WCE et les fichiers dans
-  `/var/tmp` après un redémarrage ; pas de test après mise à jour/rollback ni dans `/home`.
+- **S0-06/S0-07/S0-08** : validés ensuite en VM — mise à jour `45.1.4` → `45.20270102.0`,
+  rollback vers `45.1.4`, persistance `/home`, `/var` et préfixe WCE ; voir
+  [S0-06-07-08-update-rollback.md](S0-06-07-08-update-rollback.md) pour les deux réserves
+  (agrandissement du disque virtuel et entrée racine fstab retirée pour composefs).
 - **S0-09** : `/dev/ntsync` absent ; GPU/Vulkan non exposés (VGA QEMU std, TCG).
 - **S0-10** : aucun test négatif de permissions/confinement/journalisation.
 - **Non testé** : Secure Boot OVMF, matériel physique, performances (TCG très lent), audio,
