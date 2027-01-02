@@ -1,0 +1,50 @@
+State: idle
+Deployments:
+● fedora:fedora/45/x86_64/kinoite
+                  Version: 45.20270102.0 (2027-01-02T00:37:33Z)
+                   Commit: e59da33e6128463beaf4365940b02e2d2f5cb6a4d039633e6ed70b3545a26864
+             GPGSignature: Valid signature by 4F50A6114CD5C6976A7F1179655A4B02F577861E
+
+  fedora:fedora/45/x86_64/kinoite
+                  Version: 45.1.4 (2026-10-28T19:34:14Z)
+                   Commit: e1cf7c36c2b4bb71f9cb408132b85635f3db3d4ee38eb4725e8b1f7c0227dfea
+             GPGSignature: Valid signature by 4F50A6114CD5C6976A7F1179655A4B02F577861E
+
+---END---
+7.3.11-300.fc45.x86_64
+
+---END---
+Desktop=KDE
+Type=wayland
+
+---END---
+f09051344582f91ef53c1b8f79a3fa4131af50774e11cf3af405e3331770ea25  /home/archios/s0-home.txt
+83967f1b02b43c4efeda302795722c809e0e81b8307de73558d10484d5676a7d  /var/tmp/wce11/data/prefixes/7zip/drive_c/Program Files/7-Zip/7z.exe
+68cdefd6a53c4868a67c3a6ad94fee0d3c6004c9a88d38700a1ebe10ae17e794  /var/tmp/work7/archive.7z
+8c16e0361e5c4ddd40eeaa88d41f26ea94b10d4bd96e6c63b107cc0d29d16fe2  /var/tmp/work7/extract/hello.txt
+
+---END---
+{
+  "apps": [
+    {
+      "allow_experimental": true,
+      "created_unix": 1798769837,
+      "executable": "C:|Program Files|7-Zip|7z.exe",
+      "id": "7zip",
+      "installer": {
+        "path": "/var/tmp/wce11/7z2602-x64.exe",
+        "sha256": "6745fa76dc2ea031596d8678f6f6b99c3c1b435b4164a63485adbbc7b8d82ef0",
+        "size": 1657896
+      },
+      "last_install_exit_code": 0,
+      "name": "7-Zip",
+      "prefix": "prefixes/7zip",
+      "schema_version": 1,
+      "state": "installed",
+      "updated_unix": 1798769926,
+      "wine_runtime": "wine-11.0-x86_64"
+    }
+  ]
+}
+
+---END---
