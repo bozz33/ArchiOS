@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=7-Zip (WCE)
+Comment=7-Zip File Manager via WCE Wine runtime
+Exec=/var/tmp/wce11/wce --data-dir /var/tmp/wce11/data run 7zip --exe "C:/Program Files/7-Zip/7zFM.exe"
+Icon=org.kde.ark
+Terminal=false
+Categories=Utility;Archiver;
+StartupNotify=true

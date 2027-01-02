@@ -1,0 +1,62 @@
+== date/host ==
+Sat Jan  2 08:34:46 AM UTC 2027
+archios-lab
+7.3.11-300.fc45.x86_64
+== rpm-ostree ==
+State: idle
+Deployments:
+● fedora:fedora/45/x86_64/kinoite
+                  Version: 45.20270102.0 (2027-01-02T00:37:33Z)
+                   Commit: e59da33e6128463beaf4365940b02e2d2f5cb6a4d039633e6ed70b3545a26864
+             GPGSignature: Valid signature by 4F50A6114CD5C6976A7F1179655A4B02F577861E
+
+  fedora:fedora/45/x86_64/kinoite
+                  Version: 45.1.4 (2026-10-28T19:34:14Z)
+                   Commit: e1cf7c36c2b4bb71f9cb408132b85635f3db3d4ee38eb4725e8b1f7c0227dfea
+             GPGSignature: Valid signature by 4F50A6114CD5C6976A7F1179655A4B02F577861E
+== plasma-setup-done ==
+-rw-r--r--. 1 root root 0 Jan  2 07:48 /etc/plasma-setup-done
+== sessions ==
+SESSION  UID USER    SEAT  LEADER CLASS   TTY  IDLE SINCE
+      2 1000 archios seat0 1635   user    tty2 no   -
+      3 1000 archios -     1641   manager -    no   -
+
+2 sessions listed.
+Id=2
+User=1000
+Name=archios
+Seat=seat0
+TTY=tty2
+Service=plasmalogin
+Desktop=KDE
+Type=wayland
+Active=yes
+State=active
+Id=3
+User=1000
+Name=archios
+Seat=
+TTY=
+Service=systemd-user
+Desktop=
+Type=unspecified
+Active=yes
+State=active
+== desktop entry ==
+[Desktop Entry]
+Type=Application
+Name=7-Zip (WCE)
+Comment=7-Zip File Manager via WCE Wine runtime
+Exec=/var/tmp/wce11/wce --data-dir /var/tmp/wce11/data run 7zip --exe "C:/Program Files/7-Zip/7zFM.exe"
+Icon=org.kde.ark
+Terminal=false
+Categories=Utility;Archiver;
+StartupNotify=true
+== wce log ==
+{"event":"run.start","fields":{"app":"7zip","exe":"C:/Program Files/7-Zip/7zFM.exe","runtime":"wine-11.0-x86_64"},"level":"info","ts":1798877761}
+{"event":"run.finish","fields":{"app":"7zip","exit_code":0},"level":"info","ts":1798877885}
+{"event":"run.start","fields":{"app":"7zip","exe":"C:/Program Files/7-Zip/7zFM.exe","runtime":"wine-11.0-x86_64"},"level":"info","ts":1798878771}
+{"event":"run.finish","fields":{"app":"7zip","exit_code":0},"level":"info","ts":1798878861}
+== processes ==
+
+---END---

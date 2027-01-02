@@ -1,6 +1,6 @@
 # S0 — Qualification de la base du premier ArchiOS
 
-**Date :** 31 décembre 2026, bilan VM au 2 janvier 2027. **Statut :** **S0-01 à S0-08, S0-11 et S0-12 PASS en VM UEFI QEMU/OVMF** avec Fedora Kinoite 45, session KDE Plasma/KWin Wayland, WCE + Wine 11 + 7-Zip sous XWayland, puis mise à jour `rpm-ostree`, rollback et persistance `/home`/`/var`/préfixe WCE vérifiés (voir [S0-02-uefi-vm-kinoite.md](S0-02-uefi-vm-kinoite.md) et [S0-06-07-08-update-rollback.md](S0-06-07-08-update-rollback.md)) ; S0-05 partiel ; S0-09 et S0-10 ouverts ; **aucune ISO ArchiOS S1 construite**.
+**Date :** 31 décembre 2026, bilan VM au 2 janvier 2027. **Statut :** **S0-01 à S0-08, S0-11 et S0-12 PASS en VM UEFI QEMU/OVMF** avec Fedora Kinoite 45, session KDE Plasma/KWin Wayland, WCE + Wine 11 + 7-Zip sous XWayland, puis mise à jour `rpm-ostree`, rollback et persistance `/home`/`/var`/préfixe WCE vérifiés, compte normal `archios` connecté au bureau Plasma Wayland et `7zFM.exe` lancé en CLI puis depuis le menu Plasma (entrée `.desktop` de laboratoire) (voir [S0-02-uefi-vm-kinoite.md](S0-02-uefi-vm-kinoite.md), [S0-06-07-08-update-rollback.md](S0-06-07-08-update-rollback.md) et [S0-user-account-plasma-7zip.md](S0-user-account-plasma-7zip.md)) ; S0-05 partiel ; S0-09 et S0-10 ouverts ; **aucune ISO ArchiOS S1 construite**.
 
 ## But
 
@@ -69,10 +69,11 @@ démarrée en VM UEFI et installée sur disque virtuel (S0-02/S0-03).
 | S0-09 | OUVERT | `/dev/ntsync` absent ; pas de GPU/Vulkan (VGA QEMU, TCG) |
 | S0-10 | OUVERT | Aucun test négatif de confinement |
 | S0-11 | PASS | Wine 11 x64 importé/vérifié, `wce doctor` `ok:true`, `7z.exe` exécuté |
-| S0-12 | PASS (CLI) | 7-Zip installé, archive/extraction/test, SHA-256 identique ; `7zFM.exe` lancé sous XWayland ; menu Plasma non testé |
+| S0-12 | PASS (CLI + menu) | 7-Zip installé, archive/extraction/test, SHA-256 identique ; fenêtre `7zFM.exe` vérifiée visuellement sous XWayland ; lancement depuis le menu Plasma validé avec une entrée `.desktop` de laboratoire |
 
-Détails VM : [S0-02-uefi-vm-kinoite.md](S0-02-uefi-vm-kinoite.md) et
-[S0-06-07-08-update-rollback.md](S0-06-07-08-update-rollback.md). Préqualification conteneur
+Détails VM : [S0-02-uefi-vm-kinoite.md](S0-02-uefi-vm-kinoite.md),
+[S0-06-07-08-update-rollback.md](S0-06-07-08-update-rollback.md) et
+[S0-user-account-plasma-7zip.md](S0-user-account-plasma-7zip.md). Préqualification conteneur
 Fedora 45 (17 dépendances système résolues en `/lib64`, même scénario WCE/7-Zip) :
 [S0-fedora45-runtime-container.md](S0-fedora45-runtime-container.md).
 
