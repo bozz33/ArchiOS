@@ -161,9 +161,10 @@ La VM a ensuite été arrêtée proprement, laissant `45.20270102.0` comme dépl
 - **Périmètre** : VM TCG uniquement, sans Secure Boot, sans matériel physique ; une seule
   paire de déploiements testée. Le déploiement actif final est `45.20270102.0` (daté du
   2027-01-02), l'image d'installation d'origine reste `45.1.4`.
-- **Toujours ouvert** : S0-05 (audio/AZERTY/HiDPI), S0-09 (NTSYNC/GPU/Vulkan), S0-10
-  (confinement), vérification visuelle de `7zFM.exe` et lancement depuis le menu Plasma,
-  finalisation du compte utilisateur Plasma, puis image S1 ArchiOS.
+- **Complété depuis** : le compte normal `archios` et la vérification visuelle de `7zFM.exe`
+  / lancement depuis le menu Plasma ont été validés dans
+  [S0-user-account-plasma-7zip.md](S0-user-account-plasma-7zip.md). Restent ouverts S0-05
+  (audio/AZERTY/HiDPI), S0-09 (NTSYNC/GPU/Vulkan), S0-10 (confinement) et l'image S1.
 
 ## 8. Preuves dans le dépôt
 

@@ -4,7 +4,10 @@
 **Statut :** **PASS en VM UEFI QEMU/OVMF (TCG)** pour S0-01 (provenance), S0-02 (boot UEFI), S0-03
 (installation sur disque virtuel), S0-04 (session KDE Plasma/KWin Wayland), S0-11 et S0-12 (WCE +
 Wine 11 + 7-Zip sous KWin/XWayland), et **S0-06 à S0-08** (mise à jour `rpm-ostree`, rollback,
-persistance `/home`/`/var`/préfixe WCE). S0-05 est **partiel** ; S0-09 et S0-10 restent ouverts. Aucune image ArchiOS S1 propre n'est encore construite ; il s'agit de
+persistance `/home`/`/var`/préfixe WCE), ainsi que le compte normal `archios` et le lancement
+de `7zFM.exe` en CLI puis depuis le menu Plasma (voir
+[S0-user-account-plasma-7zip.md](S0-user-account-plasma-7zip.md)). S0-05 est **partiel** ;
+S0-09 et S0-10 restent ouverts. Aucune image ArchiOS S1 propre n'est encore construite ; il s'agit de
 l'image **Fedora Kinoite 45 d'origine** installée en laboratoire.
 
 ## 1. Environnement de la VM
@@ -70,9 +73,12 @@ Relevé dans le système installé après redémarrage :
 - Capture du bureau Plasma : `04-plasma-kwin-wayland.png` (écran d'accueil « Welcome to Plasma
   Desktop / Begin Setup » de la configuration initiale Kinoite).
 
-**Limite :** la session observée est la session de première configuration `plasma-setup` avec
-l'assistant de bienvenue Plasma ; la création du compte utilisateur final, le bureau complet avec
-barre des tâches et l'usage quotidien n'ont pas été qualifiés.
+**Limite lors de cette première campagne :** la session observée était la session de première
+configuration `plasma-setup`. Elle a été complétée ensuite : le compte normal `archios` a été
+connecté via Plasma Login Manager en session Wayland avec bureau complet (panneau, lanceur,
+zone de notification), voir [S0-user-account-plasma-7zip.md](S0-user-account-plasma-7zip.md).
+L'assistant graphique de premier démarrage n'a pas été parcouru (fichier drapeau
+`/etc/plasma-setup-done` posé en laboratoire).
 
 ## 5. WCE + Wine 11.0 + 7-Zip dans Kinoite/KWin (S0-11/S0-12)
 
@@ -90,7 +96,7 @@ ont été transférés dans la VM par HTTP local (10.0.2.2:8000) puis importés 
 | Création archive | `Everything is Ok`, archive `archive.7z` de 147 octets |
 | Extraction + test | `Everything is Ok`, taille 21 octets |
 | SHA-256 du fichier extrait | `8c16e0361e5c4ddd40eeaa88d41f26ea94b10d4bd96e6c63b107cc0d29d16fe2`, identique au fichier source |
-| `7zFM.exe` | processus `7zFM.exe` lancé par WCE (`C:/Program Files/7-Zip/7zFM.exe`) connecté à XWayland `:0` ; fenêtre non capturée visuellement (écran d'accueil Plasma Setup au premier plan) |
+| `7zFM.exe` | processus `7zFM.exe` lancé par WCE (`C:/Program Files/7-Zip/7zFM.exe`) connecté à XWayland `:0` ; fenêtre vérifiée visuellement ensuite dans la session `archios`, et lancement depuis le menu Plasma validé avec une entrée `.desktop` de laboratoire (voir [S0-user-account-plasma-7zip.md](S0-user-account-plasma-7zip.md)) |
 | Persistance après `poweroff` puis redémarrage disque | PASS — `wce list` montre toujours `7zip` `installed`, SHA-256 archive `68cdefd6…e794` et fichier extrait `8c16e036…16fe2` inchangés, session `Desktop=KDE`, `Type=wayland` de retour |
 
 **Artefact de test :** la saisie clavier QMP a produit des `|` au lieu de `\` dans le champ
@@ -118,6 +124,7 @@ Journaux et scripts :
 - **S0-09** : `/dev/ntsync` absent ; GPU/Vulkan non exposés (VGA QEMU std, TCG).
 - **S0-10** : aucun test négatif de permissions/confinement/journalisation.
 - **Non testé** : Secure Boot OVMF, matériel physique, performances (TCG très lent), audio,
-  impression, multi-écran, création du compte utilisateur Plasma final.
+  impression, multi-écran, parcours de l'assistant graphique de premier démarrage Plasma
+  (contourné par le fichier drapeau de laboratoire).
 - **Aucune ISO ArchiOS S1 personnalisée** n'est produite : l'image installée est la Kinoite 45
   officielle ; WCE y est copié dans `/var/tmp/wce11` à des fins de laboratoire.
